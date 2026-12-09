@@ -271,7 +271,7 @@ export function StepTextbookBridge({
           <span>
             {isLast
               ? actionLabel
-              : `다음 규칙 (${sections[activeIdx + 1].code}) →`}
+              : `다음 규칙 (${sections[activeIdx + 1].code})`}
           </span>
           {!isLast && <ArrowRight className="w-4 h-4" />}
         </button>

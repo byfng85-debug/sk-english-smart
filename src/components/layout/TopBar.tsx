@@ -3,8 +3,11 @@ import {
   BookOpen,
   Cloud,
   CloudOff,
+  Download,
   Flame,
   Headphones,
+  Maximize2,
+  Minimize2,
   Moon,
   Sparkles,
   Sun,
@@ -23,6 +26,11 @@ interface TopBarProps {
   onToggleTheme: () => void;
   syncStatus: SyncStatus;
   onOpenSyncSettings: () => void;
+  canInstallPwa?: boolean;
+  onInstallPwa?: () => void;
+  canFullscreen?: boolean;
+  isFullscreen?: boolean;
+  onToggleFullscreen?: () => void;
 }
 
 const NAV_ITEMS: Array<{ id: AppView; label: string; icon: typeof Sparkles }> = [
@@ -43,6 +51,11 @@ export function TopBar({
   onToggleTheme,
   syncStatus,
   onOpenSyncSettings,
+  canInstallPwa = false,
+  onInstallPwa,
+  canFullscreen = false,
+  isFullscreen = false,
+  onToggleFullscreen,
 }: TopBarProps) {
   return (
     <header
@@ -128,6 +141,40 @@ export function TopBar({
             {todayDrills}/{dailyGoal}
           </span>
         </div>
+
+        {/* 1-Tap PWA Install (Android Chrome WebAPK - hides address bar permanently) */}
+        {canInstallPwa && onInstallPwa && (
+          <button
+            type="button"
+            id="btn-install-pwa"
+            onClick={onInstallPwa}
+            title="앱으로 설치 (주소창 완전 숨김)"
+            className="h-7 px-2 rounded-lg flex items-center gap-1 text-[11px] font-bold text-white cursor-pointer shadow-2xs"
+            style={{ backgroundColor: 'var(--brand-teal)' }}
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>앱 설치</span>
+          </button>
+        )}
+
+        {/* Fullscreen toggle (hides browser bottom address bar immediately) */}
+        {canFullscreen && onToggleFullscreen && (
+          <button
+            type="button"
+            id="btn-fullscreen-toggle"
+            onClick={onToggleFullscreen}
+            title={isFullscreen ? '전체화면 종료' : '전체화면 (주소창 숨기기)'}
+            aria-label={isFullscreen ? '전체화면 종료' : '전체화면 전환'}
+            className="w-7 h-7 rounded-lg flex items-center justify-center border transition-colors cursor-pointer"
+            style={{
+              borderColor: 'var(--border-hairline)',
+              backgroundColor: isFullscreen ? 'var(--brand-navy)' : 'var(--bg-surface)',
+              color: isFullscreen ? '#fff' : 'var(--text-secondary)',
+            }}
+          >
+            {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+          </button>
+        )}
 
         {/* Offline / Firebase Sync Indicator */}
         <button

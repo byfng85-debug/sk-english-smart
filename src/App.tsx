@@ -7,6 +7,7 @@ import { RoutineRunner } from './components/routine/RoutineRunner';
 import { ShadowingStudio } from './components/shadowing/ShadowingStudio';
 import { SplitBookStudy } from './components/study/SplitBookStudy';
 import { useAppStore } from './hooks/useAppStore';
+import { usePwaFullscreen } from './hooks/usePwaFullscreen';
 import { useViewport } from './hooks/useViewport';
 import {
   buildDailyRoutine,
@@ -19,6 +20,7 @@ import type { AppView } from './types/schema';
 export function App() {
   const store = useAppStore();
   const viewport = useViewport();
+  const pwa = usePwaFullscreen();
 
   const [activeView, setActiveView] = useState<AppView>('home');
   const [selectedUnitId, setSelectedUnitId] = useState<string>('u01');
@@ -95,6 +97,11 @@ export function App() {
           setFocusSyncTab(true);
           setActiveView('analytics');
         }}
+        canInstallPwa={pwa.canInstall}
+        onInstallPwa={pwa.promptInstall}
+        canFullscreen={pwa.canFullscreen}
+        isFullscreen={pwa.isFullscreen}
+        onToggleFullscreen={pwa.toggleFullscreen}
       />
 
       <main className="flex-1 min-h-0 overflow-hidden">
