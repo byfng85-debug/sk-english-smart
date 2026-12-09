@@ -8,6 +8,7 @@ import {
   Layers,
   ListMusic,
 } from 'lucide-react';
+import { buildAllUnitChunkItems } from '../../lib/unitExamples';
 import type {
   SavedSentence,
   SavedShadowLoop,
@@ -85,11 +86,22 @@ export function SplitBookStudy({
   const [unitDone, setUnitDone] = useState(false);
   const [leftPaneMode, setLeftPaneMode] = useState<'examples' | 'youtube'>('examples');
   const [coverShowExamples, setCoverShowExamples] = useState(false);
+  const [chunkLaunch, setChunkLaunch] = useState<{
+    mode: 'core' | 'all';
+    index: number;
+    nonce: number;
+  }>({ mode: 'core', index: 0, nonce: 0 });
+
+  const allUnitChunks = useMemo(
+    () => (unit ? buildAllUnitChunkItems(unit) : []),
+    [unit],
+  );
 
   useEffect(() => {
     setStep(unit?.sections?.length ? 0 : 1);
     setUnitDone(false);
     setCoverShowExamples(false);
+    setChunkLaunch({ mode: 'core', index: 0, nonce: 0 });
   }, [unit?.id]);
 
   if (!unit) return null;
@@ -97,6 +109,13 @@ export function SplitBookStudy({
   const doneSteps = completedUnitSteps[unit.id] ?? [];
   const nextUnit = units.find((u) => u.unitNumber === unit.unitNumber + 1);
   const linearPct = unitDone ? 100 : Math.round(((step + 0.5) / STEPS.length) * 100);
+
+  const handlePracticeExampleAsChunk = (exampleIndex: number) => {
+    setUnitDone(false);
+    setCoverShowExamples(false);
+    setChunkLaunch((prev) => ({ mode: 'all', index: exampleIndex, nonce: prev.nonce + 1 }));
+    setStep(2);
+  };
 
   const handleFinishUnit = () => {
     onMarkStepDone(unit.id, 4);
@@ -175,12 +194,12 @@ export function SplitBookStudy({
               style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--brand-navy)' }}
             >
               <ListMusic className="w-3.5 h-3.5" />
-              예문 듣기
+              예문 {allUnitChunks.length}
             </button>
           )}
         </div>
 
-        {/* Clean Linear Stage Indicator (Clickable to jump if needed, progresses straight through) */}
+        {/* Clean Linear Stage Indicator */}
         <div className="space-y-1.5">
           <div className="h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-subtle)' }}>
             <div
@@ -253,8 +272,11 @@ export function SplitBookStudy({
 
         {step === 2 && (
           <StepChunkBuilder
-            key={`${unit.id}-chunk`}
+            key={`${unit.id}-chunk-${chunkLaunch.nonce}`}
             chunks={unit.chunks}
+            allChunks={allUnitChunks}
+            initialMode={chunkLaunch.mode}
+            initialIndex={chunkLaunch.index}
             ttsLang={ttsLang}
             ttsRate={ttsRate}
             onCompleteStep={() => {
@@ -369,10 +391,14 @@ export function SplitBookStudy({
       {/* Main Content Area: Fold 7 Unfolded (Left Examples + Right Linear Flow) vs Cover */}
       {isUnfolded ? (
         <div className="flex-1 min-h-0 grid grid-cols-12 gap-3">
-          {/* Left Pane (5 cols): Full Example Sentence Bank or YouTube Shadowing (zero repetition!) */}
           <div className="col-span-5 h-full min-h-0">
             {leftPaneMode === 'examples' ? (
-              <ExampleBankPane unit={unit} ttsLang={ttsLang} ttsRate={ttsRate} />
+              <ExampleBankPane
+                unit={unit}
+                ttsLang={ttsLang}
+                ttsRate={ttsRate}
+                onPracticeAsChunk={handlePracticeExampleAsChunk}
+              />
             ) : (
               <ShadowingStudio
                 units={units}
@@ -388,7 +414,6 @@ export function SplitBookStudy({
             )}
           </div>
 
-          {/* Right Pane (7 cols): Single Linear Flow */}
           <div className="col-span-7 h-full min-h-0">{activeWorkspace}</div>
         </div>
       ) : (
@@ -396,7 +421,7 @@ export function SplitBookStudy({
           {coverShowExamples ? (
             <>
               <div className="flex items-center justify-between shrink-0">
-                <span className="text-xs font-bold">Unit {unit.unitNumber} 실전 예문 모음</span>
+                <span className="text-xs font-bold">Unit {unit.unitNumber} 실전 예문 ({allUnitChunks.length}문장)</span>
                 <button
                   type="button"
                   onClick={() => setCoverShowExamples(false)}
@@ -408,7 +433,12 @@ export function SplitBookStudy({
                 </button>
               </div>
               <div className="flex-1 min-h-0">
-                <ExampleBankPane unit={unit} ttsLang={ttsLang} ttsRate={ttsRate} />
+                <ExampleBankPane
+                  unit={unit}
+                  ttsLang={ttsLang}
+                  ttsRate={ttsRate}
+                  onPracticeAsChunk={handlePracticeExampleAsChunk}
+                />
               </div>
             </>
           ) : (

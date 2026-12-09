@@ -1,23 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Eye, EyeOff, Play, Square, Volume2 } from 'lucide-react';
+import { Eye, EyeOff, Play, Puzzle, Square, Volume2 } from 'lucide-react';
 import { speakText, stopSpeaking } from '../../lib/speech';
-import type { DomainType, UnitModule } from '../../types/schema';
+import { buildUnitExampleList, type UnitExampleRow } from '../../lib/unitExamples';
+import type { UnitModule } from '../../types/schema';
 
 interface ExampleBankPaneProps {
   unit: UnitModule;
   ttsLang: 'en-US' | 'en-GB';
   ttsRate: number;
+  onPracticeAsChunk?: (exampleIndex: number) => void;
 }
 
-interface ExampleRow {
-  id: string;
-  en: string;
-  ko: string;
-  domain: DomainType;
-  badge?: string;
-}
-
-export function ExampleBankPane({ unit, ttsLang, ttsRate }: ExampleBankPaneProps) {
+export function ExampleBankPane({
+  unit,
+  ttsLang,
+  ttsRate,
+  onPracticeAsChunk,
+}: ExampleBankPaneProps) {
   const [filter, setFilter] = useState<'all' | 'b2b' | 'daily'>('all');
   const [blindEn, setBlindEn] = useState(false);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
@@ -26,82 +25,16 @@ export function ExampleBankPane({ unit, ttsLang, ttsRate }: ExampleBankPaneProps
 
   const autoPlayRef = useRef(false);
 
-  // Build a rich, deduplicated list of ALL practical example sentences in this unit
-  const allExamples = useMemo<ExampleRow[]>(() => {
-    const seen = new Set<string>();
-    const list: ExampleRow[] = [];
-
-    const pushUnique = (row: ExampleRow) => {
-      const key = row.en.trim().toLowerCase().replace(/[.?!]+$/, '');
-      if (!key || seen.has(key)) return;
-      seen.add(key);
-      list.push(row);
-    };
-
-    // 1. Core speak drills (highest utility for instant speaking)
-    for (const d of unit.speakDrills) {
-      pushUnique({
-        id: d.id,
-        en: d.target,
-        ko: d.korean,
-        domain: d.domain,
-        badge: d.sectionRef?.split('·')[0]?.trim() || d.tag,
-      });
-    }
-
-    // 2. Chunk base sentences + live mutations (shows full sentence variations!)
-    for (const c of unit.chunks) {
-      pushUnique({
-        id: c.id,
-        en: c.answer,
-        ko: c.korean,
-        domain: c.domain,
-        badge: c.sectionRef?.split('·')[0]?.trim() || c.tag,
-      });
-      c.mutations.forEach((m, idx) => {
-        pushUnique({
-          id: `${c.id}-m${idx}`,
-          en: m.answer,
-          ko: m.promptKo,
-          domain: c.domain,
-          badge: m.label,
-        });
-      });
-    }
-
-    // 3. Corrected trap sentences
-    for (const t of unit.traps) {
-      pushUnique({
-        id: t.id,
-        en: t.correct,
-        ko: t.korean,
-        domain: t.domain,
-        badge: t.sectionRef?.split('·')[0]?.trim() || t.tag,
-      });
-    }
-
-    // 4. Output prompt sample sentences
-    for (const o of unit.outputPrompts) {
-      if (o.sample) {
-        pushUnique({
-          id: o.id,
-          en: o.sample,
-          ko: o.situationKo,
-          domain: o.domain,
-          badge: '실전 응용',
-        });
-      }
-    }
-
-    return list;
-  }, [unit]);
+  const allExamples = useMemo(() => buildUnitExampleList(unit), [unit]);
 
   const filtered = useMemo(
-    () => (filter === 'all' ? allExamples : allExamples.filter((e) => e.domain === filter)),
+    () =>
+      allExamples
+        .map((row, fullIdx) => ({ row, fullIdx }))
+        .filter(({ row }) => (filter === 'all' ? true : row.domain === filter)),
     [allExamples, filter],
   );
 
-  // Stop playback when unit changes or unmounts
   useEffect(() => {
     autoPlayRef.current = false;
     setAutoPlaying(false);
@@ -114,7 +47,7 @@ export function ExampleBankPane({ unit, ttsLang, ttsRate }: ExampleBankPaneProps
     };
   }, [unit.id]);
 
-  const handlePlayOne = (row: ExampleRow) => {
+  const handlePlayOne = (row: UnitExampleRow) => {
     autoPlayRef.current = false;
     setAutoPlaying(false);
     setPlayingId(row.id);
@@ -147,7 +80,7 @@ export function ExampleBankPane({ unit, ttsLang, ttsRate }: ExampleBankPaneProps
         setPlayingId(null);
         return;
       }
-      const row = filtered[index];
+      const { row } = filtered[index];
       setPlayingId(row.id);
       speakText(row.en, {
         lang: ttsLang,
@@ -169,7 +102,10 @@ export function ExampleBankPane({ unit, ttsLang, ttsRate }: ExampleBankPaneProps
         className="shrink-0 px-3 py-2 border-b flex flex-wrap items-center justify-between gap-1.5"
         style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-surface)' }}
       >
-        <div className="flex items-center gap-1 p-0.5 rounded-lg text-[11px] font-bold" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+        <div
+          className="flex items-center gap-1 p-0.5 rounded-lg text-[11px] font-bold"
+          style={{ backgroundColor: 'var(--bg-subtle)' }}
+        >
           {(
             [
               { id: 'all', label: `전체 ${allExamples.length}` },
@@ -228,7 +164,7 @@ export function ExampleBankPane({ unit, ttsLang, ttsRate }: ExampleBankPaneProps
 
       {/* Scrollable Clean Sentence List */}
       <div className="flex-1 min-h-0 scroll-pane p-2.5 space-y-1.5">
-        {filtered.map((row, idx) => {
+        {filtered.map(({ row, fullIdx }, idx) => {
           const isPlaying = playingId === row.id;
           const isHidden = blindEn && !revealedIds[row.id];
 
@@ -284,24 +220,46 @@ export function ExampleBankPane({ unit, ttsLang, ttsRate }: ExampleBankPaneProps
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (isHidden) {
-                    setRevealedIds((prev) => ({ ...prev, [row.id]: true }));
-                  }
-                  handlePlayOne(row);
-                }}
-                aria-label="예문 발음 듣기"
-                className="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer mt-0.5"
-                style={{
-                  backgroundColor: isPlaying ? 'var(--brand-teal)' : 'var(--bg-surface)',
-                  color: isPlaying ? '#fff' : 'var(--brand-teal)',
-                }}
-              >
-                <Volume2 className="w-3.5 h-3.5" />
-              </button>
+              <div className="flex flex-col items-center gap-1 shrink-0 mt-0.5">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (isHidden) {
+                      setRevealedIds((prev) => ({ ...prev, [row.id]: true }));
+                    }
+                    handlePlayOne(row);
+                  }}
+                  aria-label="예문 발음 듣기"
+                  className="w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer"
+                  style={{
+                    backgroundColor: isPlaying ? 'var(--brand-teal)' : 'var(--bg-surface)',
+                    color: isPlaying ? '#fff' : 'var(--brand-teal)',
+                  }}
+                >
+                  <Volume2 className="w-3.5 h-3.5" />
+                </button>
+
+                {onPracticeAsChunk && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onPracticeAsChunk(fullIdx);
+                    }}
+                    title="이 문장 바로 청크 조립으로 풀기"
+                    aria-label="이 문장 청크 조립으로 풀기"
+                    className="w-7 h-6 rounded-md flex items-center justify-center border cursor-pointer hover:opacity-85"
+                    style={{
+                      backgroundColor: 'var(--bg-surface)',
+                      borderColor: 'var(--border-hairline)',
+                      color: 'var(--brand-navy)',
+                    }}
+                  >
+                    <Puzzle className="w-3 h-3" />
+                  </button>
+                )}
+              </div>
             </div>
           );
         })}

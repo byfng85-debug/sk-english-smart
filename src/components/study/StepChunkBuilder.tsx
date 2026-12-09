@@ -5,6 +5,9 @@ import type { ChunkItem } from '../../types/schema';
 
 interface StepChunkBuilderProps {
   chunks: ChunkItem[];
+  allChunks?: ChunkItem[];
+  initialMode?: 'core' | 'all';
+  initialIndex?: number;
   ttsLang: 'en-US' | 'en-GB';
   ttsRate: number;
   onCompleteStep: () => void;
@@ -22,7 +25,6 @@ function deterministicShuffle(items: string[], seedKey: string): Array<{ idx: nu
     const j = hash % (i + 1);
     [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
   }
-  // Ensure it isn't already in exact original order when >= 2 chunks
   if (indexed.length > 1 && indexed.every((x, i) => x.idx === i)) {
     [indexed[0], indexed[1]] = [indexed[1], indexed[0]];
   }
@@ -31,18 +33,27 @@ function deterministicShuffle(items: string[], seedKey: string): Array<{ idx: nu
 
 export function StepChunkBuilder({
   chunks,
+  allChunks,
+  initialMode = 'core',
+  initialIndex = 0,
   ttsLang,
   ttsRate,
   onCompleteStep,
-  actionLabel = '3단계 3초 즉답으로 →',
+  actionLabel = '3초 즉답으로 →',
 }: StepChunkBuilderProps) {
-  const [itemIdx, setItemIdx] = useState(0);
+  const hasFullSet = Boolean(allChunks && allChunks.length > chunks.length);
+  const [volumeMode, setVolumeMode] = useState<'core' | 'all'>(
+    hasFullSet ? initialMode : 'core',
+  );
+  const [itemIdx, setItemIdx] = useState(initialIndex);
   const [pickedOrder, setPickedOrder] = useState<number[]>([]);
   const [wrongShake, setWrongShake] = useState(false);
   const [activeMutationIdx, setActiveMutationIdx] = useState<number | null>(null);
   const [mutationRevealed, setMutationRevealed] = useState(false);
 
-  const item = chunks[itemIdx];
+  const activeList = volumeMode === 'all' && allChunks?.length ? allChunks : chunks;
+  const safeIdx = Math.min(itemIdx, Math.max(0, activeList.length - 1));
+  const item = activeList[safeIdx];
 
   const shuffled = useMemo(
     () => (item ? deterministicShuffle(item.chunks, item.id) : []),
@@ -54,7 +65,13 @@ export function StepChunkBuilder({
     setWrongShake(false);
     setActiveMutationIdx(null);
     setMutationRevealed(false);
-  }, [itemIdx, item?.id]);
+  }, [safeIdx, item?.id, volumeMode]);
+
+  const handleSwitchMode = (nextMode: 'core' | 'all') => {
+    if (nextMode === volumeMode) return;
+    setVolumeMode(nextMode);
+    setItemIdx(0);
+  };
 
   if (!item) {
     return (
@@ -77,7 +94,7 @@ export function StepChunkBuilder({
   const assembled = pickedOrder.map((i) => item.chunks[i]).join(' ');
   const isComplete = pickedOrder.length === item.chunks.length;
   const isCorrect = isComplete && assembled.trim() === item.chunks.join(' ').trim();
-  const isLast = itemIdx >= chunks.length - 1;
+  const isLast = safeIdx >= activeList.length - 1;
 
   const handlePick = (originalIdx: number) => {
     if (pickedOrder.includes(originalIdx)) return;
@@ -104,14 +121,14 @@ export function StepChunkBuilder({
     if (isLast) {
       onCompleteStep();
     } else {
-      setItemIdx((i) => i + 1);
+      setItemIdx(safeIdx + 1);
     }
   };
 
   return (
-    <div className="h-full flex flex-col justify-between min-h-0 gap-2.5">
-      {/* Header Meta */}
-      <div className="flex items-center justify-between gap-2 shrink-0">
+    <div className="h-full flex flex-col justify-between min-h-0 gap-2">
+      {/* Header Meta + Core vs Full Volume Toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-1.5 shrink-0">
         <div className="flex items-center gap-1.5 min-w-0">
           <span
             className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shrink-0"
@@ -120,26 +137,62 @@ export function StepChunkBuilder({
               color: '#fff',
             }}
           >
-            {item.domain === 'b2b' ? 'B2B 청크' : '일상 청크'}
+            {item.domain === 'b2b' ? 'B2B' : '일상'}
           </span>
-          {item.sectionRef && (
+          {item.sectionRef ? (
             <span
               className="text-[10px] font-bold px-2 py-0.5 rounded-md truncate"
               style={{ backgroundColor: 'var(--brand-amber-soft)', color: 'var(--brand-amber)' }}
             >
               📖 {item.sectionRef}
             </span>
+          ) : (
+            <span
+              className="text-[10px] font-semibold px-2 py-0.5 rounded-md truncate"
+              style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
+            >
+              {item.tag}
+            </span>
           )}
-          <span
-            className="text-[11px] font-semibold px-2 py-0.5 rounded-md truncate hidden sm:inline"
-            style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
-          >
-            {item.tag}
+        </div>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          {hasFullSet && (
+            <div
+              className="flex items-center p-0.5 rounded-lg text-[10px] font-bold"
+              style={{ backgroundColor: 'var(--bg-subtle)' }}
+            >
+              <button
+                type="button"
+                id="chunk-mode-core"
+                onClick={() => handleSwitchMode('core')}
+                className="px-2 py-0.5 rounded-md cursor-pointer transition-all"
+                style={{
+                  backgroundColor: volumeMode === 'core' ? 'var(--bg-surface)' : 'transparent',
+                  color: volumeMode === 'core' ? 'var(--brand-navy)' : 'var(--text-secondary)',
+                }}
+              >
+                핵심 {chunks.length}
+              </button>
+              <button
+                type="button"
+                id="chunk-mode-all"
+                onClick={() => handleSwitchMode('all')}
+                className="px-2 py-0.5 rounded-md cursor-pointer transition-all"
+                style={{
+                  backgroundColor: volumeMode === 'all' ? 'var(--bg-surface)' : 'transparent',
+                  color: volumeMode === 'all' ? 'var(--brand-teal)' : 'var(--text-secondary)',
+                }}
+              >
+                전체 {allChunks!.length}
+              </button>
+            </div>
+          )}
+
+          <span className="text-xs font-mono-num font-bold" style={{ color: 'var(--text-muted)' }}>
+            {safeIdx + 1}/{activeList.length}
           </span>
         </div>
-        <span className="text-xs font-mono-num font-semibold" style={{ color: 'var(--text-muted)' }}>
-          {itemIdx + 1} / {chunks.length}
-        </span>
       </div>
 
       {/* Main Assembly Workspace */}
@@ -209,20 +262,24 @@ export function StepChunkBuilder({
                 );
               })}
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               {wrongShake ? (
                 <span className="text-xs font-semibold" style={{ color: 'var(--brand-crimson)' }}>
-                  어순이 조금 다릅니다! 블록을 탭해 빼거나 초기화하세요.
+                  어순이 조금 다릅니다! 탭해서 빼거나 초기화하세요.
                 </span>
               ) : (
                 <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                  팁: 주어 + 동사 청크부터 먼저 배치하세요.
+                  주어 + 동사 덩어리부터 순서대로 탭하세요.
                 </span>
               )}
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
-                  onClick={() => setPickedOrder(item.chunks.map((_, i) => i))}
+                  onClick={() => {
+                    setPickedOrder(item.chunks.map((_, i) => i));
+                    setWrongShake(false);
+                    speakText(item.answer, { lang: ttsLang, rate: ttsRate });
+                  }}
                   className="text-[11px] font-semibold px-2 py-1 rounded-md cursor-pointer"
                   style={{ color: 'var(--brand-navy)', backgroundColor: 'var(--bg-subtle)' }}
                 >
@@ -244,7 +301,6 @@ export function StepChunkBuilder({
             </div>
           </div>
         ) : (
-          /* Live Sentence Mutation Sandbox (Unlocked after correct assembly) */
           <div
             className="p-3 rounded-xl border space-y-2"
             style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-hairline)' }}
@@ -252,7 +308,7 @@ export function StepChunkBuilder({
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 text-xs font-bold" style={{ color: 'var(--brand-teal)' }}>
                 <CheckCircle2 className="w-4 h-4" />
-                <span>조립 완료! 실시간 문장 변형 도전</span>
+                <span>{item.mutations.length > 0 ? '조립 완료! 실시간 문장 변형 도전' : '조립 완료! 소리 내어 한 번 따라 말해 보세요'}</span>
               </div>
               <button
                 type="button"
@@ -344,6 +400,17 @@ export function StepChunkBuilder({
 
       {/* Bottom Action Bar */}
       <div className="shrink-0 flex items-center gap-2 pt-1">
+        {volumeMode === 'all' && !isLast && (
+          <button
+            type="button"
+            id="btn-chunk-skip-to-speak"
+            onClick={onCompleteStep}
+            className="h-11 px-3 rounded-xl text-xs font-bold border cursor-pointer shrink-0"
+            style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}
+          >
+            즉답으로 →
+          </button>
+        )}
         <button
           type="button"
           id="btn-chunk-next"
@@ -351,7 +418,7 @@ export function StepChunkBuilder({
           className="flex-1 h-11 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-1.5 shadow-xs cursor-pointer transition-transform active:scale-[0.99]"
           style={{ backgroundColor: isCorrect ? 'var(--brand-teal)' : 'var(--brand-navy)' }}
         >
-          <span>{isLast ? actionLabel : '다음 청크 문장 →'}</span>
+          <span>{isLast ? actionLabel : `다음 청크 (${safeIdx + 2}/${activeList.length}) →`}</span>
         </button>
       </div>
     </div>
