@@ -5,4 +5,4 @@ dist/
 .firebaserc
 tsconfig.tsbuildinfo
 .DS_Store
-scans
+/scans
