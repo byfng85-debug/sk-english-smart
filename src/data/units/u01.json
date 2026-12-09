@@ -45,7 +45,8 @@
       "wrong": "The granola lead time very tight this month.",
       "correct": "The granola lead time is very tight this month.",
       "korean": "이번 달 그래놀라 리드타임이 매우 빠듯합니다.",
-      "whyKo": "형용사(tight) 앞에는 반드시 be동사(is)가 와야 합니다. 한국어 '빠듯하다'를 동사처럼 착각해 be동사를 빠뜨리는 대표 실수입니다."
+      "whyKo": "형용사(tight) 앞에는 반드시 be동사(is)가 와야 합니다. 한국어 '빠듯하다'를 동사처럼 착각해 be동사를 빠뜨리는 대표 실수입니다.",
+      "sectionRef": "1A · be동사 필수"
     },
     {
       "id": "u01-trap-2",
@@ -54,7 +55,8 @@
       "wrong": "The oat flake samples from Mulder is on my desk.",
       "correct": "The oat flake samples from Mulder are on my desk.",
       "korean": "Mulder에서 온 귀리 플레이크 샘플들이 제 책상 위에 있습니다.",
-      "whyKo": "전치사구(from Mulder)에 속지 마세요. 진짜 주어는 복수인 samples이므로 are를 씁니다."
+      "whyKo": "전치사구(from Mulder)에 속지 마세요. 진짜 주어는 복수인 samples이므로 are를 씁니다.",
+      "sectionRef": "1A · 복수 수일치"
     },
     {
       "id": "u01-trap-3",
@@ -63,7 +65,8 @@
       "wrong": "Here your revised B/L for the Busan shipment.",
       "correct": "Here's your revised B/L for the Busan shipment.",
       "korean": "부산 선적 건 수정된 B/L 여기 있습니다.",
-      "whyKo": "'여기 ~ 있습니다'는 구어·이메일 모두 Here's (= Here is) + 단수명사 / Here are + 복수명사 구조를 씁니다."
+      "whyKo": "'여기 ~ 있습니다'는 구어·이메일 모두 Here's (= Here is) + 단수명사 / Here are + 복수명사 구조를 씁니다.",
+      "sectionRef": "1C · Here's 전달"
     },
     {
       "id": "u01-trap-4",
@@ -72,7 +75,8 @@
       "wrong": "I'm tired, but I no hungry right now.",
       "correct": "I'm tired, but I'm not hungry right now.",
       "korean": "피곤하지만 지금 배고프진 않아요.",
-      "whyKo": "be동사 부정은 no가 아니라 am not / isn't / aren't를 사용합니다."
+      "whyKo": "be동사 부정은 no가 아니라 am not / isn't / aren't를 사용합니다.",
+      "sectionRef": "1B · be동사 부정"
     }
   ],
   "chunks": [
@@ -81,7 +85,12 @@
       "domain": "b2b",
       "tag": "B/L·선적",
       "korean": "수정된 B/L과 COA가 지금 준비되어 있습니다.",
-      "chunks": ["The revised B/L and COA", "are ready", "for customs clearance", "right now."],
+      "chunks": [
+        "The revised B/L and COA",
+        "are ready",
+        "for customs clearance",
+        "right now."
+      ],
       "answer": "The revised B/L and COA are ready for customs clearance right now.",
       "mutations": [
         {
@@ -94,14 +103,20 @@
           "promptKo": "통관용 수정 B/L 여기 있습니다.",
           "answer": "Here's the revised B/L for customs clearance."
         }
-      ]
+      ],
+      "sectionRef": "1A · 복수 주어 are"
     },
     {
       "id": "u01-chunk-2",
       "domain": "b2b",
       "tag": "알레르기·교차오염",
       "korean": "Dailycer의 이 귀리 라인은 견과류 교차오염이 없습니다.",
-      "chunks": ["This oat line", "at Dailycer", "is completely free", "from nut cross-contamination."],
+      "chunks": [
+        "This oat line",
+        "at Dailycer",
+        "is completely free",
+        "from nut cross-contamination."
+      ],
       "answer": "This oat line at Dailycer is completely free from nut cross-contamination.",
       "mutations": [
         {
@@ -114,14 +129,20 @@
           "promptKo": "그 압착 귀리들은 DSF 규격에 적합합니다.",
           "answer": "Those rolled oats are suitable for DSF's spec."
         }
-      ]
+      ],
+      "sectionRef": "1A · 단수 주어 is"
     },
     {
       "id": "u01-chunk-3",
       "domain": "b2b",
       "tag": "부재중 회신",
       "korean": "저는 이번 주 금요일까지 부재중이며, 긴급 건은 김 대리가 담당입니다.",
-      "chunks": ["I'm out of the office", "until Friday,", "and Jay is", "in charge of urgent orders."],
+      "chunks": [
+        "I'm out of the office",
+        "until Friday,",
+        "and Jay is",
+        "in charge of urgent orders."
+      ],
       "answer": "I'm out of the office until Friday, and Jay is in charge of urgent orders.",
       "mutations": [
         {
@@ -129,14 +150,19 @@
           "promptKo": "저는 월요일 오전에 다시 자리에 돌아옵니다.",
           "answer": "I'm back in the office on Monday morning."
         }
-      ]
+      ],
+      "sectionRef": "1B · I'm 축약"
     },
     {
       "id": "u01-chunk-4",
       "domain": "daily",
       "tag": "일상·날씨",
       "korean": "오늘 해는 쨍쨍하지만 따뜻하진 않네요.",
-      "chunks": ["It's sunny today,", "but it isn't", "warm at all."],
+      "chunks": [
+        "It's sunny today,",
+        "but it isn't",
+        "warm at all."
+      ],
       "answer": "It's sunny today, but it isn't warm at all.",
       "mutations": [
         {
@@ -144,7 +170,8 @@
           "promptKo": "좀 춥네요. 창문 좀 닫아주실 수 있나요?",
           "answer": "I'm cold. Can you close the window, please?"
         }
-      ]
+      ],
+      "sectionRef": "1B · It's / isn't"
     }
   ],
   "speakDrills": [
@@ -159,7 +186,8 @@
         "Mulder's granola lead time is 6 weeks right now."
       ],
       "hint": "Mulder's granola lead time is ... right now.",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "1A · 단수 is"
     },
     {
       "id": "u01-spk-2",
@@ -172,7 +200,8 @@
         "New oat samples from CCP are at our office."
       ],
       "hint": "The new oat samples from CCP are ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "1A · 복수 are"
     },
     {
       "id": "u01-spk-3",
@@ -185,7 +214,8 @@
         "Thanks. That is very kind of you."
       ],
       "hint": "Thank you. That's very ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "1C · That's"
     },
     {
       "id": "u01-spk-4",
@@ -198,7 +228,8 @@
         "These raw materials aren't gluten-free."
       ],
       "hint": "These ingredients aren't ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "1B · aren't 부정"
     },
     {
       "id": "u01-spk-5",
@@ -210,7 +241,8 @@
         "I am out of the office this afternoon."
       ],
       "hint": "I'm out of the office ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "1B · I'm 축약"
     },
     {
       "id": "u01-spk-6",
@@ -223,7 +255,8 @@
         "It's 10. You are late again."
       ],
       "hint": "It's 10:00. You're ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "1B · It's / You're"
     },
     {
       "id": "u01-spk-7",
@@ -235,7 +268,8 @@
         "Here is your key. Thank you."
       ],
       "hint": "Here's your key...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "1C · Here's"
     }
   ],
   "outputPrompts": [
@@ -252,6 +286,65 @@
       "situationKo": "오늘 컨디션이나 날씨를 `I'm ... / It's ...` 축약형으로 한 줄 적어 보세요.",
       "starter": "I'm a bit tired today, but...",
       "sample": "I'm a bit tired today, but I'm ready for my morning coffee."
+    }
+  ],
+  "sections": [
+    {
+      "code": "1A",
+      "titleKo": "be동사 기본형 · 주어 수일치",
+      "formula": "I am / he·she·it is / we·you·they are",
+      "patternEn": "My name is ... / My favorite sports are ...",
+      "businessBridgeEn": "The oat flake samples from Mulder are on my desk.",
+      "businessBridgeKo": "Mulder에서 온 귀리 샘플들이 제 책상 위에 있습니다.",
+      "miniCheck": {
+        "promptKo": "복수 주어 + 전치사구 함정",
+        "question": "The new granola samples from CCP ___ ready for DSF.",
+        "options": [
+          "is",
+          "are",
+          "am"
+        ],
+        "answerIndex": 1,
+        "explainKo": "from CCP는 수식어이고 진짜 주어는 복수(samples)이므로 are를 씁니다."
+      }
+    },
+    {
+      "code": "1B",
+      "titleKo": "긍정·부정 축약형 (I'm / isn't / aren't)",
+      "formula": "he's not (= he isn't) / they're not (= they aren't)",
+      "patternEn": "I'm tired, but I'm not hungry. / It isn't warm.",
+      "businessBridgeEn": "These oat lots aren't gluten-free yet.",
+      "businessBridgeKo": "이 귀리 로트들은 아직 글루텐 프리 인증 상태가 아닙니다.",
+      "miniCheck": {
+        "promptKo": "be동사 부정 축약",
+        "question": "The revised B/L ___ ready yet.",
+        "options": [
+          "no",
+          "isn't",
+          "aren't"
+        ],
+        "answerIndex": 1,
+        "explainKo": "단수 주어(B/L)의 be동사 부정은 isn't (= is not)를 사용합니다."
+      }
+    },
+    {
+      "code": "1C",
+      "titleKo": "지시 축약 표현 (that's / there's / here's)",
+      "formula": "that's = that is / there's = there is / here's = here is",
+      "patternEn": "Thank you. That's very nice of you. / Here's your key.",
+      "businessBridgeEn": "Here's your revised B/L for Busan customs clearance.",
+      "businessBridgeKo": "부산 통관용 수정 B/L 여기 있습니다.",
+      "miniCheck": {
+        "promptKo": "서류 전달 필수 패턴",
+        "question": "___ the updated COA for our March shipment.",
+        "options": [
+          "Here",
+          "Here's",
+          "Here are"
+        ],
+        "answerIndex": 1,
+        "explainKo": "단수 명사(the updated COA)를 건넬 때는 Here's (= Here is)를 씁니다."
+      }
     }
   ]
 }

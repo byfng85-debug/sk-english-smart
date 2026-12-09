@@ -45,7 +45,8 @@
       "wrong": "Is ready the customs clearance for DSC?",
       "correct": "Is the customs clearance for DSC ready?",
       "korean": "DSC 건 통관이 준비되었나요?",
-      "whyKo": "교재 2A 핵심! Is + 주어(the customs clearance) + 형용사/부사(ready) 어순을 지켜야 합니다. (not Is at home your mother?)"
+      "whyKo": "교재 2A 핵심! Is + 주어(the customs clearance) + 형용사/부사(ready) 어순을 지켜야 합니다. (not Is at home your mother?)",
+      "sectionRef": "2A · 의문문 어순"
     },
     {
       "id": "u02-trap-2",
@@ -54,7 +55,8 @@
       "wrong": "How much is the organic oat flakes per ton?",
       "correct": "How much are the organic oat flakes per ton?",
       "korean": "유기농 귀리 플레이크는 톤당 얼마인가요?",
-      "whyKo": "oat flakes는 복수이므로 How much are ...?로 물어야 자연스럽습니다."
+      "whyKo": "oat flakes는 복수이므로 How much are ...?로 물어야 자연스럽습니다.",
+      "sectionRef": "2B · How much are"
     },
     {
       "id": "u02-trap-3",
@@ -63,7 +65,8 @@
       "wrong": "Is the B/L accurate? — Yes, it's.",
       "correct": "Is the B/L accurate? — Yes, it is.",
       "korean": "B/L 내용이 정확한가요? — 네, 맞습니다.",
-      "whyKo": "긍정 짧은 대답(Yes, I am / Yes, it is / Yes, they are)은 절대 축약하지 않습니다!"
+      "whyKo": "긍정 짧은 대답(Yes, I am / Yes, it is / Yes, they are)은 절대 축약하지 않습니다!",
+      "sectionRef": "2C · 긍정 짧은 답"
     },
     {
       "id": "u02-trap-4",
@@ -72,7 +75,8 @@
       "wrong": "Are new your running shoes?",
       "correct": "Are your running shoes new?",
       "korean": "러닝화 새로 산 거야?",
-      "whyKo": "be동사 뒤에는 반드시 주어(your running shoes)가 먼저 오고 형용사(new)가 뒤에 옵니다."
+      "whyKo": "be동사 뒤에는 반드시 주어(your running shoes)가 먼저 오고 형용사(new)가 뒤에 옵니다.",
+      "sectionRef": "2A · 의문문 어순"
     }
   ],
   "chunks": [
@@ -81,7 +85,12 @@
       "domain": "b2b",
       "tag": "샘플 검토·CCP",
       "korean": "CCP의 그래놀라 샘플들이 품질 평가할 준비가 되었나요?",
-      "chunks": ["Are the granola samples", "from CCP", "ready for", "quality evaluation?"],
+      "chunks": [
+        "Are the granola samples",
+        "from CCP",
+        "ready for",
+        "quality evaluation?"
+      ],
       "answer": "Are the granola samples from CCP ready for quality evaluation?",
       "mutations": [
         {
@@ -94,14 +103,20 @@
           "promptKo": "아니요, 아직 안 됐어요.",
           "answer": "No, they aren't."
         }
-      ]
+      ],
+      "sectionRef": "2A · Are + 복수주어"
     },
     {
       "id": "u02-chunk-2",
       "domain": "b2b",
       "tag": "리드타임·Why",
       "korean": "이번 분기 Dailycer 귀리 리드타임이 왜 이렇게 긴가요?",
-      "chunks": ["Why is", "Dailycer's oat lead time", "so long", "this quarter?"],
+      "chunks": [
+        "Why is",
+        "Dailycer's oat lead time",
+        "so long",
+        "this quarter?"
+      ],
       "answer": "Why is Dailycer's oat lead time so long this quarter?",
       "mutations": [
         {
@@ -109,14 +124,20 @@
           "promptKo": "이번 달 해상 운임이 왜 이렇게 비싼가요?",
           "answer": "Why is the ocean freight so expensive this month?"
         }
-      ]
+      ],
+      "sectionRef": "2B · Why is"
     },
     {
       "id": "u02-chunk-3",
       "domain": "b2b",
       "tag": "선적 위치·Where's",
       "korean": "DSF 3월 선적분 원본 B/L은 지금 어디에 있나요?",
-      "chunks": ["Where's", "the original B/L", "for DSF's", "March shipment?"],
+      "chunks": [
+        "Where's",
+        "the original B/L",
+        "for DSF's",
+        "March shipment?"
+      ],
       "answer": "Where's the original B/L for DSF's March shipment?",
       "mutations": [
         {
@@ -124,14 +145,19 @@
           "promptKo": "Mulder 쪽 담당자는 지금 자리에 있나요?",
           "answer": "Is our contact at Mulder in the office?"
         }
-      ]
+      ],
+      "sectionRef": "2B · Where's 축약"
     },
     {
       "id": "u02-chunk-4",
       "domain": "daily",
       "tag": "일상·안부",
       "korean": "부모님은 잘 지내시니? — 네, 잘 지내세요.",
-      "chunks": ["How are", "your parents?", "— They're fine."],
+      "chunks": [
+        "How are",
+        "your parents?",
+        "— They're fine."
+      ],
       "answer": "How are your parents? — They're fine.",
       "mutations": [
         {
@@ -139,7 +165,8 @@
           "promptKo": "나 늦었어? — 아니, 제시간에 왔어.",
           "answer": "Am I late? — No, you're on time."
         }
-      ]
+      ],
+      "sectionRef": "2B · How are"
     }
   ],
   "speakDrills": [
@@ -154,7 +181,8 @@
         "Is Mulder's container on time?"
       ],
       "hint": "Is the Mulder container on ...?",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "2A · Is + 주어"
     },
     {
       "id": "u02-spk-2",
@@ -166,7 +194,8 @@
         "Are these oats free from nut cross-contamination?"
       ],
       "hint": "Are these oats safe from ...?",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "2A · Are + 복수"
     },
     {
       "id": "u02-spk-3",
@@ -178,7 +207,8 @@
         "Where is the latest COA for this shipment?"
       ],
       "hint": "Where's the latest COA ...?",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "2B · Where's"
     },
     {
       "id": "u02-spk-4",
@@ -191,7 +221,8 @@
         "How much is CCP's crunchy granola per kg?"
       ],
       "hint": "How much is ... per kilogram?",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "2B · How much is"
     },
     {
       "id": "u02-spk-5",
@@ -203,7 +234,8 @@
         "Is the manager at DSC in the office today?"
       ],
       "hint": "Is the DSC manager in ...?",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "2A · Is + 주어"
     },
     {
       "id": "u02-spk-6",
@@ -216,7 +248,8 @@
         "Is this your seat? No, it's not."
       ],
       "hint": "Is this your seat? No, ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "2C · No, it isn't"
     },
     {
       "id": "u02-spk-7",
@@ -228,7 +261,8 @@
         "What is your phone number?"
       ],
       "hint": "What's your ...?",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "2B · What's"
     }
   ],
   "outputPrompts": [
@@ -245,6 +279,64 @@
       "situationKo": "동료에게 회의실 위치나 점심 메뉴를 `Where's / What's`로 물어보는 한 줄을 적어 보세요.",
       "starter": "Where's...",
       "sample": "Where's the afternoon tasting meeting, and is everyone ready?"
+    }
+  ],
+  "sections": [
+    {
+      "code": "2A",
+      "titleKo": "be동사 의문문 어순 (도치 규칙)",
+      "formula": "Am/Is/Are + [주어] + [형용사/위치]? (not Is + 형용사 + 주어)",
+      "patternEn": "Is your mother at home? / Are your shoes new?",
+      "businessBridgeEn": "Is the customs clearance for DSC ready today?",
+      "businessBridgeKo": "오늘 DSC 건 통관이 준비되었나요?",
+      "miniCheck": {
+        "promptKo": "교재 2A 핵심 어순",
+        "question": "올바른 의문문 어순을 고르세요:",
+        "options": [
+          "Is ready the shipment?",
+          "Is the shipment ready?"
+        ],
+        "answerIndex": 1,
+        "explainKo": "Is/Are 바로 뒤에 반드시 주어(the shipment)가 먼저 와야 합니다."
+      }
+    },
+    {
+      "code": "2B",
+      "titleKo": "의문사 질문 & 축약 (Where's / What's / How much)",
+      "formula": "Where's / What's / Who's / How much are + 복수명사?",
+      "patternEn": "Where's Lucy? / How much are they? / Why is it expensive?",
+      "businessBridgeEn": "How much are the organic oat flakes per ton?",
+      "businessBridgeKo": "유기농 귀리 플레이크는 톤당 얼마인가요?",
+      "miniCheck": {
+        "promptKo": "복수 단가 문의",
+        "question": "___ the gluten-free granola samples from CCP?",
+        "options": [
+          "Where's",
+          "Where is",
+          "Where are"
+        ],
+        "answerIndex": 2,
+        "explainKo": "samples는 복수이므로 Where's가 아니라 Where are를 씁니다."
+      }
+    },
+    {
+      "code": "2C",
+      "titleKo": "짧은 대답 (긍정 축약 절대 금지!)",
+      "formula": "Yes, I am / Yes, it is (축약 X) · No, it isn't / No, they aren't",
+      "patternEn": "Is your friend Japanese? — Yes, he is. (not Yes, he's.)",
+      "businessBridgeEn": "Is the allergen certificate valid? — Yes, it is.",
+      "businessBridgeKo": "알레르기 확인서가 유효한가요? — 네, 맞습니다.",
+      "miniCheck": {
+        "promptKo": "교재 2C 대표 함정",
+        "question": "Is the revised B/L accurate? — ___",
+        "options": [
+          "Yes, it's.",
+          "Yes, it is.",
+          "Yes, is it."
+        ],
+        "answerIndex": 1,
+        "explainKo": "긍정 짧은 대답(Yes, it is / Yes, they are)은 절대 축약하지 않습니다."
+      }
     }
   ]
 }

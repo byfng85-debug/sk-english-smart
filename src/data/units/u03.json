@@ -38,7 +38,8 @@
       "wrong": "We reviewing the granola samples with DSF right now.",
       "correct": "We're reviewing the granola samples with DSF right now.",
       "korean": "우리는 지금 DSF와 그래놀라 샘플을 검토하고 있습니다.",
-      "whyKo": "-ing만 단독으로 동사가 될 수 없습니다. 반드시 am/is/are + -ing(We're reviewing) 형태를 갖춰야 합니다."
+      "whyKo": "-ing만 단독으로 동사가 될 수 없습니다. 반드시 am/is/are + -ing(We're reviewing) 형태를 갖춰야 합니다.",
+      "sectionRef": "3A · be동사 누락"
     },
     {
       "id": "u03-trap-2",
@@ -47,7 +48,8 @@
       "wrong": "Dailycer is shiping the oat container this week.",
       "correct": "Dailycer is shipping the oat container this week.",
       "korean": "Dailycer가 이번 주 귀리 컨테이너를 선적하고 있습니다.",
-      "whyKo": "단모음+단자음(run→running, sit→sitting, ship→shipping)은 끝 자음을 한 번 더 쓰고 -ing를 붙입니다."
+      "whyKo": "단모음+단자음(run→running, sit→sitting, ship→shipping)은 끝 자음을 한 번 더 쓰고 -ing를 붙입니다.",
+      "sectionRef": "3B · -ing 스펠링"
     },
     {
       "id": "u03-trap-3",
@@ -56,7 +58,8 @@
       "wrong": "The customs broker isn't wait for the original B/L anymore.",
       "correct": "The customs broker isn't waiting for the original B/L anymore.",
       "korean": "관세사가 더 이상 원본 B/L을 기다리고 있지 않습니다.",
-      "whyKo": "부정문에서도 isn't/aren't 뒤에 반드시 -ing(waiting)를 유지해야 합니다."
+      "whyKo": "부정문에서도 isn't/aren't 뒤에 반드시 -ing(waiting)를 유지해야 합니다.",
+      "sectionRef": "3A · 부정 진행형"
     },
     {
       "id": "u03-trap-4",
@@ -65,7 +68,8 @@
       "wrong": "We have dinner now. Can I call you later?",
       "correct": "We're having dinner now. Can I call you later?",
       "korean": "지금 저녁 먹고 있어요. 나중에 전화해도 될까요?",
-      "whyKo": "말하는 시점(now)에 일어나고 있는 행동은 단순현재가 아닌 현재진행형(We're having)을 씁니다."
+      "whyKo": "말하는 시점(now)에 일어나고 있는 행동은 단순현재가 아닌 현재진행형(We're having)을 씁니다.",
+      "sectionRef": "3B · 지금(now) 진행"
     }
   ],
   "chunks": [
@@ -74,7 +78,12 @@
       "domain": "b2b",
       "tag": "샘플 검토·DSF",
       "korean": "저희 품질팀이 지금 Mulder의 신규 귀리 샘플을 테스트하고 있습니다.",
-      "chunks": ["Our QA team", "is testing", "Mulder's new oat samples", "right now."],
+      "chunks": [
+        "Our QA team",
+        "is testing",
+        "Mulder's new oat samples",
+        "right now."
+      ],
       "answer": "Our QA team is testing Mulder's new oat samples right now.",
       "mutations": [
         {
@@ -87,14 +96,20 @@
           "promptKo": "우리는 지금 DSF와 최종 스펙을 확인하고 있습니다.",
           "answer": "We're checking the final spec with DSF right now."
         }
-      ]
+      ],
+      "sectionRef": "3A · is + -ing"
     },
     {
       "id": "u03-chunk-2",
       "domain": "b2b",
       "tag": "통관·B/L",
       "korean": "CCP가 수정된 B/L과 알레르기 확인서를 지금 준비하고 있습니다.",
-      "chunks": ["CCP is preparing", "the revised B/L", "and allergen certificate", "right now."],
+      "chunks": [
+        "CCP is preparing",
+        "the revised B/L",
+        "and allergen certificate",
+        "right now."
+      ],
       "answer": "CCP is preparing the revised B/L and allergen certificate right now.",
       "mutations": [
         {
@@ -102,14 +117,20 @@
           "promptKo": "우리는 부산항 통관 승인을 기다리고 있습니다.",
           "answer": "We're waiting for customs clearance at Busan port."
         }
-      ]
+      ],
+      "sectionRef": "3A · is preparing"
     },
     {
       "id": "u03-chunk-3",
       "domain": "b2b",
       "tag": "부재중·회신",
       "korean": "제가 지금 유럽 출장 중이라 이메일 확인이 늦어지고 있습니다.",
-      "chunks": ["I'm traveling", "in Europe this week,", "so I'm replying", "a bit slowly."],
+      "chunks": [
+        "I'm traveling",
+        "in Europe this week,",
+        "so I'm replying",
+        "a bit slowly."
+      ],
       "answer": "I'm traveling in Europe this week, so I'm replying a bit slowly.",
       "mutations": [
         {
@@ -117,14 +138,19 @@
           "promptKo": "지금 DSC와 미팅 중입니다. 1시간 뒤에 전화드릴게요.",
           "answer": "I'm having a meeting with DSC now. I'll call you in an hour."
         }
-      ]
+      ],
+      "sectionRef": "3B · 일시적 출장"
     },
     {
       "id": "u03-chunk-4",
       "domain": "daily",
       "tag": "일상·집중",
       "korean": "조용히 좀 해줘. 나 지금 일하는 중이야.",
-      "chunks": ["Please be quiet.", "I'm working", "right now."],
+      "chunks": [
+        "Please be quiet.",
+        "I'm working",
+        "right now."
+      ],
       "answer": "Please be quiet. I'm working right now.",
       "mutations": [
         {
@@ -132,7 +158,8 @@
           "promptKo": "TV 꺼도 돼. 나 안 보고 있어.",
           "answer": "You can turn off the TV. I'm not watching it."
         }
-      ]
+      ],
+      "sectionRef": "3B · 지금 진행"
     }
   ],
   "speakDrills": [
@@ -147,7 +174,8 @@
         "Dailycer's packing the April oat shipment now."
       ],
       "hint": "Dailycer is packing the ... right now.",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "3A · is packing"
     },
     {
       "id": "u03-spk-2",
@@ -160,7 +188,8 @@
         "We're waiting for customs clearance from our broker."
       ],
       "hint": "We're waiting for ... from our broker.",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "3A · We're waiting"
     },
     {
       "id": "u03-spk-3",
@@ -173,7 +202,8 @@
         "DSC is tasting the new honey granola samples today."
       ],
       "hint": "DSC is reviewing the new ... today.",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "3A · is reviewing"
     },
     {
       "id": "u03-spk-4",
@@ -185,7 +215,8 @@
         "The plant is cleaning the line to prevent cross-contamination."
       ],
       "hint": "The factory is cleaning the line to ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "3A · is cleaning"
     },
     {
       "id": "u03-spk-5",
@@ -197,7 +228,8 @@
         "I am writing an email to Mulder about the lead time."
       ],
       "hint": "I'm writing an email to Mulder ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "3B · write→writing"
     },
     {
       "id": "u03-spk-6",
@@ -210,7 +242,8 @@
         "The weather is nice. It isn't raining."
       ],
       "hint": "The weather is nice. It's not ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "3A · It's not -ing"
     },
     {
       "id": "u03-spk-7",
@@ -222,7 +255,8 @@
         "We are having dinner now. Can I call you later?"
       ],
       "hint": "We're having dinner now. Can I ...?",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "3B · having dinner now"
     }
   ],
   "outputPrompts": [
@@ -239,6 +273,46 @@
       "situationKo": "지금 하고 있는 일과 안 하고 있는 일을 대비해 한 줄 적어 보세요.",
       "starter": "I'm ..., I'm not ...",
       "sample": "I'm practicing English on my Fold right now, and I'm not scrolling social media."
+    }
+  ],
+  "sections": [
+    {
+      "code": "3A",
+      "titleKo": "현재진행형 구조 (am/is/are + -ing)",
+      "formula": "주어 + am/is/are (not) + 동사-ing (be동사 생략 금지!)",
+      "patternEn": "I'm working. I'm not watching TV. / They're running.",
+      "businessBridgeEn": "Our QA team is testing Mulder's new oat samples.",
+      "businessBridgeKo": "품질팀이 지금 Mulder 신규 귀리 샘플을 테스트 중입니다.",
+      "miniCheck": {
+        "promptKo": "be동사 + -ing 필수 조합",
+        "question": "We ___ the allergen spec with DSF right now.",
+        "options": [
+          "reviewing",
+          "are reviewing",
+          "are review"
+        ],
+        "answerIndex": 1,
+        "explainKo": "현재진행형은 반드시 be동사(are)와 -ing(reviewing)가 함께 와야 합니다."
+      }
+    },
+    {
+      "code": "3B",
+      "titleKo": "지금(now) 진행 상황 & -ing 스펠링 규칙",
+      "formula": "write→writing (e탈락) · ship→shipping (자음2번) · lie→lying",
+      "patternEn": "Please be quiet. I'm working. / We're having dinner now.",
+      "businessBridgeEn": "Dailycer is shipping our oat container this week.",
+      "businessBridgeKo": "Dailycer가 이번 주 귀리 컨테이너를 선적하고 있습니다.",
+      "miniCheck": {
+        "promptKo": "교재 3B 스펠링 체크",
+        "question": "Mulder is ___ the urgent order right now. (ship)",
+        "options": [
+          "shiping",
+          "shipping",
+          "ship"
+        ],
+        "answerIndex": 1,
+        "explainKo": "단모음+단자음(run→running, sit→sitting, ship→shipping)은 끝 자음을 두 번 씁니다."
+      }
     }
   ]
 }

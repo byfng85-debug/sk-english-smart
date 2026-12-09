@@ -191,13 +191,22 @@ export function StepInstantSpeak({
             >
               {drill.domain === 'b2b' ? 'B2B' : '일상'}
             </span>
-            <span
-              className="text-[11px] font-semibold px-2 py-0.5 rounded-md truncate"
-              style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
-            >
-              {current.unitNumber ? `U${current.unitNumber} · ` : ''}
-              {drill.tag}
-            </span>
+            {drill.sectionRef ? (
+              <span
+                className="text-[10px] font-bold px-2 py-0.5 rounded-md truncate"
+                style={{ backgroundColor: 'var(--brand-amber-soft)', color: 'var(--brand-amber)' }}
+              >
+                📖 {drill.sectionRef}
+              </span>
+            ) : (
+              <span
+                className="text-[11px] font-semibold px-2 py-0.5 rounded-md truncate"
+                style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
+              >
+                {current.unitNumber ? `U${current.unitNumber} · ` : ''}
+                {drill.tag}
+              </span>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">

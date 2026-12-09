@@ -112,9 +112,9 @@ export function StepChunkBuilder({
     <div className="h-full flex flex-col justify-between min-h-0 gap-2.5">
       {/* Header Meta */}
       <div className="flex items-center justify-between gap-2 shrink-0">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 min-w-0">
           <span
-            className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md"
+            className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shrink-0"
             style={{
               backgroundColor: item.domain === 'b2b' ? 'var(--brand-navy)' : 'var(--brand-teal)',
               color: '#fff',
@@ -122,8 +122,16 @@ export function StepChunkBuilder({
           >
             {item.domain === 'b2b' ? 'B2B 청크' : '일상 청크'}
           </span>
+          {item.sectionRef && (
+            <span
+              className="text-[10px] font-bold px-2 py-0.5 rounded-md truncate"
+              style={{ backgroundColor: 'var(--brand-amber-soft)', color: 'var(--brand-amber)' }}
+            >
+              📖 {item.sectionRef}
+            </span>
+          )}
           <span
-            className="text-[11px] font-semibold px-2 py-0.5 rounded-md"
+            className="text-[11px] font-semibold px-2 py-0.5 rounded-md truncate hidden sm:inline"
             style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
           >
             {item.tag}

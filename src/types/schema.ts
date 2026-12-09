@@ -15,10 +15,29 @@ export interface UnitYouTube {
   clips: YouTubeClip[];
 }
 
+export interface SectionMiniCheck {
+  promptKo: string;
+  question: string;
+  options: string[];
+  answerIndex: number;
+  explainKo: string;
+}
+
+export interface TextbookSectionBridge {
+  code: string;             // e.g. "1A", "1B", "1C"
+  titleKo: string;          // e.g. "주어별 am/is/are 수일치"
+  formula: string;          // e.g. "I am / he·she·it is / we·you·they are"
+  patternEn: string;        // Core textbook pattern skeleton
+  businessBridgeEn: string; // Real B2B grain trade application
+  businessBridgeKo: string;
+  miniCheck: SectionMiniCheck;
+}
+
 export interface TrapItem {
   id: string;
   domain: DomainType;
   tag: string;
+  sectionRef?: string;
   wrong: string;
   correct: string;
   korean: string;
@@ -35,6 +54,7 @@ export interface ChunkItem {
   id: string;
   domain: DomainType;
   tag: string;
+  sectionRef?: string;
   korean: string;
   chunks: string[];
   answer: string;
@@ -45,6 +65,7 @@ export interface SpeakDrillItem {
   id: string;
   domain: DomainType;
   tag: string;
+  sectionRef?: string;
   korean: string;
   target: string;
   acceptable?: string[];
@@ -72,6 +93,7 @@ export interface UnitModule {
     exercises: string;
   };
   youtube: UnitYouTube;
+  sections?: TextbookSectionBridge[];
   traps: TrapItem[];
   chunks: ChunkItem[];
   speakDrills: SpeakDrillItem[];

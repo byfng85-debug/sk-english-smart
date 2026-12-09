@@ -104,9 +104,9 @@ export function DailyRoutineHome({
                   </div>
                 </div>
                 <div className="rounded-xl bg-white/10 px-2.5 py-2">
-                  <div className="text-[10px] text-white/70">2. 유닛 핵심</div>
+                  <div className="text-[10px] text-white/70">2. 교재 A·B·C + 핵심</div>
                   <div className="text-xs font-bold font-mono-num mt-0.5">
-                    오답 {plan.coreTraps.length} · 청크 {plan.coreChunks.length}
+                    개념 {focusUnit.sections?.length ?? 0} · 오답 {plan.coreTraps.length} · 청크 {plan.coreChunks.length}
                   </div>
                 </div>
                 <div className="rounded-xl bg-white/10 px-2.5 py-2">

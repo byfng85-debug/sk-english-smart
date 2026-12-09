@@ -64,11 +64,29 @@
       }
     ]
   },
+  "sections": [
+    {
+      "code": "1A",
+      "titleKo": "be동사 기본형 · 주어 수일치",
+      "formula": "I am / he·she·it is / we·you·they are",
+      "patternEn": "My name is ... / My favorite sports are ...",
+      "businessBridgeEn": "The oat flake samples from Mulder are on my desk.",
+      "businessBridgeKo": "Mulder에서 온 귀리 샘플들이 제 책상 위에 있습니다.",
+      "miniCheck": {
+        "promptKo": "복수 주어 + 전치사구 함정",
+        "question": "The new granola samples from CCP ___ ready.",
+        "options": ["is", "are", "am"],
+        "answerIndex": 1,
+        "explainKo": "진짜 주어는 복수(samples)이므로 are를 씁니다."
+      }
+    }
+  ],
   "traps": [
     {
       "id": "u01-trap-1",
       "domain": "b2b",
       "tag": "리드타임",
+      "sectionRef": "1A · be동사 필수",
       "wrong": "The granola lead time very tight right now.",
       "correct": "The granola lead time is very tight right now.",
       "korean": "지금 그래놀라 리드타임이 매우 빠듯합니다.",

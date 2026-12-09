@@ -6,6 +6,7 @@ import { ScanViewer } from '../study/ScanViewer';
 import { StepChunkBuilder } from '../study/StepChunkBuilder';
 import { StepInstantSpeak } from '../study/StepInstantSpeak';
 import { StepMySentence } from '../study/StepMySentence';
+import { StepTextbookBridge } from '../study/StepTextbookBridge';
 import { StepTrapContrast } from '../study/StepTrapContrast';
 
 interface RoutineRunnerProps {
@@ -31,7 +32,7 @@ interface RoutineRunnerProps {
   onJumpShadowing: (unitId: string) => void;
 }
 
-type RoutinePhase = 'review' | 'trap' | 'chunk' | 'speak' | 'output' | 'done';
+type RoutinePhase = 'review' | 'bridge' | 'trap' | 'chunk' | 'speak' | 'output' | 'done';
 
 export function RoutineRunner({
   mode,
@@ -55,12 +56,15 @@ export function RoutineRunner({
   onExit,
   onJumpShadowing,
 }: RoutineRunnerProps) {
+  const hasBridge = Boolean(plan?.focusUnit.sections?.length);
   const initialPhase: RoutinePhase =
     mode === 'quick'
       ? 'speak'
       : plan && plan.reviewDrills.length > 0
         ? 'review'
-        : 'trap';
+        : hasBridge
+          ? 'bridge'
+          : 'trap';
 
   const [phase, setPhase] = useState<RoutinePhase>(initialPhase);
   const [showScanPeek, setShowScanPeek] = useState(isUnfolded && mode === 'daily');
@@ -68,9 +72,15 @@ export function RoutineRunner({
   const phaseOrder: RoutinePhase[] =
     mode === 'quick'
       ? ['speak', 'done']
-      : plan && plan.reviewDrills.length > 0
-        ? ['review', 'trap', 'chunk', 'speak', 'output', 'done']
-        : ['trap', 'chunk', 'speak', 'output', 'done'];
+      : [
+          ...(plan && plan.reviewDrills.length > 0 ? (['review'] as RoutinePhase[]) : []),
+          ...(hasBridge ? (['bridge'] as RoutinePhase[]) : []),
+          'trap',
+          'chunk',
+          'speak',
+          'output',
+          'done',
+        ];
 
   const currentIdx = Math.max(0, phaseOrder.indexOf(phase));
   const progressPct =
@@ -80,10 +90,11 @@ export function RoutineRunner({
 
   const phaseLabel: Record<RoutinePhase, string> = {
     review: '1/4 망각곡선 복습 카드',
-    trap: mode === 'daily' && plan?.reviewDrills.length ? '2/4 오늘 유닛 핵심 · 오답 대비' : '1/4 오늘 유닛 핵심 · 오답 대비',
-    chunk: '오늘 유닛 핵심 · 청크 조립',
-    speak: mode === 'quick' ? '3분 집중 즉답 복습' : '3/4 3초 말하기 즉답',
-    output: '4/4 내 실무 문장 1줄',
+    bridge: '교재 A·B·C 핵심 뼈대 + 5초 체크',
+    trap: '오늘 유닛 실전 · 오답 대비',
+    chunk: '오늘 유닛 실전 · 청크 조립',
+    speak: mode === 'quick' ? '3분 집중 즉답 복습' : '3초 말하기 즉답',
+    output: '내 실무 문장 1줄 저장',
     done: '오늘 루틴 완료!',
   };
 
@@ -225,8 +236,19 @@ export function RoutineRunner({
               preferredInput={preferredInput}
               onToggleInputMode={onToggleInputMode}
               onRateCard={onRateCard}
-              onCompleteStep={() => setPhase('trap')}
+              onCompleteStep={() => setPhase(hasBridge ? 'bridge' : 'trap')}
               compact={!isUnfolded}
+            />
+          )}
+
+          {phase === 'bridge' && plan && (
+            <StepTextbookBridge
+              key="routine-bridge"
+              sections={plan.focusUnit.sections ?? []}
+              ttsLang={ttsLang}
+              ttsRate={ttsRate}
+              onCompleteStep={() => setPhase('trap')}
+              actionLabel="실전 오답 대비로 →"
             />
           )}
 

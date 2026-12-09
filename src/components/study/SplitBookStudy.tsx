@@ -14,6 +14,7 @@ import { ScanViewer } from './ScanViewer';
 import { StepChunkBuilder } from './StepChunkBuilder';
 import { StepInstantSpeak } from './StepInstantSpeak';
 import { StepMySentence } from './StepMySentence';
+import { StepTextbookBridge } from './StepTextbookBridge';
 import { StepTrapContrast } from './StepTrapContrast';
 
 interface SplitBookStudyProps {
@@ -42,10 +43,11 @@ interface SplitBookStudyProps {
 }
 
 const STEPS = [
-  { num: 1, short: '1. 오답 대비' },
-  { num: 2, short: '2. 청크·변형' },
-  { num: 3, short: '3. 3초 즉답' },
-  { num: 4, short: '4. 내 문장' },
+  { num: 0, short: '0. 개념' },
+  { num: 1, short: '1. 오답' },
+  { num: 2, short: '2. 청크' },
+  { num: 3, short: '3. 즉답' },
+  { num: 4, short: '4. 문장' },
 ];
 
 export function SplitBookStudy({
@@ -72,7 +74,7 @@ export function SplitBookStudy({
   onSaveShadowLoop,
   onDeleteShadowLoop,
 }: SplitBookStudyProps) {
-  const [step, setStep] = useState<number>(1);
+  const [step, setStep] = useState<number>(0);
   const [leftPaneMode, setLeftPaneMode] = useState<'scan' | 'youtube'>('scan');
   const [coverTab, setCoverTab] = useState<'practice' | 'scan'>('practice');
 
@@ -87,12 +89,13 @@ export function SplitBookStudy({
 
   const handleSelectUnit = (id: string) => {
     onSelectUnitId(id);
-    setStep(1);
+    const target = units.find((u) => u.id === id);
+    setStep(target?.sections?.length ? 0 : 1);
   };
 
   const practiceWorkspace = (
     <div className="h-full min-h-0 flex flex-col surface-card rounded-2xl overflow-hidden">
-      {/* Unit Title + 4-Step Compact Stepper */}
+      {/* Unit Title + 5-Step Compact Stepper */}
       <div
         className="shrink-0 px-3 pt-2.5 pb-2 border-b space-y-2"
         style={{ borderColor: 'var(--border-hairline)' }}
@@ -120,8 +123,8 @@ export function SplitBookStudy({
           )}
         </div>
 
-        {/* 4-Step Progress Pills */}
-        <div className="grid grid-cols-4 gap-1">
+        {/* 5-Step Progress Pills (0: A/B/C Concept Bridge + 1..4 Active Practice) */}
+        <div className="grid grid-cols-5 gap-1">
           {STEPS.map((s) => {
             const active = step === s.num;
             const completed = doneSteps.includes(s.num);
@@ -131,7 +134,7 @@ export function SplitBookStudy({
                 type="button"
                 id={`study-step-${s.num}`}
                 onClick={() => setStep(s.num)}
-                className="h-7 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold flex items-center justify-center gap-1 transition-all cursor-pointer truncate"
+                className="h-7 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold flex items-center justify-center gap-0.5 transition-all cursor-pointer truncate"
                 style={{
                   backgroundColor: active
                     ? 'var(--brand-navy)'
@@ -155,6 +158,19 @@ export function SplitBookStudy({
 
       {/* Zero-Scroll Active Step Body */}
       <div className="flex-1 min-h-0 p-3">
+        {step === 0 && (
+          <StepTextbookBridge
+            key={`${unit.id}-bridge`}
+            sections={unit.sections ?? []}
+            ttsLang={ttsLang}
+            ttsRate={ttsRate}
+            onCompleteStep={() => {
+              onMarkStepDone(unit.id, 0);
+              setStep(1);
+            }}
+          />
+        )}
+
         {step === 1 && (
           <StepTrapContrast
             key={`${unit.id}-trap`}

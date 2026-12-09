@@ -45,7 +45,8 @@
       "wrong": "Is working Mulder on our urgent order today?",
       "correct": "Is Mulder working on our urgent order today?",
       "korean": "Mulder가 오늘 우리 긴급 발주 건을 작업 중인가요?",
-      "whyKo": "교재 4B 핵심! Is/Are + 주어(Mulder) + -ing(working) 순서입니다. (not Is working Paul today?)"
+      "whyKo": "교재 4B 핵심! Is/Are + 주어(Mulder) + -ing(working) 순서입니다. (not Is working Paul today?)",
+      "sectionRef": "4B · 주어 위치 어순"
     },
     {
       "id": "u04-trap-2",
@@ -54,7 +55,8 @@
       "wrong": "Which document are you waiting right now?",
       "correct": "Which document are you waiting for right now?",
       "korean": "지금 어떤 서류를 기다리고 계신가요?",
-      "whyKo": "wait는 자동사이므로 대상 앞/문장 끝에 반드시 for를 붙여야 합니다. (Who are you waiting for?)"
+      "whyKo": "wait는 자동사이므로 대상 앞/문장 끝에 반드시 for를 붙여야 합니다. (Who are you waiting for?)",
+      "sectionRef": "4A · waiting for"
     },
     {
       "id": "u04-trap-3",
@@ -63,7 +65,8 @@
       "wrong": "Where are going the oat samples?",
       "correct": "Where are the oat samples going?",
       "korean": "귀리 샘플들은 어디로 가고 있나요?",
-      "whyKo": "의문사(Where) + are + 주어(the oat samples) + going 어순을 지켜야 합니다."
+      "whyKo": "의문사(Where) + are + 주어(the oat samples) + going 어순을 지켜야 합니다.",
+      "sectionRef": "4B · 의문사 어순"
     },
     {
       "id": "u04-trap-4",
@@ -72,7 +75,8 @@
       "wrong": "Are your friends staying at a hotel? — No, they aren't staying.",
       "correct": "Are your friends staying at a hotel? — No, they aren't.",
       "korean": "친구들 호텔에 묵고 있니? — 아니, 그렇지 않아.",
-      "whyKo": "짧은 대답에서는 -ing 동사를 반복하지 않고 No, they aren't로 깔끔하게 끊습니다."
+      "whyKo": "짧은 대답에서는 -ing 동사를 반복하지 않고 No, they aren't로 깔끔하게 끊습니다.",
+      "sectionRef": "4C · 짧은 답 생략"
     }
   ],
   "chunks": [
@@ -81,7 +85,12 @@
       "domain": "b2b",
       "tag": "생산 라인·Dailycer",
       "korean": "Dailycer가 오늘 글루텐 프리 귀리 라인을 가동하고 있나요?",
-      "chunks": ["Is Dailycer", "running", "the gluten-free oat line", "today?"],
+      "chunks": [
+        "Is Dailycer",
+        "running",
+        "the gluten-free oat line",
+        "today?"
+      ],
       "answer": "Is Dailycer running the gluten-free oat line today?",
       "mutations": [
         {
@@ -94,14 +103,20 @@
           "promptKo": "CCP가 이번 주에 부산행 컨테이너를 선적하고 있나요?",
           "answer": "Is CCP shipping the Busan container this week?"
         }
-      ]
+      ],
+      "sectionRef": "4B · Is+주어+-ing"
     },
     {
       "id": "u04-chunk-2",
       "domain": "b2b",
       "tag": "통관·대기",
       "korean": "관세사로부터 수정된 B/L을 기다리고 계신가요?",
-      "chunks": ["Are you", "waiting for", "the revised B/L", "from the broker?"],
+      "chunks": [
+        "Are you",
+        "waiting for",
+        "the revised B/L",
+        "from the broker?"
+      ],
       "answer": "Are you waiting for the revised B/L from the broker?",
       "mutations": [
         {
@@ -109,14 +124,20 @@
           "promptKo": "DSF 쪽에서 누구와 이 샘플 건을 조율하고 계신가요?",
           "answer": "Who are you coordinating with at DSF?"
         }
-      ]
+      ],
+      "sectionRef": "4A · waiting for"
     },
     {
       "id": "u04-chunk-3",
       "domain": "b2b",
       "tag": "리드타임·Why",
       "korean": "왜 이번 그래놀라 선적이 이틀 지연되고 있나요?",
-      "chunks": ["Why is", "this granola shipment", "running", "two days late?"],
+      "chunks": [
+        "Why is",
+        "this granola shipment",
+        "running",
+        "two days late?"
+      ],
       "answer": "Why is this granola shipment running two days late?",
       "mutations": [
         {
@@ -124,14 +145,19 @@
           "promptKo": "DSC 품질팀은 지금 무엇을 테스트하고 있나요?",
           "answer": "What is the DSC QA team testing right now?"
         }
-      ]
+      ],
+      "sectionRef": "4B · Why is+주어+-ing"
     },
     {
       "id": "u04-chunk-4",
       "domain": "daily",
       "tag": "일상·안부",
       "korean": "몸은 좀 괜찮아? — 응, 괜찮아, 고마워.",
-      "chunks": ["Are you", "feeling OK?", "— Yes, I'm fine, thanks."],
+      "chunks": [
+        "Are you",
+        "feeling OK?",
+        "— Yes, I'm fine, thanks."
+      ],
       "answer": "Are you feeling OK? — Yes, I'm fine, thanks.",
       "mutations": [
         {
@@ -139,7 +165,8 @@
           "promptKo": "지금 출발하는 거야? — 응, 맞아.",
           "answer": "Are you leaving now? — Yes, I am."
         }
-      ]
+      ],
+      "sectionRef": "4A · Are you feeling"
     }
   ],
   "speakDrills": [
@@ -153,7 +180,8 @@
         "Is Mulder making our May order right now?"
       ],
       "hint": "Is Mulder producing ... right now?",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "4B · Is+주어+-ing"
     },
     {
       "id": "u04-spk-2",
@@ -165,7 +193,8 @@
         "Are you still waiting for CCP's granola samples?"
       ],
       "hint": "Are you still waiting for ...?",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "4A · waiting for"
     },
     {
       "id": "u04-spk-3",
@@ -178,7 +207,8 @@
         "Which allergen documents is the DSF team reviewing?"
       ],
       "hint": "Which allergen document is the DSF team ...?",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "4B · Which+is+주어+-ing"
     },
     {
       "id": "u04-spk-4",
@@ -191,7 +221,8 @@
         "Who is handling the DSC account while you are away?"
       ],
       "hint": "Who is covering the DSC account ...?",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "4A · Who is -ing"
     },
     {
       "id": "u04-spk-5",
@@ -203,7 +234,8 @@
         "Is the customs clearance going smoothly at Busan port?"
       ],
       "hint": "Is customs clearance going smoothly ...?",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "4B · Is+주어+-ing"
     },
     {
       "id": "u04-spk-6",
@@ -215,7 +247,8 @@
         "Is it raining outside? Yes, take an umbrella."
       ],
       "hint": "Is it raining? Yes, take ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "4A · Is it raining"
     },
     {
       "id": "u04-spk-7",
@@ -227,7 +260,8 @@
         "Who are you waiting for?"
       ],
       "hint": "Who are you waiting for? ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "4A · Who are you waiting for"
     }
   ],
   "outputPrompts": [
@@ -244,6 +278,64 @@
       "situationKo": "가족이나 동료에게 지금 무엇을 하고 있는지 묻는 한 줄을 적어 보세요.",
       "starter": "What are you...",
       "sample": "What are you working on before lunch, and are you leaving on time today?"
+    }
+  ],
+  "sections": [
+    {
+      "code": "4A",
+      "titleKo": "진행형 질문 & 전치사 동반 (waiting for)",
+      "formula": "Are you + -ing? / What's + 주어 + doing? / Who are you waiting for?",
+      "patternEn": "Are you feeling OK? / Who are you waiting for?",
+      "businessBridgeEn": "Are you still waiting for the revised B/L from CCP?",
+      "businessBridgeKo": "아직 CCP의 수정된 B/L을 기다리고 계신가요?",
+      "miniCheck": {
+        "promptKo": "전치사 for 누락 주의",
+        "question": "Which shipping document are you ___ right now?",
+        "options": [
+          "waiting",
+          "waiting for",
+          "wait for"
+        ],
+        "answerIndex": 1,
+        "explainKo": "wait는 대상과 함께 쓸 때 반드시 waiting for 형태로 연결합니다."
+      }
+    },
+    {
+      "code": "4B",
+      "titleKo": "진행형 의문문 엄격한 어순",
+      "formula": "(의문사) + is/are + [주어] + [-ing]? (not Is working Paul?)",
+      "patternEn": "Is Paul working today? / Where are those people going?",
+      "businessBridgeEn": "Is Dailycer running the gluten-free oat line today?",
+      "businessBridgeKo": "Dailycer가 오늘 글루텐 프리 귀리 라인을 가동 중인가요?",
+      "miniCheck": {
+        "promptKo": "교재 4B 어순 핵심",
+        "question": "올바른 진행형 질문을 고르세요:",
+        "options": [
+          "Is working Mulder today?",
+          "Is Mulder working today?"
+        ],
+        "answerIndex": 1,
+        "explainKo": "Is/Are와 -ing 사이에 반드시 주어(Mulder)가 들어가야 합니다."
+      }
+    },
+    {
+      "code": "4C",
+      "titleKo": "진행형 짧은 대답 (-ing 반복 생략)",
+      "formula": "Yes, I am / Yes, it is · No, it isn't / No, they aren't",
+      "patternEn": "Are you leaving now? — Yes, I am. / No, they aren't.",
+      "businessBridgeEn": "Is customs clearance running late? — No, it isn't.",
+      "businessBridgeKo": "통관이 지연되고 있나요? — 아니요, 정상 진행 중입니다.",
+      "miniCheck": {
+        "promptKo": "교재 4C 짧은 답",
+        "question": "Are the DSC teams reviewing the sample? — ___",
+        "options": [
+          "No, they aren't reviewing.",
+          "No, they aren't.",
+          "No, aren't they."
+        ],
+        "answerIndex": 1,
+        "explainKo": "짧은 대답에서는 -ing 동사를 빼고 No, they aren't로 간결하게 답합니다."
+      }
     }
   ]
 }

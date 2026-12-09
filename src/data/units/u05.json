@@ -45,7 +45,8 @@
       "wrong": "Mulder ship our granola orders from Belgium every month.",
       "correct": "Mulder ships our granola orders from Belgium every month.",
       "korean": "Mulder는 매달 벨기에에서 우리 그래놀라 발주분을 선적합니다.",
-      "whyKo": "회사명(Mulder, Dailycer, DSF)은 단수(it) 취급하므로 일반동사에 반드시 -s/-es(ships)를 붙여야 합니다!"
+      "whyKo": "회사명(Mulder, Dailycer, DSF)은 단수(it) 취급하므로 일반동사에 반드시 -s/-es(ships)를 붙여야 합니다!",
+      "sectionRef": "5A · 3인칭 단수 -s"
     },
     {
       "id": "u05-trap-2",
@@ -54,7 +55,8 @@
       "wrong": "Dailycer have strict allergen controls for oat flakes.",
       "correct": "Dailycer has strict allergen controls for oat flakes.",
       "korean": "Dailycer는 귀리 플레이크에 대해 엄격한 알레르기 관리 기준을 갖고 있습니다.",
-      "whyKo": "3인칭 단수 주어 뒤에서 have는 반드시 has로 바뀝니다."
+      "whyKo": "3인칭 단수 주어 뒤에서 have는 반드시 has로 바뀝니다.",
+      "sectionRef": "5A · have→has"
     },
     {
       "id": "u05-trap-3",
@@ -63,7 +65,8 @@
       "wrong": "DSF requests always a COA before shipment.",
       "correct": "DSF always requests a COA before shipment.",
       "korean": "DSF는 선적 전에 항상 성적서(COA)를 요청합니다.",
-      "whyKo": "교재 5C 핵심! always/usually/often/never는 일반동사 바로 앞에 위치합니다. (Sue always gets... not Sue gets always)"
+      "whyKo": "교재 5C 핵심! always/usually/often/never는 일반동사 바로 앞에 위치합니다. (Sue always gets... not Sue gets always)",
+      "sectionRef": "5C · 빈도부사 위치"
     },
     {
       "id": "u05-trap-4",
@@ -72,7 +75,8 @@
       "wrong": "I eat never breakfast on weekdays.",
       "correct": "I never eat breakfast on weekdays.",
       "korean": "저는 평일에 절대 아침을 안 먹어요.",
-      "whyKo": "never는 일반동사(eat) 앞에 와야 합니다."
+      "whyKo": "never는 일반동사(eat) 앞에 와야 합니다.",
+      "sectionRef": "5C · never 어순"
     }
   ],
   "chunks": [
@@ -81,7 +85,12 @@
       "domain": "b2b",
       "tag": "통관·소요시간",
       "korean": "부산항 통관은 보통 영업일 기준 이틀이 걸립니다.",
-      "chunks": ["Customs clearance", "at Busan port", "usually takes", "two business days."],
+      "chunks": [
+        "Customs clearance",
+        "at Busan port",
+        "usually takes",
+        "two business days."
+      ],
       "answer": "Customs clearance at Busan port usually takes two business days.",
       "mutations": [
         {
@@ -94,14 +103,19 @@
           "promptKo": "긴급 항공 샘플 발송은 비용이 많이 듭니다.",
           "answer": "Urgent air sample shipping costs a lot of money."
         }
-      ]
+      ],
+      "sectionRef": "5B · 소요시간 takes"
     },
     {
       "id": "u05-chunk-2",
       "domain": "b2b",
       "tag": "알레르기·COA",
       "korean": "CCP는 선적 전에 항상 알레르기 프리 성적서(COA)를 제공합니다.",
-      "chunks": ["CCP always provides", "an allergen-free COA", "before shipment."],
+      "chunks": [
+        "CCP always provides",
+        "an allergen-free COA",
+        "before shipment."
+      ],
       "answer": "CCP always provides an allergen-free COA before shipment.",
       "mutations": [
         {
@@ -109,14 +123,20 @@
           "promptKo": "DSC는 발주 전에 항상 신규 샘플을 테스트합니다.",
           "answer": "DSC always tests new samples before ordering."
         }
-      ]
+      ],
+      "sectionRef": "5C · always + 동사"
     },
     {
       "id": "u05-chunk-3",
       "domain": "b2b",
       "tag": "교차오염·스펙",
       "korean": "이 공장은 글루텐과 견과류 원료를 별도 라인에서 가공합니다.",
-      "chunks": ["This plant", "processes", "gluten and nut ingredients", "on separate lines."],
+      "chunks": [
+        "This plant",
+        "processes",
+        "gluten and nut ingredients",
+        "on separate lines."
+      ],
       "answer": "This plant processes gluten and nut ingredients on separate lines.",
       "mutations": [
         {
@@ -124,14 +144,19 @@
           "promptKo": "Dailycer의 귀리는 매번 DSF의 엄격한 검사를 통과합니다.",
           "answer": "Dailycer's oat batch passes DSF's strict inspection every time."
         }
-      ]
+      ],
+      "sectionRef": "5A · -es (processes)"
     },
     {
       "id": "u05-chunk-4",
       "domain": "daily",
       "tag": "일상·출근",
       "korean": "수(Sue)는 항상 직장에 일찍 도착합니다.",
-      "chunks": ["Sue always", "gets to work", "early."],
+      "chunks": [
+        "Sue always",
+        "gets to work",
+        "early."
+      ],
       "answer": "Sue always gets to work early.",
       "mutations": [
         {
@@ -139,7 +164,8 @@
           "promptKo": "우리는 주말에 자주 늦잠을 잡니다.",
           "answer": "We often sleep late on weekends."
         }
-      ]
+      ],
+      "sectionRef": "5C · always 어순"
     }
   ],
   "speakDrills": [
@@ -154,7 +180,8 @@
         "Mulder usually emails the shipping documents every Friday."
       ],
       "hint": "Mulder usually sends the ... every Friday.",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "5C · usually sends"
     },
     {
       "id": "u05-spk-2",
@@ -166,7 +193,8 @@
         "DSF always asks for the revised B/L two weeks before delivery."
       ],
       "hint": "DSF always requires the revised B/L ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "5C · always requires"
     },
     {
       "id": "u05-spk-3",
@@ -179,7 +207,8 @@
         "Dailycer has a dedicated oat factory."
       ],
       "hint": "Dailycer operates a dedicated ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "5A · 3인칭 -s"
     },
     {
       "id": "u05-spk-4",
@@ -192,7 +221,8 @@
         "Food quarantine and customs clearance usually take 3 days."
       ],
       "hint": "Food inspection and customs clearance usually take ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "5B · 복수 take"
     },
     {
       "id": "u05-spk-5",
@@ -204,7 +234,8 @@
         "CCP only uses European organic oats."
       ],
       "hint": "CCP uses only ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "5A · 3인칭 uses"
     },
     {
       "id": "u05-spk-6",
@@ -217,7 +248,8 @@
         "He starts at 7:30 and finishes at 8 pm."
       ],
       "hint": "He starts at 7:30 and finishes ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "5B · starts / finishes"
     },
     {
       "id": "u05-spk-7",
@@ -229,7 +261,8 @@
         "Sometimes I walk to work, but not very often."
       ],
       "hint": "I sometimes walk to work, ...",
-      "timeLimitSec": 3
+      "timeLimitSec": 3,
+      "sectionRef": "5C · sometimes walk"
     }
   ],
   "outputPrompts": [
@@ -246,6 +279,64 @@
       "situationKo": "본인의 평일 아침 루틴을 `always / usually / never`를 넣어 한 줄 적어 보세요.",
       "starter": "I usually...",
       "sample": "I usually review my English cards on the subway and never skip my morning coffee."
+    }
+  ],
+  "sections": [
+    {
+      "code": "5A",
+      "titleKo": "3인칭 단수 (-s / -es / -ies / has)",
+      "formula": "회사명·it + 동사-s / -s·-sh·-ch→-es (passes) / have→has",
+      "patternEn": "My brother works in a bank. / John has lunch at home.",
+      "businessBridgeEn": "Mulder ships our granola monthly and has strict QA.",
+      "businessBridgeKo": "Mulder는 매달 그래놀라를 선적하며 엄격한 품질관리를 합니다.",
+      "miniCheck": {
+        "promptKo": "회사명(단수) + 3인칭 변화",
+        "question": "Dailycer ___ strict allergen controls and ___ every test.",
+        "options": [
+          "have / pass",
+          "has / passes",
+          "has / pass"
+        ],
+        "answerIndex": 1,
+        "explainKo": "회사명(Dailycer)은 3인칭 단수(it)이므로 have→has, pass→passes가 됩니다."
+      }
+    },
+    {
+      "code": "5B",
+      "titleKo": "일반적 사실 · 정기 일정 · 소요시간/비용",
+      "formula": "반복되는 업무 규정·리드타임·운임은 단순현재 (takes / costs / starts)",
+      "patternEn": "He starts at 7:30 and finishes at 8:00. / It costs a lot.",
+      "businessBridgeEn": "Customs clearance at Busan port usually takes two days.",
+      "businessBridgeKo": "부산항 통관은 보통 이틀이 걸립니다.",
+      "miniCheck": {
+        "promptKo": "소요시간·비용 단순현재",
+        "question": "Urgent air sample shipping ___ a lot of money.",
+        "options": [
+          "cost",
+          "costs",
+          "is cost"
+        ],
+        "answerIndex": 1,
+        "explainKo": "동명사 주어(shipping)는 단수 취급하므로 costs를 사용합니다."
+      }
+    },
+    {
+      "code": "5C",
+      "titleKo": "빈도부사 위치 (always / usually / never + 동사)",
+      "formula": "주어 + always/usually/often/sometimes/never + 일반동사",
+      "patternEn": "Sue always gets to work early. (not Sue gets always)",
+      "businessBridgeEn": "DSF always requests an allergen-free COA before shipment.",
+      "businessBridgeKo": "DSF는 선적 전에 항상 알레르기 프리 성적서(COA)를 요청합니다.",
+      "miniCheck": {
+        "promptKo": "교재 5C 빈도부사 어순",
+        "question": "올바른 빈도부사 어순을 고르세요:",
+        "options": [
+          "CCP sends always the COA.",
+          "CCP always sends the COA."
+        ],
+        "answerIndex": 1,
+        "explainKo": "always/usually/never는 일반동사(sends) 바로 앞에 옵니다."
+      }
     }
   ]
 }
