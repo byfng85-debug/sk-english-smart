@@ -1,0 +1,249 @@
+{
+  "id": "u04",
+  "unitNumber": 4,
+  "section": "Present",
+  "title": "are you doing? (present continuous questions)",
+  "titleKo": "현재진행형 의문문 (진행 상황 확인하기)",
+  "grammarSummary": "Is/Are + 주어 + -ing 어순으로 선적·생산·샘플 검토가 지금 어떻게 돌아가고 있는지 정확히 질문하고 짧게 답합니다.",
+  "scans": {
+    "explanation": "/scans/page_0015.jpg",
+    "exercises": "/scans/page_0016.jpg"
+  },
+  "youtube": {
+    "videoId": "qxKmr8tlFGc",
+    "startSec": 431,
+    "endSec": 570,
+    "clips": [
+      {
+        "id": "u04-yt-1",
+        "label": "Part A · Are you / What's ... doing?",
+        "startSec": 435,
+        "endSec": 495,
+        "script": "Are you feeling OK? Yes, I'm fine, thanks. What's Paul doing? He's reading the newspaper."
+      },
+      {
+        "id": "u04-yt-2",
+        "label": "Part B · Word Order (is/are + subject + -ing)",
+        "startSec": 496,
+        "endSec": 530,
+        "script": "Is Paul working today? Where are those people going?"
+      },
+      {
+        "id": "u04-yt-3",
+        "label": "Part C · Short Answers",
+        "startSec": 531,
+        "endSec": 568,
+        "script": "Are you leaving now? Yes, I am. Is it raining? No, it isn't."
+      }
+    ]
+  },
+  "traps": [
+    {
+      "id": "u04-trap-1",
+      "domain": "b2b",
+      "tag": "어순 오류·주어 위치",
+      "wrong": "Is working Mulder on our urgent order today?",
+      "correct": "Is Mulder working on our urgent order today?",
+      "korean": "Mulder가 오늘 우리 긴급 발주 건을 작업 중인가요?",
+      "whyKo": "교재 4B 핵심! Is/Are + 주어(Mulder) + -ing(working) 순서입니다. (not Is working Paul today?)"
+    },
+    {
+      "id": "u04-trap-2",
+      "domain": "b2b",
+      "tag": "전치사 누락·waiting for",
+      "wrong": "Which document are you waiting right now?",
+      "correct": "Which document are you waiting for right now?",
+      "korean": "지금 어떤 서류를 기다리고 계신가요?",
+      "whyKo": "wait는 자동사이므로 대상 앞/문장 끝에 반드시 for를 붙여야 합니다. (Who are you waiting for?)"
+    },
+    {
+      "id": "u04-trap-3",
+      "domain": "b2b",
+      "tag": "의문사 어순",
+      "wrong": "Where are going the oat samples?",
+      "correct": "Where are the oat samples going?",
+      "korean": "귀리 샘플들은 어디로 가고 있나요?",
+      "whyKo": "의문사(Where) + are + 주어(the oat samples) + going 어순을 지켜야 합니다."
+    },
+    {
+      "id": "u04-trap-4",
+      "domain": "daily",
+      "tag": "일상·짧은 답",
+      "wrong": "Are your friends staying at a hotel? — No, they aren't staying.",
+      "correct": "Are your friends staying at a hotel? — No, they aren't.",
+      "korean": "친구들 호텔에 묵고 있니? — 아니, 그렇지 않아.",
+      "whyKo": "짧은 대답에서는 -ing 동사를 반복하지 않고 No, they aren't로 깔끔하게 끊습니다."
+    }
+  ],
+  "chunks": [
+    {
+      "id": "u04-chunk-1",
+      "domain": "b2b",
+      "tag": "생산 라인·Dailycer",
+      "korean": "Dailycer가 오늘 글루텐 프리 귀리 라인을 가동하고 있나요?",
+      "chunks": ["Is Dailycer", "running", "the gluten-free oat line", "today?"],
+      "answer": "Is Dailycer running the gluten-free oat line today?",
+      "mutations": [
+        {
+          "label": "짧은 긍정 답변",
+          "promptKo": "네, 오늘 가동 중입니다.",
+          "answer": "Yes, it is."
+        },
+        {
+          "label": "선적 확인 변형",
+          "promptKo": "CCP가 이번 주에 부산행 컨테이너를 선적하고 있나요?",
+          "answer": "Is CCP shipping the Busan container this week?"
+        }
+      ]
+    },
+    {
+      "id": "u04-chunk-2",
+      "domain": "b2b",
+      "tag": "통관·대기",
+      "korean": "관세사로부터 수정된 B/L을 기다리고 계신가요?",
+      "chunks": ["Are you", "waiting for", "the revised B/L", "from the broker?"],
+      "answer": "Are you waiting for the revised B/L from the broker?",
+      "mutations": [
+        {
+          "label": "담당자 확인 (Who)",
+          "promptKo": "DSF 쪽에서 누구와 이 샘플 건을 조율하고 계신가요?",
+          "answer": "Who are you coordinating with at DSF?"
+        }
+      ]
+    },
+    {
+      "id": "u04-chunk-3",
+      "domain": "b2b",
+      "tag": "리드타임·Why",
+      "korean": "왜 이번 그래놀라 선적이 이틀 지연되고 있나요?",
+      "chunks": ["Why is", "this granola shipment", "running", "two days late?"],
+      "answer": "Why is this granola shipment running two days late?",
+      "mutations": [
+        {
+          "label": "샘플 테스트 문의",
+          "promptKo": "DSC 품질팀은 지금 무엇을 테스트하고 있나요?",
+          "answer": "What is the DSC QA team testing right now?"
+        }
+      ]
+    },
+    {
+      "id": "u04-chunk-4",
+      "domain": "daily",
+      "tag": "일상·안부",
+      "korean": "몸은 좀 괜찮아? — 응, 괜찮아, 고마워.",
+      "chunks": ["Are you", "feeling OK?", "— Yes, I'm fine, thanks."],
+      "answer": "Are you feeling OK? — Yes, I'm fine, thanks.",
+      "mutations": [
+        {
+          "label": "외출 확인",
+          "promptKo": "지금 출발하는 거야? — 응, 맞아.",
+          "answer": "Are you leaving now? — Yes, I am."
+        }
+      ]
+    }
+  ],
+  "speakDrills": [
+    {
+      "id": "u04-spk-1",
+      "domain": "b2b",
+      "tag": "Mulder·생산",
+      "korean": "Mulder가 지금 우리 5월 발주분을 생산하고 있나요?",
+      "target": "Is Mulder producing our May order right now?",
+      "acceptable": [
+        "Is Mulder making our May order right now?"
+      ],
+      "hint": "Is Mulder producing ... right now?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u04-spk-2",
+      "domain": "b2b",
+      "tag": "샘플·대기",
+      "korean": "아직도 CCP의 그래놀라 샘플을 기다리고 계신가요?",
+      "target": "Are you still waiting for the granola samples from CCP?",
+      "acceptable": [
+        "Are you still waiting for CCP's granola samples?"
+      ],
+      "hint": "Are you still waiting for ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u04-spk-3",
+      "domain": "b2b",
+      "tag": "DSF·업무",
+      "korean": "DSF 팀은 지금 어떤 알레르기 서류를 검토하고 있나요?",
+      "target": "Which allergen document is the DSF team reviewing right now?",
+      "acceptable": [
+        "What allergen document is the DSF team reviewing right now?",
+        "Which allergen documents is the DSF team reviewing?"
+      ],
+      "hint": "Which allergen document is the DSF team ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u04-spk-4",
+      "domain": "b2b",
+      "tag": "부재중·인수인계",
+      "korean": "당신이 휴가 중인 동안 누가 DSC 계정을 담당하고 있나요?",
+      "target": "Who is covering the DSC account while you're away?",
+      "acceptable": [
+        "Who's covering the DSC account while you're away?",
+        "Who is handling the DSC account while you are away?"
+      ],
+      "hint": "Who is covering the DSC account ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u04-spk-5",
+      "domain": "b2b",
+      "tag": "통관·진행",
+      "korean": "부산항에서 통관이 순조롭게 진행되고 있나요?",
+      "target": "Is customs clearance going smoothly at Busan port?",
+      "acceptable": [
+        "Is the customs clearance going smoothly at Busan port?"
+      ],
+      "hint": "Is customs clearance going smoothly ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u04-spk-6",
+      "domain": "daily",
+      "tag": "일상·날씨",
+      "korean": "밖에 비 오고 있어? — 응, 우산 챙겨.",
+      "target": "Is it raining? Yes, take an umbrella.",
+      "acceptable": [
+        "Is it raining outside? Yes, take an umbrella."
+      ],
+      "hint": "Is it raining? Yes, take ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u04-spk-7",
+      "domain": "daily",
+      "tag": "일상·기다림",
+      "korean": "누구 기다리고 있어? 수(Sue) 기다리는 거야?",
+      "target": "Who are you waiting for? Are you waiting for Sue?",
+      "acceptable": [
+        "Who are you waiting for?"
+      ],
+      "hint": "Who are you waiting for? ...",
+      "timeLimitSec": 3
+    }
+  ],
+  "outputPrompts": [
+    {
+      "id": "u04-out-1",
+      "domain": "b2b",
+      "situationKo": "공급사나 포워더에게 현재 선적/서류 진행 상황을 물어보는 진행형 의문문 한 줄을 적어 보세요.",
+      "starter": "Are you still waiting for...",
+      "sample": "Are you still waiting for Dailycer's signed COA, or is the broker clearing the shipment today?"
+    },
+    {
+      "id": "u04-out-2",
+      "domain": "daily",
+      "situationKo": "가족이나 동료에게 지금 무엇을 하고 있는지 묻는 한 줄을 적어 보세요.",
+      "starter": "What are you...",
+      "sample": "What are you working on before lunch, and are you leaving on time today?"
+    }
+  ]
+}

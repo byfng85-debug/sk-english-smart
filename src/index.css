@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --bg-canvas: #F7F6F2;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EFECE4;
+    --border-hairline: #E3DFD5;
+    --text-primary: #1A2332;
+    --text-secondary: #536073;
+    --text-muted: #7C8798;
+
+    --brand-navy: #1E3A5F;
+    --brand-navy-hover: #162C49;
+    --brand-teal: #0F766E;
+    --brand-teal-soft: #CCFBF1;
+    --brand-amber: #B45309;
+    --brand-amber-soft: #FEF3C7;
+    --brand-crimson: #BE123C;
+    --brand-crimson-soft: #FFE4E6;
+  }
+
+  .theme-slate {
+    --bg-canvas: #121821;
+    --bg-surface: #1A2230;
+    --bg-subtle: #232D3F;
+    --border-hairline: #2C384D;
+    --text-primary: #F1F5F9;
+    --text-secondary: #B4C0D3;
+    --text-muted: #7C8CA4;
+
+    --brand-navy: #3B82F6;
+    --brand-navy-hover: #2563EB;
+    --brand-teal: #14B8A6;
+    --brand-teal-soft: rgba(20, 184, 166, 0.16);
+    --brand-amber: #F59E0B;
+    --brand-amber-soft: rgba(245, 158, 11, 0.16);
+    --brand-crimson: #FB7185;
+    --brand-crimson-soft: rgba(251, 113, 133, 0.16);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Smooth custom scrollbar only inside explicitly scrollable lists */
+.scroll-pane {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hairline) transparent;
+}
+
+.scroll-pane::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.scroll-pane::-webkit-scrollbar-thumb {
+  background-color: var(--border-hairline);
+  border-radius: 9999px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pulse ring for live microphone recording */
+@keyframes mic-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-mic-ring {
+  animation: mic-ring 1.3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Safe area padding for Fold 7 gesture bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}

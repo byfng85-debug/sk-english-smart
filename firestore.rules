@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Personal sync workspace using Firebase Anonymous Auth or custom sync room (Spark Free Plan)
+    match /sk_english_profiles/{profileId} {
+      allow read, write: if request.auth != null && request.auth.uid == profileId;
+    }
+    // Optional passphrase-scoped personal sync room (for Fold 7 <-> PC sync without login friction)
+    match /sk_english_rooms/{roomHash} {
+      allow read, write: if roomHash.size() >= 16;
+    }
+  }
+}

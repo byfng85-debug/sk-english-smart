@@ -1,0 +1,250 @@
+{
+  "id": "u02",
+  "unitNumber": 2,
+  "section": "Present",
+  "title": "am / is / are (questions)",
+  "titleKo": "be동사 의문문 · 의문사 · 짧은 대답",
+  "grammarSummary": "주어와 be동사를 도치(Is your shipment...?)하고 Where's / What's / How much are로 핵심 정보를 묻고 짧게 확답합니다.",
+  "scans": {
+    "explanation": "/scans/page_0011.jpg",
+    "exercises": "/scans/page_0012.jpg"
+  },
+  "youtube": {
+    "videoId": "qxKmr8tlFGc",
+    "startSec": 141,
+    "endSec": 285,
+    "clips": [
+      {
+        "id": "u02-yt-1",
+        "label": "Part A · be동사 도치 의문문",
+        "startSec": 145,
+        "endSec": 195,
+        "script": "Am I late? No, you're on time. Is your mother at home? No, she's out."
+      },
+      {
+        "id": "u02-yt-2",
+        "label": "Part B · Where / What / How much",
+        "startSec": 196,
+        "endSec": 245,
+        "script": "Where is your mother? How much are they? Why is it so expensive?"
+      },
+      {
+        "id": "u02-yt-3",
+        "label": "Part C · Short answers",
+        "startSec": 246,
+        "endSec": 282,
+        "script": "Are you tired? Yes, I am. Are these your keys? Yes, they are."
+      }
+    ]
+  },
+  "traps": [
+    {
+      "id": "u02-trap-1",
+      "domain": "b2b",
+      "tag": "어순 도치·통관",
+      "wrong": "Is ready the customs clearance for DSC?",
+      "correct": "Is the customs clearance for DSC ready?",
+      "korean": "DSC 건 통관이 준비되었나요?",
+      "whyKo": "교재 2A 핵심! Is + 주어(the customs clearance) + 형용사/부사(ready) 어순을 지켜야 합니다. (not Is at home your mother?)"
+    },
+    {
+      "id": "u02-trap-2",
+      "domain": "b2b",
+      "tag": "단가 문의·복수",
+      "wrong": "How much is the organic oat flakes per ton?",
+      "correct": "How much are the organic oat flakes per ton?",
+      "korean": "유기농 귀리 플레이크는 톤당 얼마인가요?",
+      "whyKo": "oat flakes는 복수이므로 How much are ...?로 물어야 자연스럽습니다."
+    },
+    {
+      "id": "u02-trap-3",
+      "domain": "b2b",
+      "tag": "짧은 긍정 대답",
+      "wrong": "Is the B/L accurate? — Yes, it's.",
+      "correct": "Is the B/L accurate? — Yes, it is.",
+      "korean": "B/L 내용이 정확한가요? — 네, 맞습니다.",
+      "whyKo": "긍정 짧은 대답(Yes, I am / Yes, it is / Yes, they are)은 절대 축약하지 않습니다!"
+    },
+    {
+      "id": "u02-trap-4",
+      "domain": "daily",
+      "tag": "일상·어순",
+      "wrong": "Are new your running shoes?",
+      "correct": "Are your running shoes new?",
+      "korean": "러닝화 새로 산 거야?",
+      "whyKo": "be동사 뒤에는 반드시 주어(your running shoes)가 먼저 오고 형용사(new)가 뒤에 옵니다."
+    }
+  ],
+  "chunks": [
+    {
+      "id": "u02-chunk-1",
+      "domain": "b2b",
+      "tag": "샘플 검토·CCP",
+      "korean": "CCP의 그래놀라 샘플들이 품질 평가할 준비가 되었나요?",
+      "chunks": ["Are the granola samples", "from CCP", "ready for", "quality evaluation?"],
+      "answer": "Are the granola samples from CCP ready for quality evaluation?",
+      "mutations": [
+        {
+          "label": "단수 서류 문의",
+          "promptKo": "수정된 알레르기 확인서가 준비되었나요?",
+          "answer": "Is the revised allergen statement ready?"
+        },
+        {
+          "label": "짧은 부정 답변",
+          "promptKo": "아니요, 아직 안 됐어요.",
+          "answer": "No, they aren't."
+        }
+      ]
+    },
+    {
+      "id": "u02-chunk-2",
+      "domain": "b2b",
+      "tag": "리드타임·Why",
+      "korean": "이번 분기 Dailycer 귀리 리드타임이 왜 이렇게 긴가요?",
+      "chunks": ["Why is", "Dailycer's oat lead time", "so long", "this quarter?"],
+      "answer": "Why is Dailycer's oat lead time so long this quarter?",
+      "mutations": [
+        {
+          "label": "해상 운임 문의",
+          "promptKo": "이번 달 해상 운임이 왜 이렇게 비싼가요?",
+          "answer": "Why is the ocean freight so expensive this month?"
+        }
+      ]
+    },
+    {
+      "id": "u02-chunk-3",
+      "domain": "b2b",
+      "tag": "선적 위치·Where's",
+      "korean": "DSF 3월 선적분 원본 B/L은 지금 어디에 있나요?",
+      "chunks": ["Where's", "the original B/L", "for DSF's", "March shipment?"],
+      "answer": "Where's the original B/L for DSF's March shipment?",
+      "mutations": [
+        {
+          "label": "담당자 확인",
+          "promptKo": "Mulder 쪽 담당자는 지금 자리에 있나요?",
+          "answer": "Is our contact at Mulder in the office?"
+        }
+      ]
+    },
+    {
+      "id": "u02-chunk-4",
+      "domain": "daily",
+      "tag": "일상·안부",
+      "korean": "부모님은 잘 지내시니? — 네, 잘 지내세요.",
+      "chunks": ["How are", "your parents?", "— They're fine."],
+      "answer": "How are your parents? — They're fine.",
+      "mutations": [
+        {
+          "label": "시간 확인",
+          "promptKo": "나 늦었어? — 아니, 제시간에 왔어.",
+          "answer": "Am I late? — No, you're on time."
+        }
+      ]
+    }
+  ],
+  "speakDrills": [
+    {
+      "id": "u02-spk-1",
+      "domain": "b2b",
+      "tag": "선적·일정",
+      "korean": "Mulder 컨테이너는 예정대로 정시에 도착하나요?",
+      "target": "Is the Mulder container on schedule?",
+      "acceptable": [
+        "Is the container from Mulder on schedule?",
+        "Is Mulder's container on time?"
+      ],
+      "hint": "Is the Mulder container on ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u02-spk-2",
+      "domain": "b2b",
+      "tag": "알레르기·검증",
+      "korean": "이 귀리들은 견과류 교차오염으로부터 안전한가요?",
+      "target": "Are these oats safe from nut cross-contamination?",
+      "acceptable": [
+        "Are these oats free from nut cross-contamination?"
+      ],
+      "hint": "Are these oats safe from ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u02-spk-3",
+      "domain": "b2b",
+      "tag": "서류·Where's",
+      "korean": "이번 선적 건 최신 성적서(COA)가 어디에 있나요?",
+      "target": "Where's the latest COA for this shipment?",
+      "acceptable": [
+        "Where is the latest COA for this shipment?"
+      ],
+      "hint": "Where's the latest COA ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u02-spk-4",
+      "domain": "b2b",
+      "tag": "가격·How much",
+      "korean": "CCP 크런치 그래놀라는 킬로그램당 얼마인가요?",
+      "target": "How much is the crunchy granola from CCP per kilogram?",
+      "acceptable": [
+        "How much is CCP's crunchy granola per kilo?",
+        "How much is CCP's crunchy granola per kg?"
+      ],
+      "hint": "How much is ... per kilogram?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u02-spk-5",
+      "domain": "b2b",
+      "tag": "부재중·확인",
+      "korean": "DSC 담당 팀장님 오늘 사무실에 계신가요?",
+      "target": "Is the DSC manager in the office today?",
+      "acceptable": [
+        "Is the manager at DSC in the office today?"
+      ],
+      "hint": "Is the DSC manager in ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u02-spk-6",
+      "domain": "daily",
+      "tag": "일상·확인",
+      "korean": "내 자리 맞아요? — 아니요, 제 자리예요.",
+      "target": "Is this your seat? No, it isn't.",
+      "acceptable": [
+        "Is that your seat? No, it isn't.",
+        "Is this your seat? No, it's not."
+      ],
+      "hint": "Is this your seat? No, ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u02-spk-7",
+      "domain": "daily",
+      "tag": "일상·전화번호",
+      "korean": "전화번호가 몇 번이세요?",
+      "target": "What's your phone number?",
+      "acceptable": [
+        "What is your phone number?"
+      ],
+      "hint": "What's your ...?",
+      "timeLimitSec": 3
+    }
+  ],
+  "outputPrompts": [
+    {
+      "id": "u02-out-1",
+      "domain": "b2b",
+      "situationKo": "유럽 공급사(Mulder/Dailycer/CCP)에게 선적 상태나 샘플 준비 여부를 질문하는 이메일 첫 문장을 써 보세요.",
+      "starter": "Is the revised B/L...",
+      "sample": "Is the revised B/L for our Busan shipment ready, and are the updated allergen certificates available?"
+    },
+    {
+      "id": "u02-out-2",
+      "domain": "daily",
+      "situationKo": "동료에게 회의실 위치나 점심 메뉴를 `Where's / What's`로 물어보는 한 줄을 적어 보세요.",
+      "starter": "Where's...",
+      "sample": "Where's the afternoon tasting meeting, and is everyone ready?"
+    }
+  ]
+}

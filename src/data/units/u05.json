@@ -1,0 +1,251 @@
+{
+  "id": "u05",
+  "unitNumber": 5,
+  "section": "Present",
+  "title": "I do / work / like, etc. (simple present)",
+  "titleKo": "단순현재형 (반복 업무·규정·3인칭 -s·빈도부사)",
+  "grammarSummary": "3인칭 단수(-s/-es/-ies, has)와 빈도부사 위치(always/usually/often + 일반동사)로 리드타임·규정·통관 관행을 정확히 말합니다.",
+  "scans": {
+    "explanation": "/scans/page_0017.jpg",
+    "exercises": "/scans/page_0018.jpg"
+  },
+  "youtube": {
+    "videoId": "qxKmr8tlFGc",
+    "startSec": 571,
+    "endSec": 725,
+    "clips": [
+      {
+        "id": "u05-yt-1",
+        "label": "Part A · 3인칭 단수 (-s/-es/has)",
+        "startSec": 575,
+        "endSec": 638,
+        "script": "I work in an office. My brother works in a bank. John has lunch at home every day."
+      },
+      {
+        "id": "u05-yt-2",
+        "label": "Part B · 일반적 사실·루틴",
+        "startSec": 639,
+        "endSec": 680,
+        "script": "Tim works very hard. He starts at 7:30 and finishes at 8:00 at night. It costs a lot of money."
+      },
+      {
+        "id": "u05-yt-3",
+        "label": "Part C · 빈도부사 어순 (always/never/usually)",
+        "startSec": 681,
+        "endSec": 722,
+        "script": "Sue always gets to work early. I never eat breakfast. We often sleep late on weekends."
+      }
+    ]
+  },
+  "traps": [
+    {
+      "id": "u05-trap-1",
+      "domain": "b2b",
+      "tag": "3인칭 단수 -s 누락",
+      "wrong": "Mulder ship our granola orders from Belgium every month.",
+      "correct": "Mulder ships our granola orders from Belgium every month.",
+      "korean": "Mulder는 매달 벨기에에서 우리 그래놀라 발주분을 선적합니다.",
+      "whyKo": "회사명(Mulder, Dailycer, DSF)은 단수(it) 취급하므로 일반동사에 반드시 -s/-es(ships)를 붙여야 합니다!"
+    },
+    {
+      "id": "u05-trap-2",
+      "domain": "b2b",
+      "tag": "have → has 불규칙",
+      "wrong": "Dailycer have strict allergen controls for oat flakes.",
+      "correct": "Dailycer has strict allergen controls for oat flakes.",
+      "korean": "Dailycer는 귀리 플레이크에 대해 엄격한 알레르기 관리 기준을 갖고 있습니다.",
+      "whyKo": "3인칭 단수 주어 뒤에서 have는 반드시 has로 바뀝니다."
+    },
+    {
+      "id": "u05-trap-3",
+      "domain": "b2b",
+      "tag": "빈도부사 위치 오류",
+      "wrong": "DSF requests always a COA before shipment.",
+      "correct": "DSF always requests a COA before shipment.",
+      "korean": "DSF는 선적 전에 항상 성적서(COA)를 요청합니다.",
+      "whyKo": "교재 5C 핵심! always/usually/often/never는 일반동사 바로 앞에 위치합니다. (Sue always gets... not Sue gets always)"
+    },
+    {
+      "id": "u05-trap-4",
+      "domain": "daily",
+      "tag": "일상·빈도부사",
+      "wrong": "I eat never breakfast on weekdays.",
+      "correct": "I never eat breakfast on weekdays.",
+      "korean": "저는 평일에 절대 아침을 안 먹어요.",
+      "whyKo": "never는 일반동사(eat) 앞에 와야 합니다."
+    }
+  ],
+  "chunks": [
+    {
+      "id": "u05-chunk-1",
+      "domain": "b2b",
+      "tag": "통관·소요시간",
+      "korean": "부산항 통관은 보통 영업일 기준 이틀이 걸립니다.",
+      "chunks": ["Customs clearance", "at Busan port", "usually takes", "two business days."],
+      "answer": "Customs clearance at Busan port usually takes two business days.",
+      "mutations": [
+        {
+          "label": "리드타임 규정 변형",
+          "promptKo": "그래놀라 생산은 보통 4주가 걸립니다.",
+          "answer": "Granola production usually takes four weeks."
+        },
+        {
+          "label": "비용 표현 (costs)",
+          "promptKo": "긴급 항공 샘플 발송은 비용이 많이 듭니다.",
+          "answer": "Urgent air sample shipping costs a lot of money."
+        }
+      ]
+    },
+    {
+      "id": "u05-chunk-2",
+      "domain": "b2b",
+      "tag": "알레르기·COA",
+      "korean": "CCP는 선적 전에 항상 알레르기 프리 성적서(COA)를 제공합니다.",
+      "chunks": ["CCP always provides", "an allergen-free COA", "before shipment."],
+      "answer": "CCP always provides an allergen-free COA before shipment.",
+      "mutations": [
+        {
+          "label": "DSC 검토 루틴",
+          "promptKo": "DSC는 발주 전에 항상 신규 샘플을 테스트합니다.",
+          "answer": "DSC always tests new samples before ordering."
+        }
+      ]
+    },
+    {
+      "id": "u05-chunk-3",
+      "domain": "b2b",
+      "tag": "교차오염·스펙",
+      "korean": "이 공장은 글루텐과 견과류 원료를 별도 라인에서 가공합니다.",
+      "chunks": ["This plant", "processes", "gluten and nut ingredients", "on separate lines."],
+      "answer": "This plant processes gluten and nut ingredients on separate lines.",
+      "mutations": [
+        {
+          "label": "품질 통과 (passes)",
+          "promptKo": "Dailycer의 귀리는 매번 DSF의 엄격한 검사를 통과합니다.",
+          "answer": "Dailycer's oat batch passes DSF's strict inspection every time."
+        }
+      ]
+    },
+    {
+      "id": "u05-chunk-4",
+      "domain": "daily",
+      "tag": "일상·출근",
+      "korean": "수(Sue)는 항상 직장에 일찍 도착합니다.",
+      "chunks": ["Sue always", "gets to work", "early."],
+      "answer": "Sue always gets to work early.",
+      "mutations": [
+        {
+          "label": "주말 루틴",
+          "promptKo": "우리는 주말에 자주 늦잠을 잡니다.",
+          "answer": "We often sleep late on weekends."
+        }
+      ]
+    }
+  ],
+  "speakDrills": [
+    {
+      "id": "u05-spk-1",
+      "domain": "b2b",
+      "tag": "Mulder·선적",
+      "korean": "Mulder는 보통 매주 금요일에 선적 서류를 보냅니다.",
+      "target": "Mulder usually sends the shipping documents every Friday.",
+      "acceptable": [
+        "Mulder usually sends shipping documents on Fridays.",
+        "Mulder usually emails the shipping documents every Friday."
+      ],
+      "hint": "Mulder usually sends the ... every Friday.",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u05-spk-2",
+      "domain": "b2b",
+      "tag": "DSF·요구사항",
+      "korean": "DSF는 항상 납품 2주 전에 수정된 B/L을 요구합니다.",
+      "target": "DSF always requires the revised B/L two weeks before delivery.",
+      "acceptable": [
+        "DSF always asks for the revised B/L two weeks before delivery."
+      ],
+      "hint": "DSF always requires the revised B/L ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u05-spk-3",
+      "domain": "b2b",
+      "tag": "Dailycer·알레르기",
+      "korean": "Dailycer는 귀리 전용 공장을 운영합니다.",
+      "target": "Dailycer operates a dedicated oat facility.",
+      "acceptable": [
+        "Dailycer runs a dedicated oat facility.",
+        "Dailycer has a dedicated oat factory."
+      ],
+      "hint": "Dailycer operates a dedicated ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u05-spk-4",
+      "domain": "b2b",
+      "tag": "통관·시간",
+      "korean": "식품 검역과 통관은 보통 3일이 걸립니다.",
+      "target": "Food inspection and customs clearance usually take three days.",
+      "acceptable": [
+        "Customs clearance usually takes three days.",
+        "Food quarantine and customs clearance usually take 3 days."
+      ],
+      "hint": "Food inspection and customs clearance usually take ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u05-spk-5",
+      "domain": "b2b",
+      "tag": "CCP·품질",
+      "korean": "CCP는 유럽산 유기농 귀리만 사용합니다.",
+      "target": "CCP uses only European organic oats.",
+      "acceptable": [
+        "CCP only uses European organic oats."
+      ],
+      "hint": "CCP uses only ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u05-spk-6",
+      "domain": "daily",
+      "tag": "일상·업무시간",
+      "korean": "그는 아침 7시 30분에 일을 시작해서 밤 8시에 끝냅니다.",
+      "target": "He starts at seven thirty and finishes at eight at night.",
+      "acceptable": [
+        "He starts at 7:30 and finishes at 8:00 at night.",
+        "He starts at 7:30 and finishes at 8 pm."
+      ],
+      "hint": "He starts at 7:30 and finishes ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u05-spk-7",
+      "domain": "daily",
+      "tag": "일상·출근",
+      "korean": "저는 가끔 걸어서 출근하지만 자주는 아니에요.",
+      "target": "I sometimes walk to work, but not very often.",
+      "acceptable": [
+        "Sometimes I walk to work, but not very often."
+      ],
+      "hint": "I sometimes walk to work, ...",
+      "timeLimitSec": 3
+    }
+  ],
+  "outputPrompts": [
+    {
+      "id": "u05-out-1",
+      "domain": "b2b",
+      "situationKo": "우리 거래처(Mulder/Dailycer/CCP/DSF/DSC)의 정기 업무 패턴이나 리드타임 규정을 `always/usually + 동사(-s)`로 한 줄 적어 보세요.",
+      "starter": "Mulder usually ships...",
+      "sample": "Mulder usually ships our oat granola within four weeks and always attaches the allergen certificate."
+    },
+    {
+      "id": "u05-out-2",
+      "domain": "daily",
+      "situationKo": "본인의 평일 아침 루틴을 `always / usually / never`를 넣어 한 줄 적어 보세요.",
+      "starter": "I usually...",
+      "sample": "I usually review my English cards on the subway and never skip my morning coffee."
+    }
+  ]
+}

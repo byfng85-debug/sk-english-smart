@@ -1,0 +1,257 @@
+{
+  "id": "u01",
+  "unitNumber": 1,
+  "section": "Present",
+  "title": "am / is / are",
+  "titleKo": "be동사 현재형 (상태·신분·축약)",
+  "grammarSummary": "주어에 맞는 am/is/are 선택과 실전 축약형(I'm, isn't, aren't, that's, there's, here's)으로 상태·위치·일정을 즉답합니다.",
+  "scans": {
+    "explanation": "/scans/page_0009.jpg",
+    "exercises": "/scans/page_0010.jpg"
+  },
+  "youtube": {
+    "videoId": "qxKmr8tlFGc",
+    "startSec": 0,
+    "endSec": 140,
+    "clips": [
+      {
+        "id": "u01-yt-1",
+        "label": "Part A · 기본 상태·소개",
+        "startSec": 5,
+        "endSec": 42,
+        "script": "My name is Lisa. I'm 22. I'm not married. My favorite color is blue."
+      },
+      {
+        "id": "u01-yt-2",
+        "label": "Part B · 긍정/부정 축약",
+        "startSec": 43,
+        "endSec": 102,
+        "script": "I'm cold. Can you close the window, please? Tom isn't interested in politics. He's interested in music."
+      },
+      {
+        "id": "u01-yt-3",
+        "label": "Part C · That's / There's / Here's",
+        "startSec": 103,
+        "endSec": 138,
+        "script": "Thank you. That's very nice of you. Look! There's Chris. Here's your key."
+      }
+    ]
+  },
+  "traps": [
+    {
+      "id": "u01-trap-1",
+      "domain": "b2b",
+      "tag": "리드타임",
+      "wrong": "The granola lead time very tight this month.",
+      "correct": "The granola lead time is very tight this month.",
+      "korean": "이번 달 그래놀라 리드타임이 매우 빠듯합니다.",
+      "whyKo": "형용사(tight) 앞에는 반드시 be동사(is)가 와야 합니다. 한국어 '빠듯하다'를 동사처럼 착각해 be동사를 빠뜨리는 대표 실수입니다."
+    },
+    {
+      "id": "u01-trap-2",
+      "domain": "b2b",
+      "tag": "복수 주어·샘플",
+      "wrong": "The oat flake samples from Mulder is on my desk.",
+      "correct": "The oat flake samples from Mulder are on my desk.",
+      "korean": "Mulder에서 온 귀리 플레이크 샘플들이 제 책상 위에 있습니다.",
+      "whyKo": "전치사구(from Mulder)에 속지 마세요. 진짜 주어는 복수인 samples이므로 are를 씁니다."
+    },
+    {
+      "id": "u01-trap-3",
+      "domain": "b2b",
+      "tag": "서류 전달·Here's",
+      "wrong": "Here your revised B/L for the Busan shipment.",
+      "correct": "Here's your revised B/L for the Busan shipment.",
+      "korean": "부산 선적 건 수정된 B/L 여기 있습니다.",
+      "whyKo": "'여기 ~ 있습니다'는 구어·이메일 모두 Here's (= Here is) + 단수명사 / Here are + 복수명사 구조를 씁니다."
+    },
+    {
+      "id": "u01-trap-4",
+      "domain": "daily",
+      "tag": "일상·컨디션",
+      "wrong": "I'm tired, but I no hungry right now.",
+      "correct": "I'm tired, but I'm not hungry right now.",
+      "korean": "피곤하지만 지금 배고프진 않아요.",
+      "whyKo": "be동사 부정은 no가 아니라 am not / isn't / aren't를 사용합니다."
+    }
+  ],
+  "chunks": [
+    {
+      "id": "u01-chunk-1",
+      "domain": "b2b",
+      "tag": "B/L·선적",
+      "korean": "수정된 B/L과 COA가 지금 준비되어 있습니다.",
+      "chunks": ["The revised B/L and COA", "are ready", "for customs clearance", "right now."],
+      "answer": "The revised B/L and COA are ready for customs clearance right now.",
+      "mutations": [
+        {
+          "label": "단수·부정 변형",
+          "promptKo": "수정된 B/L이 아직 준비되지 않았습니다.",
+          "answer": "The revised B/L isn't ready yet."
+        },
+        {
+          "label": "Here's 전달형",
+          "promptKo": "통관용 수정 B/L 여기 있습니다.",
+          "answer": "Here's the revised B/L for customs clearance."
+        }
+      ]
+    },
+    {
+      "id": "u01-chunk-2",
+      "domain": "b2b",
+      "tag": "알레르기·교차오염",
+      "korean": "Dailycer의 이 귀리 라인은 견과류 교차오염이 없습니다.",
+      "chunks": ["This oat line", "at Dailycer", "is completely free", "from nut cross-contamination."],
+      "answer": "This oat line at Dailycer is completely free from nut cross-contamination.",
+      "mutations": [
+        {
+          "label": "부정 경고 변형",
+          "promptKo": "이 생산 라인은 글루텐 프리 인증 상태가 아닙니다.",
+          "answer": "This production line isn't certified gluten-free."
+        },
+        {
+          "label": "복수 원료 변형",
+          "promptKo": "그 압착 귀리들은 DSF 규격에 적합합니다.",
+          "answer": "Those rolled oats are suitable for DSF's spec."
+        }
+      ]
+    },
+    {
+      "id": "u01-chunk-3",
+      "domain": "b2b",
+      "tag": "부재중 회신",
+      "korean": "저는 이번 주 금요일까지 부재중이며, 긴급 건은 김 대리가 담당입니다.",
+      "chunks": ["I'm out of the office", "until Friday,", "and Jay is", "in charge of urgent orders."],
+      "answer": "I'm out of the office until Friday, and Jay is in charge of urgent orders.",
+      "mutations": [
+        {
+          "label": "복귀 안내",
+          "promptKo": "저는 월요일 오전에 다시 자리에 돌아옵니다.",
+          "answer": "I'm back in the office on Monday morning."
+        }
+      ]
+    },
+    {
+      "id": "u01-chunk-4",
+      "domain": "daily",
+      "tag": "일상·날씨",
+      "korean": "오늘 해는 쨍쨍하지만 따뜻하진 않네요.",
+      "chunks": ["It's sunny today,", "but it isn't", "warm at all."],
+      "answer": "It's sunny today, but it isn't warm at all.",
+      "mutations": [
+        {
+          "label": "실내 추움",
+          "promptKo": "좀 춥네요. 창문 좀 닫아주실 수 있나요?",
+          "answer": "I'm cold. Can you close the window, please?"
+        }
+      ]
+    }
+  ],
+  "speakDrills": [
+    {
+      "id": "u01-spk-1",
+      "domain": "b2b",
+      "tag": "Mulder·리드타임",
+      "korean": "Mulder의 그래놀라 리드타임은 현재 6주입니다.",
+      "target": "Mulder's granola lead time is six weeks right now.",
+      "acceptable": [
+        "The granola lead time from Mulder is six weeks right now.",
+        "Mulder's granola lead time is 6 weeks right now."
+      ],
+      "hint": "Mulder's granola lead time is ... right now.",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u01-spk-2",
+      "domain": "b2b",
+      "tag": "DSC·샘플",
+      "korean": "CCP에서 온 신규 귀리 샘플이 우리 사무실에 도착해 있습니다.",
+      "target": "The new oat samples from CCP are at our office.",
+      "acceptable": [
+        "The new oat samples from CCP are in our office.",
+        "New oat samples from CCP are at our office."
+      ],
+      "hint": "The new oat samples from CCP are ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u01-spk-3",
+      "domain": "b2b",
+      "tag": "선적·B/L",
+      "korean": "감사합니다. 빠른 B/L 확인 정말 친절하시네요.",
+      "target": "Thank you. That's very kind of you.",
+      "acceptable": [
+        "Thank you. That's very nice of you.",
+        "Thanks. That is very kind of you."
+      ],
+      "hint": "Thank you. That's very ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u01-spk-4",
+      "domain": "b2b",
+      "tag": "알레르기·안전",
+      "korean": "이 원료들은 글루텐 프리가 아니므로 DSF에 바로 공유해야 합니다.",
+      "target": "These ingredients aren't gluten-free.",
+      "acceptable": [
+        "These ingredients are not gluten-free.",
+        "These raw materials aren't gluten-free."
+      ],
+      "hint": "These ingredients aren't ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u01-spk-5",
+      "domain": "b2b",
+      "tag": "부재중",
+      "korean": "저는 오늘 오후 외근 중이라 전화 연결이 어렵습니다.",
+      "target": "I'm out of the office this afternoon.",
+      "acceptable": [
+        "I am out of the office this afternoon."
+      ],
+      "hint": "I'm out of the office ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u01-spk-6",
+      "domain": "daily",
+      "tag": "일상·시간",
+      "korean": "벌써 10시야. 너 또 늦었어.",
+      "target": "It's ten o'clock. You're late again.",
+      "acceptable": [
+        "It's 10:00. You're late again.",
+        "It's 10. You are late again."
+      ],
+      "hint": "It's 10:00. You're ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u01-spk-7",
+      "domain": "daily",
+      "tag": "일상·위치",
+      "korean": "여기 호텔 방 열쇠입니다. 감사합니다.",
+      "target": "Here's your key. Thank you.",
+      "acceptable": [
+        "Here is your key. Thank you."
+      ],
+      "hint": "Here's your key...",
+      "timeLimitSec": 3
+    }
+  ],
+  "outputPrompts": [
+    {
+      "id": "u01-out-1",
+      "domain": "b2b",
+      "situationKo": "DSF 또는 DSC 담당자에게 이번 주 선적·샘플 상태를 `is / are / isn't`로 한 줄 보고해 보세요.",
+      "starter": "The revised shipment schedule from Mulder is...",
+      "sample": "The revised shipment schedule from Mulder is ready, and the oat samples are on the way to DSC."
+    },
+    {
+      "id": "u01-out-2",
+      "domain": "daily",
+      "situationKo": "오늘 컨디션이나 날씨를 `I'm ... / It's ...` 축약형으로 한 줄 적어 보세요.",
+      "starter": "I'm a bit tired today, but...",
+      "sample": "I'm a bit tired today, but I'm ready for my morning coffee."
+    }
+  ]
+}
