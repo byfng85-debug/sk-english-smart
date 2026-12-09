@@ -145,6 +145,11 @@
           "label": "복귀 안내",
           "promptKo": "저는 월요일 오전에 다시 자리에 돌아옵니다.",
           "answer": "I'm back in the office on Monday morning."
+        },
+        {
+          "label": "There's 안내형",
+          "promptKo": "보세요! 받은편지함에 Mulder의 최신 B/L이 있어요.",
+          "answer": "Look! There's a revised B/L from Mulder in your inbox."
         }
       ],
       "sectionRef": "1B · I'm 축약"

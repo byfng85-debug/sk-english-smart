@@ -139,6 +139,11 @@
           "label": "품질 통과 (passes)",
           "promptKo": "Dailycer의 귀리는 매번 DSF의 엄격한 검사를 통과합니다.",
           "answer": "Dailycer's oat batch passes DSF's strict inspection every time."
+        },
+        {
+          "label": "-y → -ies 변형",
+          "promptKo": "Dailycer는 유기농 귀리 품목을 다양하게 취급합니다.",
+          "answer": "Dailycer carries a wide range of organic oat flakes."
         }
       ],
       "sectionRef": "5A · -es (processes)"

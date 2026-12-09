@@ -131,8 +131,8 @@
       "mutations": [
         {
           "label": "회의 중 회신",
-          "promptKo": "지금 DSC와 미팅 중입니다. 1시간 뒤에 전화드릴게요.",
-          "answer": "I'm having a meeting with DSC now. I'll call you in an hour."
+          "promptKo": "지금 DSC와 미팅 중이라 전화를 못 받고 있습니다.",
+          "answer": "I'm having a meeting with DSC now, so I'm not answering calls."
         }
       ],
       "sectionRef": "3B · 일시적 출장"

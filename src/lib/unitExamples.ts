@@ -214,7 +214,20 @@ export function buildUnitExampleList(unit: UnitModule): UnitExampleRow[] {
     }
   }
 
-  return list;
+  // Sort strictly in textbook teaching progression: Section A -> B -> C -> Applied Output
+  const sectionRank = (row: UnitExampleRow): number => {
+    const ref = (row.sectionRef || row.badge || '').toUpperCase();
+    const match = ref.match(/\d+([A-Z])/);
+    if (match) {
+      return match[1].charCodeAt(0) - 64; // A=1, B=2, C=3, D=4
+    }
+    return 99;
+  };
+
+  return list
+    .map((item, originalIdx) => ({ item, rank: sectionRank(item), originalIdx }))
+    .sort((a, b) => a.rank - b.rank || a.originalIdx - b.originalIdx)
+    .map((x) => x.item);
 }
 
 /**
