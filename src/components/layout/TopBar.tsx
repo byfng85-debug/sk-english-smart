@@ -34,10 +34,9 @@ interface TopBarProps {
 }
 
 const NAV_ITEMS: Array<{ id: AppView; label: string; icon: typeof Sparkles }> = [
-  { id: 'home', label: '오늘의 루틴', icon: Sparkles },
-  { id: 'study', label: '유닛 학습', icon: BookOpen },
+  { id: 'course', label: '학습 코스', icon: BookOpen },
   { id: 'shadowing', label: '쉐도잉', icon: Headphones },
-  { id: 'analytics', label: '복습 · 분석', icon: BarChart3 },
+  { id: 'analytics', label: '기록 · 설정', icon: BarChart3 },
 ];
 
 export function TopBar({
@@ -69,7 +68,7 @@ export function TopBar({
       <button
         type="button"
         id="nav-brand-home"
-        onClick={() => onSelectView('home')}
+        onClick={() => onSelectView('course')}
         className="flex items-center gap-2 text-left shrink-0 cursor-pointer"
       >
         <span

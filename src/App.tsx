@@ -1,16 +1,16 @@
 import { useMemo, useState } from 'react';
+import { Award, X } from 'lucide-react';
 import { ReviewDashboard } from './components/analytics/ReviewDashboard';
+import { LinearCourseHome } from './components/course/LinearCourseHome';
 import { BottomTabBar } from './components/layout/BottomTabBar';
 import { TopBar } from './components/layout/TopBar';
-import { DailyRoutineHome } from './components/routine/DailyRoutineHome';
-import { RoutineRunner } from './components/routine/RoutineRunner';
 import { ShadowingStudio } from './components/shadowing/ShadowingStudio';
 import { SplitBookStudy } from './components/study/SplitBookStudy';
+import { StepInstantSpeak } from './components/study/StepInstantSpeak';
 import { useAppStore } from './hooks/useAppStore';
 import { usePwaFullscreen } from './hooks/usePwaFullscreen';
 import { useViewport } from './hooks/useViewport';
 import {
-  buildDailyRoutine,
   buildMixedSpeakQueue,
   computeUnitMastery,
   type RoutineSpeakItem,
@@ -22,19 +22,14 @@ export function App() {
   const viewport = useViewport();
   const pwa = usePwaFullscreen();
 
-  const [activeView, setActiveView] = useState<AppView>('home');
+  const [activeView, setActiveView] = useState<AppView>('course');
   const [selectedUnitId, setSelectedUnitId] = useState<string>('u01');
-  const [activeRoutine, setActiveRoutine] = useState<
-    | null
-    | { mode: 'daily' }
-    | { mode: 'quick'; drills: RoutineSpeakItem[] }
-  >(null);
+  const [studyingUnitId, setStudyingUnitId] = useState<string | null>(null);
+  const [quickReview, setQuickReview] = useState<{
+    drills: RoutineSpeakItem[];
+    done: boolean;
+  } | null>(null);
   const [focusSyncTab, setFocusSyncTab] = useState(false);
-
-  const dailyPlan = useMemo(
-    () => buildDailyRoutine(store.units, store.state.srsCards),
-    [store.units, store.state.srsCards],
-  );
 
   const dueCount = useMemo(
     () =>
@@ -46,20 +41,23 @@ export function App() {
   );
 
   const handleSelectView = (view: AppView) => {
-    setActiveRoutine(null);
+    setStudyingUnitId(null);
+    setQuickReview(null);
     setFocusSyncTab(false);
     setActiveView(view);
   };
 
-  const handleOpenUnitStudy = (unitId: string) => {
+  const handleStartUnit = (unitId: string) => {
     setSelectedUnitId(unitId);
-    setActiveRoutine(null);
-    setActiveView('study');
+    setQuickReview(null);
+    setStudyingUnitId(unitId);
+    setActiveView('course');
   };
 
   const handleOpenShadowing = (unitId: string) => {
     setSelectedUnitId(unitId);
-    setActiveRoutine(null);
+    setStudyingUnitId(null);
+    setQuickReview(null);
     setActiveView('shadowing');
   };
 
@@ -72,9 +70,12 @@ export function App() {
       queue.length > 0
         ? queue
         : buildMixedSpeakQueue(store.units, store.state.srsCards, { limit: 5 });
-    setActiveRoutine({ mode: 'quick', drills: fallback });
-    setActiveView('home');
+    setStudyingUnitId(null);
+    setQuickReview({ drills: fallback, done: false });
+    setActiveView('course');
   };
+
+  const isInFocusedSession = Boolean(studyingUnitId || quickReview);
 
   return (
     <div className="h-[100dvh] w-full flex flex-col overflow-hidden">
@@ -93,7 +94,8 @@ export function App() {
         }
         syncStatus={store.syncStatus}
         onOpenSyncSettings={() => {
-          setActiveRoutine(null);
+          setStudyingUnitId(null);
+          setQuickReview(null);
           setFocusSyncTab(true);
           setActiveView('analytics');
         }}
@@ -105,66 +107,108 @@ export function App() {
       />
 
       <main className="flex-1 min-h-0 overflow-hidden">
-        {activeRoutine ? (
-          <RoutineRunner
-            mode={activeRoutine.mode}
-            plan={dailyPlan}
-            quickDrills={activeRoutine.mode === 'quick' ? activeRoutine.drills : undefined}
-            isUnfolded={viewport.isUnfolded}
-            srsCards={store.state.srsCards}
-            annotations={store.state.annotations}
-            sentences={store.state.sentences}
-            ttsLang={store.state.settings.ttsLang}
-            ttsRate={store.state.settings.ttsRate}
-            preferredInput={store.state.settings.preferredInput}
-            onToggleInputMode={(mode) => store.updateSettings({ preferredInput: mode })}
-            onRateCard={store.recordSrsRating}
-            onSaveSentence={store.saveMySentence}
-            onDeleteSentence={store.deleteMySentence}
-            onAddAnnotation={store.addAnnotation}
-            onDeleteAnnotation={store.deleteAnnotation}
-            onRoutineFinished={store.markRoutineCompleted}
-            onExit={() => setActiveRoutine(null)}
-            onJumpShadowing={handleOpenShadowing}
-          />
-        ) : activeView === 'home' ? (
-          <DailyRoutineHome
-            units={store.units}
-            srsCards={store.state.srsCards}
-            isUnfolded={viewport.isUnfolded}
-            routineCompletedToday={Boolean(store.todayLog?.routineCompleted)}
-            todayDrills={store.todayLog?.drillsCompleted ?? 0}
-            dailyGoal={store.state.settings.dailyGoalDrills}
-            totalSentences={store.state.sentences.length}
-            onStartDailyRoutine={() => setActiveRoutine({ mode: 'daily' })}
-            onStartQuickReview={() => handleStartQuickReview(false)}
-            onOpenUnitStudy={handleOpenUnitStudy}
-            onOpenShadowing={handleOpenShadowing}
-          />
-        ) : activeView === 'study' ? (
-          <SplitBookStudy
-            units={store.units}
-            selectedUnitId={selectedUnitId}
-            onSelectUnitId={setSelectedUnitId}
-            isUnfolded={viewport.isUnfolded}
-            srsCards={store.state.srsCards}
-            annotations={store.state.annotations}
-            sentences={store.state.sentences}
-            shadowLoops={store.state.shadowLoops}
-            completedUnitSteps={store.state.completedUnitSteps}
-            ttsLang={store.state.settings.ttsLang}
-            ttsRate={store.state.settings.ttsRate}
-            preferredInput={store.state.settings.preferredInput}
-            onToggleInputMode={(mode) => store.updateSettings({ preferredInput: mode })}
-            onRateCard={store.recordSrsRating}
-            onMarkStepDone={store.markUnitStepDone}
-            onAddAnnotation={store.addAnnotation}
-            onDeleteAnnotation={store.deleteAnnotation}
-            onSaveSentence={store.saveMySentence}
-            onDeleteSentence={store.deleteMySentence}
-            onSaveShadowLoop={store.saveShadowLoop}
-            onDeleteShadowLoop={store.deleteShadowLoop}
-          />
+        {quickReview ? (
+          quickReview.done ? (
+            <div className="h-full flex items-center justify-center p-4">
+              <div className="surface-card rounded-3xl p-6 max-w-sm w-full text-center space-y-4">
+                <div
+                  className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-white"
+                  style={{ backgroundColor: 'var(--brand-teal)' }}
+                >
+                  <Award className="w-8 h-8" />
+                </div>
+                <div className="space-y-1">
+                  <h2 className="text-lg font-extrabold">빠른 복습 완료!</h2>
+                  <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                    망각곡선(SRS) 다음 복습 일정이 자동 갱신되었습니다.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setQuickReview(null)}
+                  className="w-full h-11 rounded-xl text-sm font-bold text-white cursor-pointer"
+                  style={{ backgroundColor: 'var(--brand-navy)' }}
+                >
+                  학습 코스로 돌아가기
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="h-full min-h-0 flex flex-col gap-2 p-2.5 sm:p-3 max-w-xl mx-auto">
+              <div className="shrink-0 surface-card rounded-2xl px-3 py-2 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setQuickReview(null)}
+                    aria-label="복습 종료"
+                    className="w-7 h-7 rounded-lg flex items-center justify-center border cursor-pointer"
+                    style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                  <span className="text-xs font-extrabold">빠른 3초 즉답 복습</span>
+                </div>
+                <span className="text-xs font-mono-num font-bold" style={{ color: 'var(--brand-teal)' }}>
+                  {quickReview.drills.length}문장
+                </span>
+              </div>
+              <div className="flex-1 min-h-0 surface-card rounded-2xl p-3 sm:p-4">
+                <StepInstantSpeak
+                  drills={quickReview.drills.map((r) => ({
+                    drill: r.drill,
+                    unitId: r.unit.id,
+                    unitNumber: r.unit.unitNumber,
+                  }))}
+                  srsCards={store.state.srsCards}
+                  ttsLang={store.state.settings.ttsLang}
+                  ttsRate={store.state.settings.ttsRate}
+                  preferredInput={store.state.settings.preferredInput}
+                  onToggleInputMode={(mode) => store.updateSettings({ preferredInput: mode })}
+                  onRateCard={store.recordSrsRating}
+                  onCompleteStep={() => setQuickReview((prev) => (prev ? { ...prev, done: true } : null))}
+                  compact={!viewport.isUnfolded}
+                />
+              </div>
+            </div>
+          )
+        ) : activeView === 'course' ? (
+          studyingUnitId ? (
+            <SplitBookStudy
+              units={store.units}
+              selectedUnitId={studyingUnitId}
+              onSelectUnitId={(id) => {
+                setSelectedUnitId(id);
+                setStudyingUnitId(id);
+              }}
+              onBackToCourse={() => setStudyingUnitId(null)}
+              isUnfolded={viewport.isUnfolded}
+              srsCards={store.state.srsCards}
+              sentences={store.state.sentences}
+              shadowLoops={store.state.shadowLoops}
+              completedUnitSteps={store.state.completedUnitSteps}
+              ttsLang={store.state.settings.ttsLang}
+              ttsRate={store.state.settings.ttsRate}
+              preferredInput={store.state.settings.preferredInput}
+              onToggleInputMode={(mode) => store.updateSettings({ preferredInput: mode })}
+              onRateCard={store.recordSrsRating}
+              onMarkStepDone={store.markUnitStepDone}
+              onSaveSentence={store.saveMySentence}
+              onDeleteSentence={store.deleteMySentence}
+              onSaveShadowLoop={store.saveShadowLoop}
+              onDeleteShadowLoop={store.deleteShadowLoop}
+              onOpenShadowingTab={handleOpenShadowing}
+            />
+          ) : (
+            <LinearCourseHome
+              units={store.units}
+              srsCards={store.state.srsCards}
+              completedUnitSteps={store.state.completedUnitSteps}
+              todayDrills={store.todayLog?.drillsCompleted ?? 0}
+              dailyGoal={store.state.settings.dailyGoalDrills}
+              onStartUnit={handleStartUnit}
+              onStartDueReview={() => handleStartQuickReview(false)}
+            />
+          )
         ) : activeView === 'shadowing' ? (
           <ShadowingStudio
             units={store.units}
@@ -185,7 +229,7 @@ export function App() {
             syncMessage={store.syncMessage}
             initialFocusSync={focusSyncTab}
             onStartWeakReview={() => handleStartQuickReview(true)}
-            onOpenUnit={handleOpenUnitStudy}
+            onOpenUnit={handleStartUnit}
             onImportUnits={store.importUnits}
             onRestoreBackup={store.restoreBackup}
             onDeleteSentence={store.deleteMySentence}
@@ -194,8 +238,8 @@ export function App() {
         )}
       </main>
 
-      {/* Fold 7 Cover Screen (< 720px): Thumb-Zone Bottom Tab Bar */}
-      {viewport.isCover && !activeRoutine && (
+      {/* Fold 7 Cover Screen (< 720px): Clean 3-Tab Thumb Bar */}
+      {viewport.isCover && !isInFocusedSession && (
         <BottomTabBar
           activeView={activeView}
           onSelectView={handleSelectView}

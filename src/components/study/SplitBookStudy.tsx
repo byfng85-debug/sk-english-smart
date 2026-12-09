@@ -1,16 +1,22 @@
-import { useMemo, useState } from 'react';
-import { BookOpen, Check, Headphones, Layers } from 'lucide-react';
-import { computeUnitMastery } from '../../lib/srs';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  Check,
+  Headphones,
+  Layers,
+  ListMusic,
+} from 'lucide-react';
 import type {
   SavedSentence,
   SavedShadowLoop,
-  ScanAnnotation,
   SrsCardState,
   SrsRating,
   UnitModule,
 } from '../../types/schema';
 import { ShadowingStudio } from '../shadowing/ShadowingStudio';
-import { SmartGrammarSheet } from './SmartGrammarSheet';
+import { ExampleBankPane } from './ExampleBankPane';
 import { StepChunkBuilder } from './StepChunkBuilder';
 import { StepInstantSpeak } from './StepInstantSpeak';
 import { StepMySentence } from './StepMySentence';
@@ -21,9 +27,9 @@ interface SplitBookStudyProps {
   units: UnitModule[];
   selectedUnitId: string;
   onSelectUnitId: (id: string) => void;
+  onBackToCourse: () => void;
   isUnfolded: boolean;
   srsCards: Record<string, SrsCardState>;
-  annotations: ScanAnnotation[];
   sentences: SavedSentence[];
   shadowLoops: SavedShadowLoop[];
   completedUnitSteps: Record<string, number[]>;
@@ -33,29 +39,28 @@ interface SplitBookStudyProps {
   onToggleInputMode: (mode: 'voice' | 'type') => void;
   onRateCard: (cardId: string, unitId: string, rating: SrsRating, score?: number) => void;
   onMarkStepDone: (unitId: string, step: number) => void;
-  onAddAnnotation: (ann: Omit<ScanAnnotation, 'id' | 'createdAt'>) => void;
-  onDeleteAnnotation: (id: string) => void;
   onSaveSentence: (entry: Omit<SavedSentence, 'id' | 'createdAt'>) => void;
   onDeleteSentence: (id: string) => void;
   onSaveShadowLoop: (loop: Omit<SavedShadowLoop, 'id' | 'createdAt'>) => void;
   onDeleteShadowLoop: (id: string) => void;
+  onOpenShadowingTab: (unitId: string) => void;
 }
 
 const STEPS = [
-  { num: 0, short: '0. 개념' },
-  { num: 1, short: '1. 오답' },
-  { num: 2, short: '2. 청크' },
-  { num: 3, short: '3. 즉답' },
-  { num: 4, short: '4. 문장' },
+  { num: 0, short: '개념' },
+  { num: 1, short: '오답' },
+  { num: 2, short: '청크' },
+  { num: 3, short: '즉답' },
+  { num: 4, short: '1줄' },
 ];
 
 export function SplitBookStudy({
   units,
   selectedUnitId,
   onSelectUnitId,
+  onBackToCourse,
   isUnfolded,
   srsCards,
-  annotations,
   sentences,
   shadowLoops,
   completedUnitSteps,
@@ -65,40 +70,93 @@ export function SplitBookStudy({
   onToggleInputMode,
   onRateCard,
   onMarkStepDone,
-  onAddAnnotation,
-  onDeleteAnnotation,
   onSaveSentence,
   onDeleteSentence,
   onSaveShadowLoop,
   onDeleteShadowLoop,
+  onOpenShadowingTab,
 }: SplitBookStudyProps) {
-  const [step, setStep] = useState<number>(0);
-  const [leftPaneMode, setLeftPaneMode] = useState<'sheet' | 'youtube'>('sheet');
-  const [coverTab, setCoverTab] = useState<'practice' | 'sheet'>('practice');
-
   const unit = useMemo(
     () => units.find((u) => u.id === selectedUnitId) ?? units[0],
     [units, selectedUnitId],
   );
 
+  const [step, setStep] = useState<number>(() => (unit?.sections?.length ? 0 : 1));
+  const [unitDone, setUnitDone] = useState(false);
+  const [leftPaneMode, setLeftPaneMode] = useState<'examples' | 'youtube'>('examples');
+  const [coverShowExamples, setCoverShowExamples] = useState(false);
+
+  useEffect(() => {
+    setStep(unit?.sections?.length ? 0 : 1);
+    setUnitDone(false);
+    setCoverShowExamples(false);
+  }, [unit?.id]);
+
   if (!unit) return null;
 
   const doneSteps = completedUnitSteps[unit.id] ?? [];
+  const nextUnit = units.find((u) => u.unitNumber === unit.unitNumber + 1);
+  const linearPct = unitDone ? 100 : Math.round(((step + 0.5) / STEPS.length) * 100);
 
-  const handleSelectUnit = (id: string) => {
-    onSelectUnitId(id);
-    const target = units.find((u) => u.id === id);
-    setStep(target?.sections?.length ? 0 : 1);
+  const handleFinishUnit = () => {
+    onMarkStepDone(unit.id, 4);
+    setUnitDone(true);
   };
 
-  const practiceWorkspace = (
+  const handleGoNextUnit = () => {
+    if (nextUnit) {
+      onSelectUnitId(nextUnit.id);
+    } else {
+      onBackToCourse();
+    }
+  };
+
+  const activeWorkspace = unitDone ? (
+    <div className="h-full surface-card rounded-2xl p-6 flex flex-col items-center justify-center text-center gap-4">
+      <div
+        className="w-14 h-14 rounded-2xl flex items-center justify-center text-white"
+        style={{ backgroundColor: 'var(--brand-teal)' }}
+      >
+        <Award className="w-8 h-8" />
+      </div>
+      <div className="space-y-1 max-w-xs">
+        <h2 className="text-lg font-extrabold tracking-tight">
+          Unit {unit.unitNumber} 완료!
+        </h2>
+        <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          {unit.title} ({unit.titleKo}) 핵심 흐름을 끝까지 통과했습니다.
+        </p>
+      </div>
+      <div className="w-full max-w-xs space-y-2 pt-1">
+        <button
+          type="button"
+          id="btn-next-unit-straight"
+          onClick={handleGoNextUnit}
+          className="w-full h-12 rounded-2xl text-sm font-extrabold text-white flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+          style={{ backgroundColor: 'var(--brand-navy)' }}
+        >
+          <span>{nextUnit ? `바로 Unit ${nextUnit.unitNumber} 시작` : '전체 코스로 돌아가기'}</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
+        <button
+          type="button"
+          onClick={() => onOpenShadowingTab(unit.id)}
+          className="w-full h-10 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+          style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}
+        >
+          <Headphones className="w-3.5 h-3.5" />
+          <span>Unit {unit.unitNumber} 유튜브 쉐도잉 듣기</span>
+        </button>
+      </div>
+    </div>
+  ) : (
     <div className="h-full min-h-0 flex flex-col surface-card rounded-2xl overflow-hidden">
-      {/* Unit Title + 5-Step Compact Stepper */}
+      {/* Compact Linear Progress Header */}
       <div
         className="shrink-0 px-3 pt-2.5 pb-2 border-b space-y-2"
         style={{ borderColor: 'var(--border-hairline)' }}
       >
-        <div className="flex items-start justify-between gap-2">
+        <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="text-xs font-extrabold tracking-tight flex items-center gap-1.5">
               <span style={{ color: 'var(--brand-navy)' }}>Unit {unit.unitNumber}</span>
@@ -111,51 +169,59 @@ export function SplitBookStudy({
           {!isUnfolded && (
             <button
               type="button"
-              id="btn-cover-sheet-peek"
-              onClick={() => setCoverTab('sheet')}
+              id="btn-cover-examples-toggle"
+              onClick={() => setCoverShowExamples(true)}
               className="shrink-0 h-7 px-2.5 rounded-lg text-[11px] font-bold flex items-center gap-1 cursor-pointer"
               style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--brand-navy)' }}
             >
-              <BookOpen className="w-3.5 h-3.5" />
-              핵심 요약
+              <ListMusic className="w-3.5 h-3.5" />
+              예문 듣기
             </button>
           )}
         </div>
 
-        {/* 5-Step Progress Pills (0: A/B/C Concept Bridge + 1..4 Active Practice) */}
-        <div className="grid grid-cols-5 gap-1">
-          {STEPS.map((s) => {
-            const active = step === s.num;
-            const completed = doneSteps.includes(s.num);
-            return (
-              <button
-                key={s.num}
-                type="button"
-                id={`study-step-${s.num}`}
-                onClick={() => setStep(s.num)}
-                className="h-7 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold flex items-center justify-center gap-0.5 transition-all cursor-pointer truncate"
-                style={{
-                  backgroundColor: active
-                    ? 'var(--brand-navy)'
-                    : completed
-                      ? 'var(--brand-teal-soft)'
-                      : 'var(--bg-subtle)',
-                  color: active
-                    ? '#fff'
-                    : completed
-                      ? 'var(--brand-teal)'
-                      : 'var(--text-secondary)',
-                }}
-              >
-                {completed && !active && <Check className="w-3 h-3 shrink-0" />}
-                <span className="truncate">{s.short}</span>
-              </button>
-            );
-          })}
+        {/* Clean Linear Stage Indicator (Clickable to jump if needed, progresses straight through) */}
+        <div className="space-y-1.5">
+          <div className="h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+            <div
+              className="h-full rounded-full transition-all duration-300"
+              style={{ width: `${linearPct}%`, backgroundColor: 'var(--brand-teal)' }}
+            />
+          </div>
+          <div className="grid grid-cols-5 gap-1">
+            {STEPS.map((s) => {
+              const active = step === s.num;
+              const completed = doneSteps.includes(s.num);
+              return (
+                <button
+                  key={s.num}
+                  type="button"
+                  id={`study-step-${s.num}`}
+                  onClick={() => setStep(s.num)}
+                  className="h-6 px-1 rounded-md text-[10px] sm:text-[11px] font-bold flex items-center justify-center gap-0.5 transition-all cursor-pointer truncate"
+                  style={{
+                    backgroundColor: active
+                      ? 'var(--brand-navy)'
+                      : completed
+                        ? 'var(--brand-teal-soft)'
+                        : 'transparent',
+                    color: active
+                      ? '#fff'
+                      : completed
+                        ? 'var(--brand-teal)'
+                        : 'var(--text-muted)',
+                  }}
+                >
+                  {completed && !active && <Check className="w-3 h-3 shrink-0" />}
+                  <span>{s.short}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Zero-Scroll Active Step Body */}
+      {/* Zero-Scroll Active Linear Step */}
       <div className="flex-1 min-h-0 p-3">
         {step === 0 && (
           <StepTextbookBridge
@@ -167,6 +233,7 @@ export function SplitBookStudy({
               onMarkStepDone(unit.id, 0);
               setStep(1);
             }}
+            actionLabel="오답 고치기로 →"
           />
         )}
 
@@ -180,6 +247,7 @@ export function SplitBookStudy({
               onMarkStepDone(unit.id, 1);
               setStep(2);
             }}
+            actionLabel="청크 조립으로 →"
           />
         )}
 
@@ -193,6 +261,7 @@ export function SplitBookStudy({
               onMarkStepDone(unit.id, 2);
               setStep(3);
             }}
+            actionLabel="3초 즉답으로 →"
           />
         )}
 
@@ -227,18 +296,9 @@ export function SplitBookStudy({
             ttsRate={ttsRate}
             onSaveSentence={onSaveSentence}
             onDeleteSentence={onDeleteSentence}
-            onCompleteStep={() => {
-              onMarkStepDone(unit.id, 4);
-              const nextUnit = units.find((u) => u.unitNumber === unit.unitNumber + 1);
-              if (nextUnit) {
-                handleSelectUnit(nextUnit.id);
-              }
-            }}
-            submitLabel={
-              units.some((u) => u.unitNumber === unit.unitNumber + 1)
-                ? `문장 저장 & Unit ${unit.unitNumber + 1}로 이동`
-                : '내 실무 문장 저장 완료'
-            }
+            onCompleteStep={handleFinishUnit}
+            onSkip={handleFinishUnit}
+            submitLabel="문장 저장 & 완료"
           />
         )}
       </div>
@@ -247,48 +307,30 @@ export function SplitBookStudy({
 
   return (
     <div className="h-full min-h-0 flex flex-col gap-2 p-2.5 sm:p-3">
-      {/* Compact Unit Selector Ribbon + Left Pane Switch (on Unfolded) */}
+      {/* Slim Linear Top Navigation Bar */}
       <div className="shrink-0 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0">
-          {units.map((u) => {
-            const active = u.id === unit.id;
-            const mastery = computeUnitMastery(u, srsCards);
-            return (
-              <button
-                key={u.id}
-                type="button"
-                id={`unit-pill-${u.id}`}
-                onClick={() => handleSelectUnit(u.id)}
-                className="shrink-0 h-8 px-2.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition-all cursor-pointer"
-                style={{
-                  backgroundColor: active ? 'var(--brand-navy)' : 'var(--bg-surface)',
-                  color: active ? '#fff' : 'var(--text-primary)',
-                  borderColor: active ? 'var(--brand-navy)' : 'var(--border-hairline)',
-                }}
-              >
-                <span>U{u.unitNumber}</span>
-                <span className="hidden xl:inline font-medium opacity-90 max-w-[105px] truncate">
-                  {u.title.split('(')[0].trim()}
-                </span>
-                <span
-                  className="w-2 h-2 rounded-full"
-                  style={{
-                    backgroundColor:
-                      mastery.masteryPercent >= 75
-                        ? '#10B981'
-                        : mastery.masteryPercent > 0
-                          ? '#F59E0B'
-                          : active
-                            ? 'rgba(255,255,255,0.4)'
-                            : 'var(--border-hairline)',
-                  }}
-                />
-              </button>
-            );
-          })}
+        <div className="flex items-center gap-2 min-w-0">
+          <button
+            type="button"
+            id="btn-back-to-course"
+            onClick={onBackToCourse}
+            className="h-8 px-2.5 rounded-xl border text-xs font-bold flex items-center gap-1 shrink-0 cursor-pointer"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-hairline)',
+              color: 'var(--text-primary)',
+            }}
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>코스</span>
+          </button>
+
+          <div className="text-xs font-extrabold truncate" style={{ color: 'var(--text-secondary)' }}>
+            Unit {unit.unitNumber} / {units.length}
+          </div>
         </div>
 
-        {/* Unfolded: Switch Left Pane between Smart Grammar Sheet & YouTube Shadowing */}
+        {/* Unfolded: Switch Left Pane between Example Sentence Bank & YouTube Shadowing */}
         {isUnfolded && (
           <div
             className="shrink-0 flex items-center p-0.5 rounded-xl text-[11px] font-bold"
@@ -296,16 +338,16 @@ export function SplitBookStudy({
           >
             <button
               type="button"
-              id="split-left-sheet"
-              onClick={() => setLeftPaneMode('sheet')}
+              id="split-left-examples"
+              onClick={() => setLeftPaneMode('examples')}
               className="px-2.5 py-1 rounded-lg flex items-center gap-1 cursor-pointer"
               style={{
-                backgroundColor: leftPaneMode === 'sheet' ? 'var(--bg-surface)' : 'transparent',
-                color: leftPaneMode === 'sheet' ? 'var(--brand-navy)' : 'var(--text-secondary)',
+                backgroundColor: leftPaneMode === 'examples' ? 'var(--bg-surface)' : 'transparent',
+                color: leftPaneMode === 'examples' ? 'var(--brand-navy)' : 'var(--text-secondary)',
               }}
             >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>문법 요약 · 노트</span>
+              <ListMusic className="w-3.5 h-3.5" />
+              <span>실전 예문 모음</span>
             </button>
             <button
               type="button"
@@ -324,25 +366,18 @@ export function SplitBookStudy({
         )}
       </div>
 
-      {/* Main Content Area: Fold 7 Unfolded 2-Pane vs Cover Single-Pane */}
+      {/* Main Content Area: Fold 7 Unfolded (Left Examples + Right Linear Flow) vs Cover */}
       {isUnfolded ? (
         <div className="flex-1 min-h-0 grid grid-cols-12 gap-3">
-          {/* Left Pane: Smart Grammar Sheet or Embedded Shadowing Studio */}
+          {/* Left Pane (5 cols): Full Example Sentence Bank or YouTube Shadowing (zero repetition!) */}
           <div className="col-span-5 h-full min-h-0">
-            {leftPaneMode === 'sheet' ? (
-              <SmartGrammarSheet
-                unit={unit}
-                notes={annotations}
-                onAddNote={onAddAnnotation}
-                onDeleteNote={onDeleteAnnotation}
-                ttsLang={ttsLang}
-                ttsRate={ttsRate}
-              />
+            {leftPaneMode === 'examples' ? (
+              <ExampleBankPane unit={unit} ttsLang={ttsLang} ttsRate={ttsRate} />
             ) : (
               <ShadowingStudio
                 units={units}
                 selectedUnitId={unit.id}
-                onSelectUnitId={handleSelectUnit}
+                onSelectUnitId={onSelectUnitId}
                 savedLoops={shadowLoops}
                 onSaveLoop={onSaveShadowLoop}
                 onDeleteLoop={onDeleteShadowLoop}
@@ -353,39 +388,31 @@ export function SplitBookStudy({
             )}
           </div>
 
-          {/* Right Pane: 5-Step Active Practice Workspace (slightly wider 7 cols for comfort) */}
-          <div className="col-span-7 h-full min-h-0">{practiceWorkspace}</div>
+          {/* Right Pane (7 cols): Single Linear Flow */}
+          <div className="col-span-7 h-full min-h-0">{activeWorkspace}</div>
         </div>
       ) : (
-        /* Fold 7 Cover Screen (< 720px): Full-Width Single Pane with Instant Grammar Cheat Sheet Peek */
         <div className="flex-1 min-h-0 flex flex-col gap-2">
-          {coverTab === 'sheet' ? (
+          {coverShowExamples ? (
             <>
               <div className="flex items-center justify-between shrink-0">
-                <span className="text-xs font-bold">Unit {unit.unitNumber} 핵심 문법 · 표현 노트</span>
+                <span className="text-xs font-bold">Unit {unit.unitNumber} 실전 예문 모음</span>
                 <button
                   type="button"
-                  onClick={() => setCoverTab('practice')}
+                  onClick={() => setCoverShowExamples(false)}
                   className="h-7 px-2.5 rounded-lg text-[11px] font-bold text-white flex items-center gap-1 cursor-pointer"
                   style={{ backgroundColor: 'var(--brand-navy)' }}
                 >
                   <Layers className="w-3.5 h-3.5" />
-                  학습으로 돌아가기
+                  진행 화면으로
                 </button>
               </div>
               <div className="flex-1 min-h-0">
-                <SmartGrammarSheet
-                  unit={unit}
-                  notes={annotations}
-                  onAddNote={onAddAnnotation}
-                  onDeleteNote={onDeleteAnnotation}
-                  ttsLang={ttsLang}
-                  ttsRate={ttsRate}
-                />
+                <ExampleBankPane unit={unit} ttsLang={ttsLang} ttsRate={ttsRate} />
               </div>
             </>
           ) : (
-            <div className="flex-1 min-h-0">{practiceWorkspace}</div>
+            <div className="flex-1 min-h-0">{activeWorkspace}</div>
           )}
         </div>
       )}

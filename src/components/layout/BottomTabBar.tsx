@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Headphones, Sparkles } from 'lucide-react';
+import { BarChart3, BookOpen, Headphones } from 'lucide-react';
 import type { AppView } from '../../types/schema';
 
 interface BottomTabBarProps {
@@ -7,18 +7,17 @@ interface BottomTabBarProps {
   dueCount: number;
 }
 
-const TABS: Array<{ id: AppView; label: string; icon: typeof Sparkles }> = [
-  { id: 'home', label: '오늘 루틴', icon: Sparkles },
-  { id: 'study', label: '유닛 학습', icon: BookOpen },
+const TABS: Array<{ id: AppView; label: string; icon: typeof BookOpen }> = [
+  { id: 'course', label: '학습 코스', icon: BookOpen },
   { id: 'shadowing', label: '쉐도잉', icon: Headphones },
-  { id: 'analytics', label: '복습·분석', icon: BarChart3 },
+  { id: 'analytics', label: '기록·설정', icon: BarChart3 },
 ];
 
 export function BottomTabBar({ activeView, onSelectView, dueCount }: BottomTabBarProps) {
   return (
     <nav
       aria-label="하단 탭 바"
-      className="shrink-0 grid grid-cols-4 border-t pt-1.5 pb-safe px-1"
+      className="shrink-0 grid grid-cols-3 border-t pt-1.5 pb-safe px-2"
       style={{
         backgroundColor: 'var(--bg-surface)',
         borderColor: 'var(--border-hairline)',
@@ -41,7 +40,7 @@ export function BottomTabBar({ activeView, onSelectView, dueCount }: BottomTabBa
           >
             <div className="relative">
               <Icon className="w-[18px] h-[18px]" strokeWidth={active ? 2.4 : 1.8} />
-              {tab.id === 'home' && dueCount > 0 && (
+              {tab.id === 'course' && dueCount > 0 && (
                 <span className="absolute -top-1 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full bg-amber-600 text-white text-[9px] font-bold flex items-center justify-center font-mono-num">
                   {dueCount > 9 ? '9+' : dueCount}
                 </span>

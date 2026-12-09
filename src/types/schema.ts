@@ -182,4 +182,4 @@ export interface AppPersistedState {
   settings: UserSettings;
 }
 
-export type AppView = 'home' | 'study' | 'shadowing' | 'analytics';
+export type AppView = 'course' | 'shadowing' | 'analytics';

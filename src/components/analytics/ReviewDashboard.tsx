@@ -122,9 +122,9 @@ export function ReviewDashboard({
           style={{ backgroundColor: 'var(--bg-subtle)' }}
         >
           {[
-            { id: 'overview', label: '숙련도 히트맵 · 취약 복습' },
-            { id: 'library', label: `내 문장(${state.sentences.length}) · 메모(${state.annotations.length})` },
-            { id: 'data', label: '백업 · 임포트 · Firebase 동기화' },
+            { id: 'overview', label: '숙련도 · 취약 복습' },
+            { id: 'library', label: `내 실무 문장 (${state.sentences.length})` },
+            { id: 'data', label: '백업 · 임포트 · 동기화' },
           ].map((t) => (
             <button
               key={t.id}
@@ -286,119 +286,56 @@ export function ReviewDashboard({
           )}
 
           {subTab === 'library' && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-              {/* Saved Business Sentences */}
-              <section className="surface-card rounded-2xl p-4 space-y-2.5">
-                <div className="flex items-center gap-1.5 text-sm font-extrabold">
-                  <Bookmark className="w-4 h-4" style={{ color: 'var(--brand-navy)' }} />
-                  <span>내 실무 문장 아카이브 ({state.sentences.length})</span>
-                </div>
-                {state.sentences.length === 0 ? (
-                  <p className="text-xs py-4" style={{ color: 'var(--text-muted)' }}>
-                    4단계에서 작성한 나만의 B2B·일상 영어 문장이 이곳에 누적됩니다.
-                  </p>
-                ) : (
-                  <div className="space-y-2">
-                    {state.sentences.map((s) => (
-                      <div
-                        key={s.id}
-                        className="p-3 rounded-xl border flex items-start justify-between gap-2"
-                        style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-hairline)' }}
-                      >
-                        <div className="space-y-0.5 min-w-0">
-                          <div className="text-[10px] font-bold" style={{ color: 'var(--brand-teal)' }}>
-                            Unit {s.unitNumber} · {s.koreanNote}
-                          </div>
-                          <div className="text-xs sm:text-sm font-semibold">{s.sentence}</div>
+            <section className="surface-card rounded-2xl p-4 space-y-2.5">
+              <div className="flex items-center gap-1.5 text-sm font-extrabold">
+                <Bookmark className="w-4 h-4" style={{ color: 'var(--brand-navy)' }} />
+                <span>내 실무 문장 아카이브 ({state.sentences.length})</span>
+              </div>
+              {state.sentences.length === 0 ? (
+                <p className="text-xs py-4" style={{ color: 'var(--text-muted)' }}>
+                  각 유닛 마지막 1줄 작성 단계에서 저장한 나만의 B2B·일상 영어 문장이 이곳에 누적됩니다.
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {state.sentences.map((s) => (
+                    <div
+                      key={s.id}
+                      className="p-3 rounded-xl border flex items-start justify-between gap-2"
+                      style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-hairline)' }}
+                    >
+                      <div className="space-y-0.5 min-w-0">
+                        <div className="text-[10px] font-bold" style={{ color: 'var(--brand-teal)' }}>
+                          Unit {s.unitNumber} · {s.koreanNote}
                         </div>
-                        <div className="flex items-center gap-1 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              speakText(s.sentence, {
-                                lang: state.settings.ttsLang,
-                                rate: state.settings.ttsRate,
-                              })
-                            }
-                            className="p-1.5 rounded-lg cursor-pointer"
-                            style={{ backgroundColor: 'var(--brand-teal-soft)', color: 'var(--brand-teal)' }}
-                          >
-                            <Volume2 className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => onDeleteSentence(s.id)}
-                            className="p-1.5 text-rose-500 cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
+                        <div className="text-xs sm:text-sm font-semibold">{s.sentence}</div>
                       </div>
-                    ))}
-                  </div>
-                )}
-              </section>
-
-              {/* Expression Notes */}
-              <section className="surface-card rounded-2xl p-4 space-y-2.5">
-                <div className="flex items-center gap-1.5 text-sm font-extrabold">
-                  <StickyNote className="w-4 h-4 text-amber-600" />
-                  <span>내 표현 노트 ({state.annotations.length})</span>
-                </div>
-                {state.annotations.length === 0 ? (
-                  <p className="text-xs py-4" style={{ color: 'var(--text-muted)' }}>
-                    유닛 학습의 [핵심 요약 · 표현 노트]에서 저장한 영어 표현과 메모가 이곳에 정리됩니다.
-                  </p>
-                ) : (
-                  <div className="space-y-2">
-                    {state.annotations.map((ann) => (
-                      <div
-                        key={ann.id}
-                        className="p-3 rounded-xl border flex items-start justify-between gap-2"
-                        style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-hairline)' }}
-                      >
-                        <div className="space-y-0.5 min-w-0">
-                          <div className="text-[10px] font-bold" style={{ color: 'var(--brand-amber)' }}>
-                            {ann.unitId.toUpperCase()} · 표현 노트
-                          </div>
-                          <div className="text-xs font-bold">{ann.expression || '(표현 미입력)'}</div>
-                          {ann.note && (
-                            <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                              {ann.note}
-                            </div>
-                          )}
-                        </div>
-                        <div className="flex items-center gap-1 shrink-0">
-                          {ann.expression && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                speakText(ann.expression!, {
-                                  lang: state.settings.ttsLang,
-                                  rate: state.settings.ttsRate,
-                                })
-                              }
-                              className="p-1.5 rounded-lg cursor-pointer"
-                              style={{ backgroundColor: 'var(--brand-teal-soft)', color: 'var(--brand-teal)' }}
-                            >
-                              <Volume2 className="w-3.5 h-3.5" />
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() => onOpenUnit(ann.unitId)}
-                            className="text-[11px] font-bold px-2 py-1 rounded-lg cursor-pointer"
-                            style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--brand-navy)' }}
-                          >
-                            유닛 열기
-                          </button>
-                        </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            speakText(s.sentence, {
+                              lang: state.settings.ttsLang,
+                              rate: state.settings.ttsRate,
+                            })
+                          }
+                          className="p-1.5 rounded-lg cursor-pointer"
+                          style={{ backgroundColor: 'var(--brand-teal-soft)', color: 'var(--brand-teal)' }}
+                        >
+                          <Volume2 className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onDeleteSentence(s.id)}
+                          className="p-1.5 text-rose-500 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
                       </div>
-                    ))}
-                  </div>
-                )}
-              </section>
-            </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
           )}
 
           {subTab === 'data' && (

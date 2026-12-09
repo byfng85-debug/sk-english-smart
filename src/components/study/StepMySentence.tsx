@@ -12,6 +12,7 @@ interface StepMySentenceProps {
   onSaveSentence: (entry: Omit<SavedSentence, 'id' | 'createdAt'>) => void;
   onDeleteSentence: (id: string) => void;
   onCompleteStep: () => void;
+  onSkip?: () => void;
   submitLabel?: string;
 }
 
@@ -24,7 +25,8 @@ export function StepMySentence({
   onSaveSentence,
   onDeleteSentence,
   onCompleteStep,
-  submitLabel = '내 실무 문장 저장 & 완료',
+  onSkip,
+  submitLabel = '저장 & 완료',
 }: StepMySentenceProps) {
   const activePrompt = prompt ?? unit.outputPrompts[0];
   const [sentence, setSentence] = useState('');
@@ -224,16 +226,29 @@ export function StepMySentence({
           </div>
         )}
 
-        <button
-          type="submit"
-          id="btn-save-my-sentence"
-          disabled={!sentence.trim()}
-          className="h-11 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-40 transition-transform active:scale-[0.99]"
-          style={{ backgroundColor: justSaved ? 'var(--brand-teal)' : 'var(--brand-navy)' }}
-        >
-          <BookmarkCheck className="w-4 h-4" />
-          <span>{justSaved ? '저장 완료!' : submitLabel}</span>
-        </button>
+        <div className="flex items-center gap-2">
+          {onSkip && (
+            <button
+              type="button"
+              id="btn-skip-my-sentence"
+              onClick={onSkip}
+              className="h-11 px-4 rounded-xl text-xs font-bold border cursor-pointer shrink-0"
+              style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}
+            >
+              건너뛰기 →
+            </button>
+          )}
+          <button
+            type="submit"
+            id="btn-save-my-sentence"
+            disabled={!sentence.trim()}
+            className="flex-1 h-11 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-40 transition-transform active:scale-[0.99]"
+            style={{ backgroundColor: justSaved ? 'var(--brand-teal)' : 'var(--brand-navy)' }}
+          >
+            <BookmarkCheck className="w-4 h-4" />
+            <span>{justSaved ? '저장 완료!' : submitLabel}</span>
+          </button>
+        </div>
       </form>
     </div>
   );
