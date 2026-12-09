@@ -57,14 +57,35 @@ export function ReviewDashboard({
   const [subTab, setSubTab] = useState<'overview' | 'library' | 'data'>(
     initialFocusSync ? 'data' : 'overview',
   );
+  const [sectionFilter, setSectionFilter] = useState<string>('ALL');
   const [importNotice, setImportNotice] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [fbJsonInput, setFbJsonInput] = useState(state.settings.firebaseConfigJson ?? '');
   const [passInput, setPassInput] = useState(state.settings.syncPassphrase ?? '');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  const sectionList = useMemo(() => {
+    const secs: string[] = [];
+    for (const u of units) {
+      if (u.section && !secs.includes(u.section)) secs.push(u.section);
+    }
+    return secs;
+  }, [units]);
+
   const unitStats = useMemo(
-    () => units.map((u) => computeUnitMastery(u, state.srsCards)),
+    () =>
+      units.map((u) => ({
+        ...computeUnitMastery(u, state.srsCards),
+        section: u.section || 'General',
+      })),
     [units, state.srsCards],
+  );
+
+  const visibleHeatmapStats = useMemo(
+    () =>
+      sectionFilter === 'ALL'
+        ? unitStats
+        : unitStats.filter((s) => s.section === sectionFilter),
+    [unitStats, sectionFilter],
   );
 
   const weakUnits = useMemo(
@@ -189,23 +210,39 @@ export function ReviewDashboard({
 
               {/* Unit Mastery Heatmap */}
               <section className="surface-card rounded-2xl p-4 space-y-3">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-extrabold">유닛별 숙련도 히트맵</h2>
-                  <div className="flex items-center gap-2 text-[10px]" style={{ color: 'var(--text-muted)' }}>
-                    <span className="inline-flex items-center gap-1">
-                      <span className="w-2.5 h-2.5 rounded-xs bg-slate-200 dark:bg-slate-700" /> 미학습
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <span className="w-2.5 h-2.5 rounded-xs bg-amber-400" /> 체화 중
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <span className="w-2.5 h-2.5 rounded-xs bg-teal-600" /> 숙달(75%+)
-                    </span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-sm font-extrabold">유닛별 숙련도 히트맵 ({visibleHeatmapStats.length})</h2>
+                  <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                    <button
+                      type="button"
+                      onClick={() => setSectionFilter('ALL')}
+                      className="px-2 py-0.5 rounded-md text-[11px] font-bold cursor-pointer"
+                      style={{
+                        backgroundColor: sectionFilter === 'ALL' ? 'var(--brand-navy)' : 'var(--bg-subtle)',
+                        color: sectionFilter === 'ALL' ? '#fff' : 'var(--text-secondary)',
+                      }}
+                    >
+                      전체
+                    </button>
+                    {sectionList.map((sec) => (
+                      <button
+                        key={sec}
+                        type="button"
+                        onClick={() => setSectionFilter(sec)}
+                        className="px-2 py-0.5 rounded-md text-[11px] font-bold cursor-pointer shrink-0"
+                        style={{
+                          backgroundColor: sectionFilter === sec ? 'var(--brand-navy)' : 'var(--bg-subtle)',
+                          color: sectionFilter === sec ? '#fff' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {sec}
+                      </button>
+                    ))}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
-                  {unitStats.map((st) => {
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+                  {visibleHeatmapStats.map((st) => {
                     const bg =
                       st.masteryPercent >= 75
                         ? 'var(--brand-teal-soft)'

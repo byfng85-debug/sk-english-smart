@@ -331,25 +331,49 @@ export function ShadowingStudio({
         } flex flex-col gap-2 min-h-0`}
       >
         {!embedded && (
-          <div className="shrink-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            {units.map((u) => {
-              const active = u.id === unit.id;
-              return (
-                <button
-                  key={u.id}
-                  type="button"
-                  onClick={() => onSelectUnitId(u.id)}
-                  className="shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer"
-                  style={{
-                    backgroundColor: active ? 'var(--brand-navy)' : 'var(--bg-surface)',
-                    color: active ? '#fff' : 'var(--text-secondary)',
-                    borderColor: active ? 'var(--brand-navy)' : 'var(--border-hairline)',
-                  }}
-                >
-                  U{u.unitNumber} · {u.title.split('(')[0].trim()}
-                </button>
-              );
-            })}
+          <div className="shrink-0 flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled={units.findIndex((u) => u.id === unit.id) <= 0}
+              onClick={() => {
+                const idx = units.findIndex((u) => u.id === unit.id);
+                if (idx > 0) onSelectUnitId(units[idx - 1].id);
+              }}
+              className="h-8 px-2.5 rounded-xl text-xs font-bold border cursor-pointer disabled:opacity-35"
+              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-hairline)' }}
+            >
+              ‹ 이전
+            </button>
+            <select
+              id="shadowing-unit-select"
+              value={unit.id}
+              onChange={(e) => onSelectUnitId(e.target.value)}
+              aria-label="쉐도잉 유닛 선택"
+              className="flex-1 h-8 px-2.5 rounded-xl text-xs font-bold border outline-none cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-hairline)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              {units.map((u) => (
+                <option key={u.id} value={u.id}>
+                  Unit {String(u.unitNumber).padStart(2, '0')} · {u.title} ({u.section})
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              disabled={units.findIndex((u) => u.id === unit.id) >= units.length - 1}
+              onClick={() => {
+                const idx = units.findIndex((u) => u.id === unit.id);
+                if (idx >= 0 && idx < units.length - 1) onSelectUnitId(units[idx + 1].id);
+              }}
+              className="h-8 px-2.5 rounded-xl text-xs font-bold border cursor-pointer disabled:opacity-35"
+              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-hairline)' }}
+            >
+              다음 ›
+            </button>
           </div>
         )}
 
