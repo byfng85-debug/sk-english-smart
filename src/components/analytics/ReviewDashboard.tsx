@@ -339,15 +339,15 @@ export function ReviewDashboard({
                 )}
               </section>
 
-              {/* Scan Highlighter Memos */}
+              {/* Expression Notes */}
               <section className="surface-card rounded-2xl p-4 space-y-2.5">
                 <div className="flex items-center gap-1.5 text-sm font-extrabold">
                   <StickyNote className="w-4 h-4 text-amber-600" />
-                  <span>스캔본 형광펜 메모 ({state.annotations.length})</span>
+                  <span>내 표현 노트 ({state.annotations.length})</span>
                 </div>
                 {state.annotations.length === 0 ? (
                   <p className="text-xs py-4" style={{ color: 'var(--text-muted)' }}>
-                    스플릿 학습의 스캔 뷰어에서 형광펜으로 표시하고 남긴 표현·메모가 이곳에 정리됩니다.
+                    유닛 학습의 [핵심 요약 · 표현 노트]에서 저장한 영어 표현과 메모가 이곳에 정리됩니다.
                   </p>
                 ) : (
                   <div className="space-y-2">
@@ -359,7 +359,7 @@ export function ReviewDashboard({
                       >
                         <div className="space-y-0.5 min-w-0">
                           <div className="text-[10px] font-bold" style={{ color: 'var(--brand-amber)' }}>
-                            {ann.unitId.toUpperCase()} · {ann.pageSide === 'explanation' ? '설명(좌)' : '연습(우)'}
+                            {ann.unitId.toUpperCase()} · 표현 노트
                           </div>
                           <div className="text-xs font-bold">{ann.expression || '(표현 미입력)'}</div>
                           {ann.note && (
@@ -368,14 +368,31 @@ export function ReviewDashboard({
                             </div>
                           )}
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => onOpenUnit(ann.unitId)}
-                          className="shrink-0 text-[11px] font-bold px-2 py-1 rounded-lg cursor-pointer"
-                          style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--brand-navy)' }}
-                        >
-                          스캔 열기
-                        </button>
+                        <div className="flex items-center gap-1 shrink-0">
+                          {ann.expression && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                speakText(ann.expression!, {
+                                  lang: state.settings.ttsLang,
+                                  rate: state.settings.ttsRate,
+                                })
+                              }
+                              className="p-1.5 rounded-lg cursor-pointer"
+                              style={{ backgroundColor: 'var(--brand-teal-soft)', color: 'var(--brand-teal)' }}
+                            >
+                              <Volume2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => onOpenUnit(ann.unitId)}
+                            className="text-[11px] font-bold px-2 py-1 rounded-lg cursor-pointer"
+                            style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--brand-navy)' }}
+                          >
+                            유닛 열기
+                          </button>
+                        </div>
                       </div>
                     ))}
                   </div>

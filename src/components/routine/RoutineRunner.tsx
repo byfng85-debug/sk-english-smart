@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Award, BookOpen, CheckCircle2, Headphones, X } from 'lucide-react';
 import type { DailyRoutinePlan, RoutineSpeakItem } from '../../lib/srs';
 import type { SavedSentence, ScanAnnotation, SrsCardState, SrsRating } from '../../types/schema';
-import { ScanViewer } from '../study/ScanViewer';
+import { SmartGrammarSheet } from '../study/SmartGrammarSheet';
 import { StepChunkBuilder } from '../study/StepChunkBuilder';
 import { StepInstantSpeak } from '../study/StepInstantSpeak';
 import { StepMySentence } from '../study/StepMySentence';
@@ -25,7 +25,6 @@ interface RoutineRunnerProps {
   onSaveSentence: (entry: Omit<SavedSentence, 'id' | 'createdAt'>) => void;
   onDeleteSentence: (id: string) => void;
   onAddAnnotation: (ann: Omit<ScanAnnotation, 'id' | 'createdAt'>) => void;
-  onUpdateAnnotation: (id: string, patch: Partial<Pick<ScanAnnotation, 'note' | 'expression' | 'color'>>) => void;
   onDeleteAnnotation: (id: string) => void;
   onRoutineFinished: () => void;
   onExit: () => void;
@@ -50,7 +49,6 @@ export function RoutineRunner({
   onSaveSentence,
   onDeleteSentence,
   onAddAnnotation,
-  onUpdateAnnotation,
   onDeleteAnnotation,
   onRoutineFinished,
   onExit,
@@ -67,7 +65,7 @@ export function RoutineRunner({
           : 'trap';
 
   const [phase, setPhase] = useState<RoutinePhase>(initialPhase);
-  const [showScanPeek, setShowScanPeek] = useState(isUnfolded && mode === 'daily');
+  const [showSheetPeek, setShowSheetPeek] = useState(isUnfolded && mode === 'daily');
 
   const phaseOrder: RoutinePhase[] =
     mode === 'quick'
@@ -184,16 +182,16 @@ export function RoutineRunner({
           {isUnfolded && plan && mode === 'daily' && (
             <button
               type="button"
-              onClick={() => setShowScanPeek((v) => !v)}
+              onClick={() => setShowSheetPeek((v) => !v)}
               className="h-7 px-2.5 rounded-lg text-[11px] font-bold border flex items-center gap-1 cursor-pointer"
               style={{
                 borderColor: 'var(--border-hairline)',
-                backgroundColor: showScanPeek ? 'var(--brand-navy)' : 'transparent',
-                color: showScanPeek ? '#fff' : 'var(--text-secondary)',
+                backgroundColor: showSheetPeek ? 'var(--brand-navy)' : 'transparent',
+                color: showSheetPeek ? '#fff' : 'var(--text-secondary)',
               }}
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>교재 스캔</span>
+              <span>핵심 요약</span>
             </button>
           )}
           <span className="text-[11px] font-mono-num font-bold" style={{ color: 'var(--brand-teal)' }}>
@@ -202,24 +200,24 @@ export function RoutineRunner({
         </div>
       </div>
 
-      {/* Main Guided Body (2-pane on Unfolded when Scan Peek is on, centered single-pane otherwise) */}
+      {/* Main Guided Body */}
       <div className="flex-1 min-h-0 flex gap-3 justify-center">
-        {isUnfolded && showScanPeek && plan && mode === 'daily' && (
-          <div className="w-1/2 h-full min-h-0">
-            <ScanViewer
+        {isUnfolded && showSheetPeek && plan && mode === 'daily' && (
+          <div className="w-[42%] h-full min-h-0">
+            <SmartGrammarSheet
               unit={plan.focusUnit}
-              annotations={annotations}
-              onAddAnnotation={onAddAnnotation}
-              onUpdateAnnotation={onUpdateAnnotation}
-              onDeleteAnnotation={onDeleteAnnotation}
+              notes={annotations}
+              onAddNote={onAddAnnotation}
+              onDeleteNote={onDeleteAnnotation}
               ttsLang={ttsLang}
+              ttsRate={ttsRate}
             />
           </div>
         )}
 
         <div
           className={`${
-            isUnfolded && showScanPeek && plan && mode === 'daily' ? 'w-1/2' : 'w-full max-w-xl'
+            isUnfolded && showSheetPeek && plan && mode === 'daily' ? 'w-[58%]' : 'w-full max-w-xl'
           } h-full min-h-0 surface-card rounded-2xl p-3 sm:p-4`}
         >
           {phase === 'review' && plan && (

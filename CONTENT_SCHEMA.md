@@ -1,27 +1,23 @@
 # CONTENT_SCHEMA.md — SK English Smart v3 모듈형 콘텐츠 확장 규격
 
-이 문서는 *Basic Grammar in Use (3rd Ed.)* 스캔본(`public/scans/page_XXXX.jpg`)을 기반으로 신규 유닛 JSON을 추가할 때 **코드 수정 없이 앱에 자동 반영**되도록 보장하는 표준 데이터 규격입니다.
+이 문서는 *Basic Grammar in Use (3rd Ed.)* 커리큘럼을 기반으로 신규 유닛 JSON(`src/data/units/uXX.json`)을 추가할 때 **코드 수정 없이 앱에 자동 반영**되도록 보장하는 표준 데이터 규격입니다.
+
+> **참고**: Google Drive 스캔본은 새 유닛 JSON을 작성할 때만 로컬 참고용(`reference_scans/`, `.gitignore` 처리됨)으로 활용하며, 앱 화면 및 배포 번들에는 포함하지 않습니다.
 
 ---
 
 ## 1. 자동 반영 규칙 (Zero-Code Auto-Discovery)
 
-1. 스캔 이미지 배치:
-   - 위치: `public/scans/` (`./scans/` 심볼릭 링크와 동일)
-   - 파일명 규칙: `page_{04d}.jpg`
-   - 페이지 공식 (Basic Grammar in Use 3판 기준, 2페이지 = 1유닛):
-     - **좌측 설명 페이지(홀수)**: `page = 2 * unitNumber + 7` (예: Unit 1 → `page_0009.jpg`, Unit 5 → `page_0017.jpg`)
-     - **우측 연습문제(짝수)**: `page = 2 * unitNumber + 8` (예: Unit 1 → `page_0010.jpg`, Unit 5 → `page_0018.jpg`)
-2. 유닛 JSON 배치:
-   - 위치: `src/data/units/`
-   - 파일명 규칙: `u{02d}.json` 또는 `u{03d}.json` (예: `u01.json`, `u06.json`, `u105.json`)
-   - `src/data/unitRegistry.ts`가 Vite의 `import.meta.glob('./units/u*.json', { eager: true })`로 **모든 유닛 JSON을 자동 스캔·정렬·검증**하여 앱에 즉시 반영합니다.
-3. Google Drive 스캔본 추가 동기화 (무료 `gdrive` CLI 활용):
+1. 신규 유닛 작성 참고용 페이지 내려받기 (선택 · 로컬 전용):
    ```bash
    python3 scripts/sync-scans-from-drive.py --units 6-15
    ```
-4. 런타임 임포트:
-   - 앱 내 **[복습 · 분석] → [데이터 임포트/백업]**에서 단일 유닛 JSON, 다중 유닛 JSON 배열, 또는 CSV 파일로 즉시 추가 가능 (IndexedDB에 영구 저장).
+2. 유닛 JSON 배치:
+   - 위치: `src/data/units/`
+   - 파일명 규칙: `u{02d}.json` 또는 `u{03d}.json` (예: `u01.json`, `u06.json`, `u105.json`)
+   - `src/data/unitRegistry.ts`가 Vite의 `import.meta.glob('./units/u*.json', { eager: true })`로 **모든 유닛 JSON을 자동 스캔·정렬**하여 앱에 즉시 반영합니다.
+3. 런타임 임포트:
+   - 앱 내 **[복습 · 분석] → [백업 · 임포트]**에서 단일 유닛 JSON, 다중 유닛 JSON 배열, 또는 CSV 파일로 즉시 추가 가능 (IndexedDB 영구 저장).
 
 ---
 
@@ -32,7 +28,6 @@
   - 국내 고객사: **DSF**, **DSC**
   - 핵심 업무 맥락: 그래놀라·귀리(oat flakes / rolled oats) 리드타임, 선적(shipment / ETD / ETA), B/L·COA·통관(customs clearance), 알레르기·교차오염(allergen / cross-contamination / gluten-free), 샘플 검토(sample evaluation), 부재중 회신(out of office / handover).
 - **30% 일상 회화 (`domain: "daily"`)**
-  - 직장 일상, 출퇴근, 가족/친구, 날씨, 컨디션, 여행 등 자연스러운 구어체 표현.
 
 ---
 
@@ -46,21 +41,17 @@
   "title": "am / is / are",
   "titleKo": "be동사 현재형 (상태·신분·축약)",
   "grammarSummary": "주어에 따른 am/is/are와 구어체 축약(I'm, isn't, aren't, that's, there's, here's) 체화",
-  "scans": {
-    "explanation": "/scans/page_0009.jpg",
-    "exercises": "/scans/page_0010.jpg"
-  },
   "youtube": {
     "videoId": "qxKmr8tlFGc",
     "startSec": 0,
-    "endSec": 145,
+    "endSec": 140,
     "clips": [
       {
         "id": "u01-yt-1",
-        "label": "핵심 문장 쉐도잉 A",
-        "startSec": 8,
-        "endSec": 26,
-        "script": "I'm cold. Can you close the window, please?"
+        "label": "Part A · 기본 상태·소개",
+        "startSec": 5,
+        "endSec": 42,
+        "script": "My name is Lisa. I'm 22. I'm not married."
       }
     ]
   },
@@ -97,20 +88,16 @@
     {
       "id": "u01-chunk-1",
       "domain": "b2b",
-      "tag": "선적·B/L",
-      "korean": "수정된 선하증권(B/L)은 지금 준비되어 있습니다.",
-      "chunks": ["The revised B/L", "is ready", "right now."],
-      "answer": "The revised B/L is ready right now.",
+      "tag": "B/L·선적",
+      "sectionRef": "1A · 복수 주어 are",
+      "korean": "수정된 B/L과 COA가 지금 준비되어 있습니다.",
+      "chunks": ["The revised B/L and COA", "are ready", "right now."],
+      "answer": "The revised B/L and COA are ready right now.",
       "mutations": [
         {
           "label": "부정문 변형",
           "promptKo": "수정된 B/L이 아직 준비되지 않았습니다.",
           "answer": "The revised B/L isn't ready yet."
-        },
-        {
-          "label": "복수 주어 변형",
-          "promptKo": "선적 서류들이 지금 준비되어 있습니다.",
-          "answer": "The shipping documents are ready right now."
         }
       ]
     }
@@ -119,14 +106,12 @@
     {
       "id": "u01-spk-1",
       "domain": "b2b",
-      "tag": "공급사·Mulder",
-      "korean": "Mulder의 귀리 플레이크 샘플이 지금 제 책상 위에 있습니다.",
-      "target": "The oat flake samples from Mulder are on my desk right now.",
-      "acceptable": [
-        "Mulder's oat flake samples are on my desk right now.",
-        "The oat flake samples from Mulder are on my desk."
-      ],
-      "hint": "The oat flake samples ... are on my desk ...",
+      "tag": "Mulder·리드타임",
+      "sectionRef": "1A · 단수 is",
+      "korean": "Mulder의 그래놀라 리드타임은 현재 6주입니다.",
+      "target": "Mulder's granola lead time is six weeks right now.",
+      "acceptable": ["Mulder's granola lead time is 6 weeks right now."],
+      "hint": "Mulder's granola lead time is ... right now.",
       "timeLimitSec": 3
     }
   ],
@@ -134,26 +119,10 @@
     {
       "id": "u01-out-1",
       "domain": "b2b",
-      "situationKo": "국내 고객사(DSF)에 알레르기 프리 라인 상태를 한 줄로 안내해 보세요.",
-      "starter": "The oat processing line at Dailycer is...",
-      "sample": "The oat processing line at Dailycer is completely free from nut cross-contamination."
+      "situationKo": "DSF 또는 DSC 담당자에게 선적·샘플 상태를 한 줄로 보고해 보세요.",
+      "starter": "The revised shipment schedule from Mulder is...",
+      "sample": "The revised shipment schedule from Mulder is ready."
     }
   ]
 }
 ```
-
----
-
-## 4. CSV 임포트 규격 (단일 드릴 빠른 추가용)
-
-기존 CSV 데이터도 아래 헤더 형식으로 즉시 임포트할 수 있습니다:
-
-```csv
-unitNumber,type,domain,tag,korean,target,wrong,hint
-1,speak,b2b,통관,통관 서류가 지금 준비되어 있습니다.,The customs documents are ready right now.,,The customs documents are...
-1,trap,b2b,리드타임,귀리 재고가 부족합니다.,Our oat stock is low.,Our oat stock low.,be동사 누락 주의
-```
-
-- `type`: `speak` (3초 즉답 카드) | `trap` (오답 대비 카드)
-- `domain`: `b2b` | `daily`
-- 기존 유닛 번호와 일치하면 해당 유닛에 자동 병합되며, 없는 유닛 번호면 새 커스텀 유닛으로 자동 생성됩니다.

@@ -20,7 +20,6 @@ export function mergeUnits(customUnits: UnitModule[] = []): UnitModule[] {
   for (const cu of customUnits) {
     const existing = map.get(cu.id);
     if (existing) {
-      // Merge extra custom drills into built-in unit without losing built-in items
       const mergeById = <T extends { id: string }>(base: T[], extra: T[]) => {
         const seen = new Set(base.map((x) => x.id));
         return [...base, ...extra.filter((x) => !seen.has(x.id))];
@@ -38,16 +37,4 @@ export function mergeUnits(customUnits: UnitModule[] = []): UnitModule[] {
     }
   }
   return Array.from(map.values()).sort((a, b) => a.unitNumber - b.unitNumber);
-}
-
-export function computeScanPathsForUnit(unitNumber: number): {
-  explanation: string;
-  exercises: string;
-} {
-  const leftPage = String(2 * unitNumber + 7).padStart(4, '0');
-  const rightPage = String(2 * unitNumber + 8).padStart(4, '0');
-  return {
-    explanation: `/scans/page_${leftPage}.jpg`,
-    exercises: `/scans/page_${rightPage}.jpg`,
-  };
 }

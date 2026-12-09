@@ -88,10 +88,6 @@ export interface UnitModule {
   title: string;
   titleKo: string;
   grammarSummary: string;
-  scans: {
-    explanation: string;
-    exercises: string;
-  };
   youtube: UnitYouTube;
   sections?: TextbookSectionBridge[];
   traps: TrapItem[];

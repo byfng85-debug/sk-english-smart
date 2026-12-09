@@ -38,7 +38,7 @@ def main():
     parser = argparse.ArgumentParser(description="Download textbook scans from Google Drive.")
     parser.add_argument("--units", help="Unit range or list, e.g. 6-15 or 6,7,8")
     parser.add_argument("--pages", help="Page range or list, e.g. 19-38")
-    parser.add_argument("--out", default="public/scans", help="Destination directory")
+    parser.add_argument("--out", default="reference_scans", help="Local authoring reference directory (not deployed)")
     args = parser.parse_args()
 
     pages = set()

@@ -17,7 +17,7 @@ export default defineConfig({
         id: basePath,
         name: 'SK English Smart v3 — Grammar in Use 실전 체화',
         short_name: 'SK English v3',
-        description: 'Basic Grammar in Use 3판 기반 0원 실전 B2B·일상 영어 체화 웹 앱 (Galaxy Z Fold 7 최적화)',
+        description: 'Basic Grammar in Use 3판 커리큘럼 기반 0원 실전 B2B·일상 영어 체화 웹 앱 (Galaxy Z Fold 7 최적화)',
         theme_color: '#1E3A5F',
         background_color: '#F7F6F2',
         display: 'standalone',
@@ -48,19 +48,6 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,json}'],
-        runtimeCaching: [
-          {
-            urlPattern: /scans\/page_\d+\.jpg$/,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'grammar-scans-cache',
-              expiration: {
-                maxEntries: 250,
-                maxAgeSeconds: 60 * 60 * 24 * 90,
-              },
-            },
-          },
-        ],
       },
     }),
   ],

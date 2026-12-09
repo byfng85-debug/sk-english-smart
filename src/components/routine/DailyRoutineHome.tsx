@@ -140,7 +140,7 @@ export function DailyRoutineHome({
                   className="h-12 px-4 rounded-2xl bg-white/12 hover:bg-white/20 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 >
                   <BookOpen className="w-4 h-4" />
-                  <span>스캔북 바로 열기</span>
+                  <span>유닛 학습 바로 열기</span>
                 </button>
               )}
             </div>
@@ -226,10 +226,10 @@ export function DailyRoutineHome({
         <section className="space-y-2 pb-2">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-extrabold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-              교재 스캔 연동 유닛 ({units.length}개 로드됨 · 모듈형 자동 확장)
+              실전 체화 유닛 ({units.length}개 · 모듈형 자동 확장)
             </h2>
             <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-              탭하여 스플릿 북 학습 열기
+              탭하여 5단계 학습 열기
             </span>
           </div>
 

@@ -1,4 +1,3 @@
-import { computeScanPathsForUnit } from '../data/unitRegistry';
 import type { AppPersistedState, DomainType, UnitModule } from '../types/schema';
 
 export function exportFullBackupJson(state: AppPersistedState): string {
@@ -159,7 +158,6 @@ export function parseImportPayload(filename: string, rawText: string): ImportRes
           title: `Unit ${unitNum} (Imported)`,
           titleKo: `유닛 ${unitNum} 임포트 드릴`,
           grammarSummary: 'CSV로 추가된 맞춤 드릴입니다.',
-          scans: computeScanPathsForUnit(unitNum),
           youtube: { videoId: 'qxKmr8tlFGc', startSec: 0, endSec: 120, clips: [] },
           traps: [],
           chunks: [],
@@ -212,7 +210,7 @@ export function parseImportPayload(filename: string, rawText: string): ImportRes
     return {
       kind: 'full_backup',
       backupState: parsed as Partial<AppPersistedState>,
-      summary: '전체 학습 백업 데이터(SRS·하이라이트·문장·기록)를 복원했습니다.',
+      summary: '전체 학습 백업 데이터(SRS·표현노트·문장·기록)를 복원했습니다.',
     };
   }
 
@@ -227,7 +225,6 @@ export function parseImportPayload(filename: string, rawText: string): ImportRes
   const normalized = validUnits.map((u) => ({
     ...u,
     id: u.id || `u${String(u.unitNumber).padStart(2, '0')}`,
-    scans: u.scans ?? computeScanPathsForUnit(u.unitNumber),
     traps: u.traps ?? [],
     chunks: u.chunks ?? [],
     speakDrills: u.speakDrills ?? [],

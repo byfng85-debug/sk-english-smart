@@ -106,7 +106,7 @@ export function StepTextbookBridge({
           })}
         </div>
         <span className="text-[11px] font-semibold truncate" style={{ color: 'var(--text-muted)' }}>
-          교재 좌측 스캔 {item.code} 핵심
+          교재 {item.code} 핵심 규칙
         </span>
       </div>
 

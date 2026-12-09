@@ -122,7 +122,6 @@ export function App() {
             onSaveSentence={store.saveMySentence}
             onDeleteSentence={store.deleteMySentence}
             onAddAnnotation={store.addAnnotation}
-            onUpdateAnnotation={store.updateAnnotation}
             onDeleteAnnotation={store.deleteAnnotation}
             onRoutineFinished={store.markRoutineCompleted}
             onExit={() => setActiveRoutine(null)}
@@ -160,7 +159,6 @@ export function App() {
             onRateCard={store.recordSrsRating}
             onMarkStepDone={store.markUnitStepDone}
             onAddAnnotation={store.addAnnotation}
-            onUpdateAnnotation={store.updateAnnotation}
             onDeleteAnnotation={store.deleteAnnotation}
             onSaveSentence={store.saveMySentence}
             onDeleteSentence={store.deleteMySentence}

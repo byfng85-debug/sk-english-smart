@@ -35,7 +35,7 @@ interface TopBarProps {
 
 const NAV_ITEMS: Array<{ id: AppView; label: string; icon: typeof Sparkles }> = [
   { id: 'home', label: '오늘의 루틴', icon: Sparkles },
-  { id: 'study', label: '스플릿 학습', icon: BookOpen },
+  { id: 'study', label: '유닛 학습', icon: BookOpen },
   { id: 'shadowing', label: '쉐도잉', icon: Headphones },
   { id: 'analytics', label: '복습 · 분석', icon: BarChart3 },
 ];

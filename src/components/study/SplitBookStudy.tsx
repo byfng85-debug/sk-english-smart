@@ -10,7 +10,7 @@ import type {
   UnitModule,
 } from '../../types/schema';
 import { ShadowingStudio } from '../shadowing/ShadowingStudio';
-import { ScanViewer } from './ScanViewer';
+import { SmartGrammarSheet } from './SmartGrammarSheet';
 import { StepChunkBuilder } from './StepChunkBuilder';
 import { StepInstantSpeak } from './StepInstantSpeak';
 import { StepMySentence } from './StepMySentence';
@@ -34,7 +34,6 @@ interface SplitBookStudyProps {
   onRateCard: (cardId: string, unitId: string, rating: SrsRating, score?: number) => void;
   onMarkStepDone: (unitId: string, step: number) => void;
   onAddAnnotation: (ann: Omit<ScanAnnotation, 'id' | 'createdAt'>) => void;
-  onUpdateAnnotation: (id: string, patch: Partial<Pick<ScanAnnotation, 'note' | 'expression' | 'color'>>) => void;
   onDeleteAnnotation: (id: string) => void;
   onSaveSentence: (entry: Omit<SavedSentence, 'id' | 'createdAt'>) => void;
   onDeleteSentence: (id: string) => void;
@@ -67,7 +66,6 @@ export function SplitBookStudy({
   onRateCard,
   onMarkStepDone,
   onAddAnnotation,
-  onUpdateAnnotation,
   onDeleteAnnotation,
   onSaveSentence,
   onDeleteSentence,
@@ -75,8 +73,8 @@ export function SplitBookStudy({
   onDeleteShadowLoop,
 }: SplitBookStudyProps) {
   const [step, setStep] = useState<number>(0);
-  const [leftPaneMode, setLeftPaneMode] = useState<'scan' | 'youtube'>('scan');
-  const [coverTab, setCoverTab] = useState<'practice' | 'scan'>('practice');
+  const [leftPaneMode, setLeftPaneMode] = useState<'sheet' | 'youtube'>('sheet');
+  const [coverTab, setCoverTab] = useState<'practice' | 'sheet'>('practice');
 
   const unit = useMemo(
     () => units.find((u) => u.id === selectedUnitId) ?? units[0],
@@ -113,12 +111,13 @@ export function SplitBookStudy({
           {!isUnfolded && (
             <button
               type="button"
-              onClick={() => setCoverTab('scan')}
+              id="btn-cover-sheet-peek"
+              onClick={() => setCoverTab('sheet')}
               className="shrink-0 h-7 px-2.5 rounded-lg text-[11px] font-bold flex items-center gap-1 cursor-pointer"
               style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--brand-navy)' }}
             >
               <BookOpen className="w-3.5 h-3.5" />
-              스캔 보기
+              핵심 요약
             </button>
           )}
         </div>
@@ -289,7 +288,7 @@ export function SplitBookStudy({
           })}
         </div>
 
-        {/* Unfolded: Switch Left Pane between Scan Viewer & YouTube Shadowing */}
+        {/* Unfolded: Switch Left Pane between Smart Grammar Sheet & YouTube Shadowing */}
         {isUnfolded && (
           <div
             className="shrink-0 flex items-center p-0.5 rounded-xl text-[11px] font-bold"
@@ -297,16 +296,16 @@ export function SplitBookStudy({
           >
             <button
               type="button"
-              id="split-left-scan"
-              onClick={() => setLeftPaneMode('scan')}
+              id="split-left-sheet"
+              onClick={() => setLeftPaneMode('sheet')}
               className="px-2.5 py-1 rounded-lg flex items-center gap-1 cursor-pointer"
               style={{
-                backgroundColor: leftPaneMode === 'scan' ? 'var(--bg-surface)' : 'transparent',
-                color: leftPaneMode === 'scan' ? 'var(--brand-navy)' : 'var(--text-secondary)',
+                backgroundColor: leftPaneMode === 'sheet' ? 'var(--bg-surface)' : 'transparent',
+                color: leftPaneMode === 'sheet' ? 'var(--brand-navy)' : 'var(--text-secondary)',
               }}
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>교재 스캔</span>
+              <span>문법 요약 · 노트</span>
             </button>
             <button
               type="button"
@@ -328,16 +327,16 @@ export function SplitBookStudy({
       {/* Main Content Area: Fold 7 Unfolded 2-Pane vs Cover Single-Pane */}
       {isUnfolded ? (
         <div className="flex-1 min-h-0 grid grid-cols-12 gap-3">
-          {/* Left Pane: Scan Viewer or Embedded Shadowing Studio */}
-          <div className="col-span-6 h-full min-h-0">
-            {leftPaneMode === 'scan' ? (
-              <ScanViewer
+          {/* Left Pane: Smart Grammar Sheet or Embedded Shadowing Studio */}
+          <div className="col-span-5 h-full min-h-0">
+            {leftPaneMode === 'sheet' ? (
+              <SmartGrammarSheet
                 unit={unit}
-                annotations={annotations}
-                onAddAnnotation={onAddAnnotation}
-                onUpdateAnnotation={onUpdateAnnotation}
-                onDeleteAnnotation={onDeleteAnnotation}
+                notes={annotations}
+                onAddNote={onAddAnnotation}
+                onDeleteNote={onDeleteAnnotation}
                 ttsLang={ttsLang}
+                ttsRate={ttsRate}
               />
             ) : (
               <ShadowingStudio
@@ -354,16 +353,16 @@ export function SplitBookStudy({
             )}
           </div>
 
-          {/* Right Pane: 4-Step Practice Workspace */}
-          <div className="col-span-6 h-full min-h-0">{practiceWorkspace}</div>
+          {/* Right Pane: 5-Step Active Practice Workspace (slightly wider 7 cols for comfort) */}
+          <div className="col-span-7 h-full min-h-0">{practiceWorkspace}</div>
         </div>
       ) : (
-        /* Fold 7 Cover Screen (< 720px): Full-Width Single Pane with Instant Toggle */
+        /* Fold 7 Cover Screen (< 720px): Full-Width Single Pane with Instant Grammar Cheat Sheet Peek */
         <div className="flex-1 min-h-0 flex flex-col gap-2">
-          {coverTab === 'scan' ? (
+          {coverTab === 'sheet' ? (
             <>
               <div className="flex items-center justify-between shrink-0">
-                <span className="text-xs font-bold">Unit {unit.unitNumber} 교재 스캔</span>
+                <span className="text-xs font-bold">Unit {unit.unitNumber} 핵심 문법 · 표현 노트</span>
                 <button
                   type="button"
                   onClick={() => setCoverTab('practice')}
@@ -375,13 +374,13 @@ export function SplitBookStudy({
                 </button>
               </div>
               <div className="flex-1 min-h-0">
-                <ScanViewer
+                <SmartGrammarSheet
                   unit={unit}
-                  annotations={annotations}
-                  onAddAnnotation={onAddAnnotation}
-                  onUpdateAnnotation={onUpdateAnnotation}
-                  onDeleteAnnotation={onDeleteAnnotation}
+                  notes={annotations}
+                  onAddNote={onAddAnnotation}
+                  onDeleteNote={onDeleteAnnotation}
                   ttsLang={ttsLang}
+                  ttsRate={ttsRate}
                 />
               </div>
             </>
