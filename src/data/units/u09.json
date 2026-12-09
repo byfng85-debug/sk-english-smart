@@ -1,0 +1,306 @@
+{
+  "id": "u09",
+  "unitNumber": 9,
+  "section": "Present",
+  "title": "I have ... and I've got ...",
+  "titleKo": "소유·보유 표현 (have / have got · 부정 · 의문문 · 짧은 답)",
+  "grammarSummary": "미국식 have(don't have / Do you have?)와 유럽·영국식 have got(haven't got / Have you got?)의 긍정·부정·의문·짧은 대답을 자유롭게 호환합니다.",
+  "youtube": {
+    "videoId": "qxKmr8tlFGc",
+    "startSec": 1161,
+    "endSec": 1315,
+    "clips": [
+      {
+        "id": "u09-yt-1",
+        "label": "Part A · have = have got (긍정·축약)",
+        "startSec": 1165,
+        "endSec": 1218,
+        "script": "I have blue eyes, or I've got blue eyes. She has a headache, or she's got a headache."
+      },
+      {
+        "id": "u09-yt-2",
+        "label": "Part B · don't have = haven't got (부정)",
+        "startSec": 1219,
+        "endSec": 1265,
+        "script": "I have a bike, but I don't have a car. It doesn't have a garage, or it hasn't got a garage."
+      },
+      {
+        "id": "u09-yt-3",
+        "label": "Part C · Do you have? = Have you got? & Short answers",
+        "startSec": 1266,
+        "endSec": 1312,
+        "script": "Do you have a camera? Yes, I do. Have you got a camera? Yes, I have."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "code": "9A",
+      "titleKo": "긍정: have / has = 've got / 's got (유럽 거래처 필수!)",
+      "formula": "I/we/you/they have (= 've got) · he/she/it has (= 's got)",
+      "patternEn": "I have blue eyes = I've got blue eyes. / She has = She's got.",
+      "businessBridgeEn": "We've got the latest granola samples from Mulder.",
+      "businessBridgeKo": "Mulder에서 온 최신 그래놀라 샘플을 갖고 있습니다.",
+      "miniCheck": {
+        "promptKo": "3인칭 단수 has got 축약",
+        "question": "Dailycer ___ a dedicated gluten-free oat facility.",
+        "options": ["have got", "has got", "got"],
+        "answerIndex": 1,
+        "explainKo": "단수 주어(Dailycer) 뒤에서는 has 또는 has got (= Dailycer's got)을 씁니다."
+      }
+    },
+    {
+      "code": "9B",
+      "titleKo": "부정: don't/doesn't have = haven't/hasn't got",
+      "formula": "don't/doesn't have · haven't/hasn't got (두 형태를 섞지 마세요!)",
+      "patternEn": "It doesn't have a garage = It hasn't got a garage.",
+      "businessBridgeEn": "We haven't got the signed B/L from CCP yet.",
+      "businessBridgeKo": "아직 CCP의 서명된 B/L을 받지 못했습니다(갖고 있지 않습니다).",
+      "miniCheck": {
+        "promptKo": "교재 9B 부정 호환 체크",
+        "question": "올바른 부정 표현을 고르세요:",
+        "options": ["Mulder hasn't stock.", "Mulder doesn't have stock.", "Mulder doesn't got stock."],
+        "answerIndex": 1,
+        "explainKo": "doesn't have 또는 hasn't got 둘 중 하나로 정확히 짝을 맞춰야 합니다."
+      }
+    },
+    {
+      "code": "9C",
+      "titleKo": "의문문 & 짧은 대답 (Do/Does ↔ Have/Has 짝맞추기)",
+      "formula": "Do you have? → Yes, I do. / Have you got? → Yes, I have.",
+      "patternEn": "Does Anne have a car? Yes, she does. / Has Anne got a car? Yes, she has.",
+      "businessBridgeEn": "Have you got the updated allergen COA? — Yes, I have.",
+      "businessBridgeKo": "업데이트된 알레르기 성적서 갖고 계신가요? — 네, 있습니다.",
+      "miniCheck": {
+        "promptKo": "교재 9C 짧은 대답 짝맞추기",
+        "question": "Have you got the Busan shipping schedule? — ___",
+        "options": ["Yes, I do.", "Yes, I have.", "Yes, I got."],
+        "answerIndex": 1,
+        "explainKo": "Have you got...?로 물으면 Yes, I have. / No, I haven't.로 대답합니다."
+      }
+    }
+  ],
+  "traps": [
+    {
+      "id": "u09-trap-1",
+      "domain": "b2b",
+      "tag": "부정 형태 섞어 쓰기",
+      "sectionRef": "9B · doesn't have vs hasn't got",
+      "wrong": "CCP doesn't got enough organic oats this month.",
+      "correct": "CCP doesn't have enough organic oats this month.",
+      "korean": "CCP는 이번 달 유기농 귀리 재고가 충분하지 않습니다.",
+      "whyKo": "doesn't 뒤에는 반드시 have를 쓰고, got을 쓰려면 hasn't got으로 짝을 맞춰야 합니다."
+    },
+    {
+      "id": "u09-trap-2",
+      "domain": "b2b",
+      "tag": "의문문 짝 오류",
+      "sectionRef": "9C · Have you got?",
+      "wrong": "Do you got the revised B/L for DSF?",
+      "correct": "Have you got the revised B/L for DSF?",
+      "korean": "DSF용 수정된 B/L 갖고 계신가요?",
+      "whyKo": "got을 쓸 때는 Do가 아니라 Have/Has로 물어야 합니다. (또는 Do you have...?)"
+    },
+    {
+      "id": "u09-trap-3",
+      "domain": "b2b",
+      "tag": "짧은 대답 짝 오류",
+      "sectionRef": "9C · 짧은 대답",
+      "wrong": "Has Mulder got a Korea distributor? — Yes, it does.",
+      "correct": "Has Mulder got a Korea distributor? — Yes, it has.",
+      "korean": "Mulder는 한국 총판이 있나요? — 네, 있습니다.",
+      "whyKo": "Has ... got?으로 물었으므로 Yes, it has. / No, it hasn't.로 답합니다."
+    },
+    {
+      "id": "u09-trap-4",
+      "domain": "daily",
+      "tag": "일상 · 두통/컨디션",
+      "sectionRef": "9A · 've got",
+      "wrong": "Sarah isn't feeling well. She got a headache.",
+      "correct": "Sarah isn't feeling well. She's got a headache.",
+      "korean": "사라 몸이 안 좋아요. 두통이 있어요.",
+      "whyKo": "has got 축약인 She's got (또는 She has)으로 써야 올바른 문법입니다."
+    }
+  ],
+  "chunks": [
+    {
+      "id": "u09-chunk-1",
+      "domain": "b2b",
+      "tag": "유럽 공급사 · Have you got?",
+      "sectionRef": "9C · Have you got?",
+      "korean": "이번 선적 건 업데이트된 알레르기 성적서를 갖고 계신가요?",
+      "chunks": ["Have you got", "the updated", "allergen COA", "for this shipment?"],
+      "answer": "Have you got the updated allergen COA for this shipment?",
+      "mutations": [
+        {
+          "label": "미국식 전환 (Do you have)",
+          "promptKo": "이번 선적 건 업데이트된 알레르기 성적서가 있나요?",
+          "answer": "Do you have the updated allergen COA for this shipment?"
+        },
+        {
+          "label": "부정 회신 (haven't got)",
+          "promptKo": "아직 없지만, 다른 서류는 다 있습니다.",
+          "answer": "We haven't got it yet, but we've got all the other documents."
+        }
+      ]
+    },
+    {
+      "id": "u09-chunk-2",
+      "domain": "b2b",
+      "tag": "공장 설비 · has got",
+      "sectionRef": "9A · has / has got",
+      "korean": "Dailycer는 알레르기 위험이 없는 전용 귀리 라인을 보유하고 있습니다.",
+      "chunks": ["Dailycer has", "a dedicated oat line", "with no allergen risk."],
+      "answer": "Dailycer has a dedicated oat line with no allergen risk.",
+      "mutations": [
+        {
+          "label": "부정 대비 (doesn't have)",
+          "promptKo": "좋은 공장이지만, 글루텐 프리 라인은 없습니다.",
+          "answer": "It's a great plant, but it doesn't have a gluten-free line."
+        }
+      ]
+    },
+    {
+      "id": "u09-chunk-3",
+      "domain": "b2b",
+      "tag": "제품 종류 · What kind of",
+      "sectionRef": "9C · What kind of ... does/has",
+      "korean": "Mulder는 어떤 종류의 귀리 그래놀라를 보유하고 있나요?",
+      "chunks": ["What kind of", "oat granola", "does Mulder have?"],
+      "answer": "What kind of oat granola does Mulder have?",
+      "mutations": [
+        {
+          "label": "유럽식 전환 (has ... got)",
+          "promptKo": "Mulder는 어떤 종류의 귀리 그래놀라를 갖고 있나요?",
+          "answer": "What kind of oat granola has Mulder got?"
+        }
+      ]
+    },
+    {
+      "id": "u09-chunk-4",
+      "domain": "daily",
+      "tag": "일상 · 컨디션",
+      "sectionRef": "9A · I've got",
+      "korean": "좀 피곤하네요. 약간의 두통이 있어요.",
+      "chunks": ["I'm a bit tired.", "I've got", "a slight headache."],
+      "answer": "I'm a bit tired. I've got a slight headache.",
+      "mutations": [
+        {
+          "label": "소유 대비",
+          "promptKo": "자전거는 있지만 차는 없어요.",
+          "answer": "I have a bike, but I don't have a car."
+        }
+      ]
+    }
+  ],
+  "speakDrills": [
+    {
+      "id": "u09-spk-1",
+      "domain": "b2b",
+      "tag": "Mulder · 샘플",
+      "sectionRef": "9A · We've got",
+      "korean": "우리는 사무실에 Mulder의 신규 귀리 샘플을 갖고 있습니다.",
+      "target": "We've got the new oat samples from Mulder at our office.",
+      "acceptable": [
+        "We have the new oat samples from Mulder at our office.",
+        "We've got Mulder's new oat samples at our office."
+      ],
+      "hint": "We've got the new oat samples ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u09-spk-2",
+      "domain": "b2b",
+      "tag": "서류 · 부정",
+      "sectionRef": "9B · don't have",
+      "korean": "아직 DSC로부터 최종 포장 사양서를 받지 못했습니다.",
+      "target": "We don't have the final packaging spec from DSC yet.",
+      "acceptable": [
+        "We haven't got the final packaging spec from DSC yet."
+      ],
+      "hint": "We don't have the final ... yet.",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u09-spk-3",
+      "domain": "b2b",
+      "tag": "재고 · 질문",
+      "sectionRef": "9C · Does ... have",
+      "korean": "CCP는 지금 당장 선적 가능한 귀리 재고가 있나요?",
+      "target": "Does CCP have available oat stock right now?",
+      "acceptable": [
+        "Has CCP got available oat stock right now?"
+      ],
+      "hint": "Does CCP have ... right now?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u09-spk-4",
+      "domain": "b2b",
+      "tag": "B/L · 유럽식 질문",
+      "sectionRef": "9C · Have you got",
+      "korean": "부산 선적분 원본 B/L 갖고 계신가요? — 네, 있습니다.",
+      "target": "Have you got the original B/L for Busan? Yes, I have.",
+      "acceptable": [
+        "Do you have the original B/L for Busan? Yes, I do."
+      ],
+      "hint": "Have you got the original B/L ...? Yes, ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u09-spk-5",
+      "domain": "b2b",
+      "tag": "리드타임 · 단수 부정",
+      "sectionRef": "9B · doesn't have",
+      "korean": "이 품목은 긴 리드타임이 없습니다.",
+      "target": "This item doesn't have a long lead time.",
+      "acceptable": [
+        "This item hasn't got a long lead time."
+      ],
+      "hint": "This item doesn't have ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u09-spk-6",
+      "domain": "daily",
+      "tag": "일상 · 가방",
+      "sectionRef": "9C · What do you have",
+      "korean": "가방 안에 뭐가 들어 있어요?",
+      "target": "What do you have in your bag?",
+      "acceptable": [
+        "What have you got in your bag?"
+      ],
+      "hint": "What do you have in ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u09-spk-7",
+      "domain": "daily",
+      "tag": "일상 · 두통",
+      "sectionRef": "9A · 've got",
+      "korean": "머리가 좀 아파요.",
+      "target": "I've got a headache.",
+      "acceptable": [
+        "I have a headache."
+      ],
+      "hint": "I've got a ...",
+      "timeLimitSec": 3
+    }
+  ],
+  "outputPrompts": [
+    {
+      "id": "u09-out-1",
+      "domain": "b2b",
+      "situationKo": "유럽 공급사와 통화한다고 가정하고 `Have you got...?` 또는 `We don't have...`로 서류·재고 확인 한 줄을 써 보세요.",
+      "starter": "Have you got...",
+      "sample": "Have you got the revised B/L for DSF? We've got the COA, but we haven't got the B/L yet."
+    },
+    {
+      "id": "u09-out-2",
+      "domain": "daily",
+      "situationKo": "`I have ... but I don't have ...` 구조로 일상 한 줄을 적어 보세요.",
+      "starter": "I have ..., but I don't have ...",
+      "sample": "I have time for a quick coffee, but I don't have time for a long lunch today."
+    }
+  ]
+}

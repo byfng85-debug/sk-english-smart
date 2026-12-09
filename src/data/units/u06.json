@@ -1,0 +1,305 @@
+{
+  "id": "u06",
+  "unitNumber": 6,
+  "section": "Present",
+  "title": "I don't ... (simple present negative)",
+  "titleKo": "단순현재 부정문 (don't / doesn't + 동사원형)",
+  "grammarSummary": "주어에 따른 don't/doesn't 선택과 뒤에 반드시 동사원형(speak, do, have)을 쓰는 단순현재 부정 규칙을 체화합니다.",
+  "youtube": {
+    "videoId": "qxKmr8tlFGc",
+    "startSec": 726,
+    "endSec": 865,
+    "clips": [
+      {
+        "id": "u06-yt-1",
+        "label": "Part A · don't / doesn't 기본 부정",
+        "startSec": 730,
+        "endSec": 785,
+        "script": "I drink coffee, but I don't drink tea. Sue drinks tea, but she doesn't drink coffee."
+      },
+      {
+        "id": "u06-yt-2",
+        "label": "Part B · 3인칭 단수 doesn't",
+        "startSec": 786,
+        "endSec": 825,
+        "script": "I don't like Fred, and Fred doesn't like me. My car doesn't use much gas."
+      },
+      {
+        "id": "u06-yt-3",
+        "label": "Part C · doesn't + 동사원형 (speak / do / have)",
+        "startSec": 826,
+        "endSec": 862,
+        "script": "Sarah speaks Spanish, but she doesn't speak Italian. Paula doesn't usually have breakfast."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "code": "6A",
+      "titleKo": "don't / doesn't 기본 부정 구조",
+      "formula": "I/we/you/they don't + 동사 · he/she/it doesn't + 동사",
+      "patternEn": "I drink coffee, but I don't drink tea. / We don't watch TV often.",
+      "businessBridgeEn": "We import European oats, but we don't carry peanut products.",
+      "businessBridgeKo": "우리는 유럽산 귀리는 수입하지만 땅콩 제품은 취급하지 않습니다.",
+      "miniCheck": {
+        "promptKo": "복수 주어 부정",
+        "question": "DSF and DSC ___ accept uncertified oat lots.",
+        "options": ["don't", "doesn't", "aren't"],
+        "answerIndex": 0,
+        "explainKo": "복수 주어(DSF and DSC = they)의 일반동사 부정은 don't를 사용합니다."
+      }
+    },
+    {
+      "code": "6B",
+      "titleKo": "회사명·사물(3인칭 단수)은 반드시 doesn't",
+      "formula": "회사명 / it + doesn't (not Mulder don't / not This line don't)",
+      "patternEn": "My car doesn't use much gas. / It doesn't happen very often.",
+      "businessBridgeEn": "Dailycer doesn't ship containers on weekends.",
+      "businessBridgeKo": "Dailycer는 주말에 컨테이너를 선적하지 않습니다.",
+      "miniCheck": {
+        "promptKo": "교재 6B 핵심 함정",
+        "question": "This oat plant ___ process tree nuts on the same line.",
+        "options": ["don't", "doesn't", "isn't"],
+        "answerIndex": 1,
+        "explainKo": "단수 주어(This oat plant = it) 뒤에서는 반드시 doesn't를 써야 합니다."
+      }
+    },
+    {
+      "code": "6C",
+      "titleKo": "doesn't 뒤에는 무조건 동사원형 (s·has 금지!)",
+      "formula": "doesn't + 원형 (doesn't ship / doesn't do / doesn't have)",
+      "patternEn": "She doesn't speak Italian. (not doesn't speaks) / doesn't usually have",
+      "businessBridgeEn": "CCP doesn't usually have extra stock in December.",
+      "businessBridgeKo": "CCP는 보통 12월에 여유 재고를 갖고 있지 않습니다.",
+      "miniCheck": {
+        "promptKo": "교재 6C 원형 규칙",
+        "question": "Mulder doesn't ___ direct air delivery to DSC.",
+        "options": ["offers", "offer", "has"],
+        "answerIndex": 1,
+        "explainKo": "doesn't가 이미 3인칭 단수 표시를 했으므로 뒤 동사는 반드시 원형(offer / have / do)을 씁니다."
+      }
+    }
+  ],
+  "traps": [
+    {
+      "id": "u06-trap-1",
+      "domain": "b2b",
+      "tag": "3인칭 단수 don't 오류",
+      "sectionRef": "6B · 단수 doesn't",
+      "wrong": "Mulder don't use artificial flavors in this granola.",
+      "correct": "Mulder doesn't use artificial flavors in this granola.",
+      "korean": "Mulder는 이 그래놀라에 인공 향료를 사용하지 않습니다.",
+      "whyKo": "회사명(Mulder)은 단수(it) 취급하므로 don't가 아니라 doesn't를 써야 합니다."
+    },
+    {
+      "id": "u06-trap-2",
+      "domain": "b2b",
+      "tag": "doesn't 뒤 -s 중복",
+      "sectionRef": "6C · 동사원형 유지",
+      "wrong": "Dailycer doesn't ships partial containers to Busan.",
+      "correct": "Dailycer doesn't ship partial containers to Busan.",
+      "korean": "Dailycer는 부산으로 소량 분할 컨테이너를 선적하지 않습니다.",
+      "whyKo": "교재 6C 핵심! doesn't 뒤에 동사원형(ship)이 와야 합니다. (not doesn't speaks)"
+    },
+    {
+      "id": "u06-trap-3",
+      "domain": "b2b",
+      "tag": "doesn't + has 오류",
+      "sectionRef": "6C · doesn't have",
+      "wrong": "This oat batch doesn't has any gluten cross-contamination.",
+      "correct": "This oat batch doesn't have any gluten cross-contamination.",
+      "korean": "이 귀리 배치는 글루텐 교차오염이 전혀 없습니다.",
+      "whyKo": "doesn't 뒤에는 has가 아니라 원형 have를 써야 합니다. (not doesn't ... has)"
+    },
+    {
+      "id": "u06-trap-4",
+      "domain": "daily",
+      "tag": "일상 · doesn't do 누락",
+      "sectionRef": "6C · doesn't do",
+      "wrong": "He doesn't his homework very often.",
+      "correct": "He doesn't do his homework very often.",
+      "korean": "그는 숙제를 자주 하지 않아요.",
+      "whyKo": "부정 조동사 doesn't 뒤에 본동사 do를 빼먹으면 안 됩니다. (not Bill doesn't his job)"
+    }
+  ],
+  "chunks": [
+    {
+      "id": "u06-chunk-1",
+      "domain": "b2b",
+      "tag": "알레르기 · 무첨가",
+      "sectionRef": "6B · 단수 doesn't",
+      "korean": "Mulder는 이 귀리 그래놀라에 견과류나 인공 향료를 쓰지 않습니다.",
+      "chunks": ["Mulder doesn't use", "tree nuts", "or artificial flavors", "in this oat granola."],
+      "answer": "Mulder doesn't use tree nuts or artificial flavors in this oat granola.",
+      "mutations": [
+        {
+          "label": "복수 주어 (don't)",
+          "promptKo": "우리는 유럽 공급사로부터 견과류 제품을 수입하지 않습니다.",
+          "answer": "We don't import nut products from European suppliers."
+        },
+        {
+          "label": "빈도부사 결합",
+          "promptKo": "선적 지연은 자주 일어나지 않습니다.",
+          "answer": "Shipment delays don't happen very often."
+        }
+      ]
+    },
+    {
+      "id": "u06-chunk-2",
+      "domain": "b2b",
+      "tag": "통관 · 서류",
+      "sectionRef": "6A · 복수 don't",
+      "korean": "관세사들은 원본 B/L과 COA 없이는 통관을 진행하지 않습니다.",
+      "chunks": ["Customs brokers", "don't clear shipments", "without the original B/L", "and COA."],
+      "answer": "Customs brokers don't clear shipments without the original B/L and COA.",
+      "mutations": [
+        {
+          "label": "단수 고객사 (doesn't)",
+          "promptKo": "DSF는 알레르기 확인서 없이는 샘플을 승인하지 않습니다.",
+          "answer": "DSF doesn't approve samples without an allergen certificate."
+        }
+      ]
+    },
+    {
+      "id": "u06-chunk-3",
+      "domain": "b2b",
+      "tag": "재고 · doesn't usually have",
+      "sectionRef": "6C · doesn't usually have",
+      "korean": "CCP는 보통 성수기에 여유 귀리 재고를 보유하지 않습니다.",
+      "chunks": ["CCP doesn't usually have", "extra oat stock", "during peak season."],
+      "answer": "CCP doesn't usually have extra oat stock during peak season.",
+      "mutations": [
+        {
+          "label": "부재중 회신",
+          "promptKo": "저는 주말에 업무 이메일을 확인하지 않습니다.",
+          "answer": "I don't check work emails on weekends."
+        }
+      ]
+    },
+    {
+      "id": "u06-chunk-4",
+      "domain": "daily",
+      "tag": "일상 · 취향",
+      "korean": "저는 커피는 마시지만 차는 마시지 않아요.",
+      "chunks": ["I drink coffee,", "but I don't drink", "tea."],
+      "answer": "I drink coffee, but I don't drink tea.",
+      "mutations": [
+        {
+          "label": "3인칭 대비",
+          "promptKo": "수는 차는 마시지만 커피는 안 마셔요.",
+          "answer": "Sue drinks tea, but she doesn't drink coffee."
+        }
+      ]
+    }
+  ],
+  "speakDrills": [
+    {
+      "id": "u06-spk-1",
+      "domain": "b2b",
+      "tag": "Dailycer · 선적",
+      "sectionRef": "6B · 단수 doesn't",
+      "korean": "Dailycer는 금요일 오후에는 선적하지 않습니다.",
+      "target": "Dailycer doesn't ship on Friday afternoons.",
+      "acceptable": [
+        "Dailycer does not ship on Friday afternoons."
+      ],
+      "hint": "Dailycer doesn't ship ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u06-spk-2",
+      "domain": "b2b",
+      "tag": "알레르기 · 안전",
+      "sectionRef": "6C · doesn't have",
+      "korean": "이 그래놀라 제품은 글루텐 성분이 전혀 들어있지 않습니다.",
+      "target": "This granola product doesn't have any gluten ingredients.",
+      "acceptable": [
+        "This granola product doesn't contain any gluten ingredients."
+      ],
+      "hint": "This granola product doesn't have ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u06-spk-3",
+      "domain": "b2b",
+      "tag": "DSF · 조건",
+      "sectionRef": "6C · doesn't + 원형",
+      "korean": "DSF는 6주 이상의 리드타임을 수용하지 않습니다.",
+      "target": "DSF doesn't accept lead times over six weeks.",
+      "acceptable": [
+        "DSF doesn't accept a lead time over six weeks.",
+        "DSF doesn't accept lead times over 6 weeks."
+      ],
+      "hint": "DSF doesn't accept ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u06-spk-4",
+      "domain": "b2b",
+      "tag": "샘플 · 비용",
+      "sectionRef": "6B · 단수 doesn't",
+      "korean": "표준 귀리 샘플 발송은 비용이 많이 들지 않습니다.",
+      "target": "Standard oat sample shipping doesn't cost much.",
+      "acceptable": [
+        "Standard oat sample shipping doesn't cost a lot."
+      ],
+      "hint": "Standard oat sample shipping doesn't cost ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u06-spk-5",
+      "domain": "b2b",
+      "tag": "부재중 · 이메일",
+      "sectionRef": "6A · I don't",
+      "korean": "저는 출장 중에는 보통 사무실 전화를 받지 않습니다.",
+      "target": "I don't usually answer office calls during business trips.",
+      "acceptable": [
+        "I don't usually answer office phone calls on business trips."
+      ],
+      "hint": "I don't usually answer ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u06-spk-6",
+      "domain": "daily",
+      "tag": "일상 · 날씨",
+      "sectionRef": "6B · It doesn't",
+      "korean": "날씨가 보통 좋아요. 비가 아주 자주 오진 않아요.",
+      "target": "The weather is usually nice. It doesn't rain very often.",
+      "acceptable": [
+        "The weather's usually nice. It doesn't rain very often."
+      ],
+      "hint": "The weather is usually nice. It doesn't ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u06-spk-7",
+      "domain": "daily",
+      "tag": "일상 · 루틴",
+      "sectionRef": "6A · We don't",
+      "korean": "우리는 평일에 TV를 아주 자주 보지 않아요.",
+      "target": "We don't watch television very often on weekdays.",
+      "acceptable": [
+        "We don't watch TV very often on weekdays."
+      ],
+      "hint": "We don't watch TV ...",
+      "timeLimitSec": 3
+    }
+  ],
+  "outputPrompts": [
+    {
+      "id": "u06-out-1",
+      "domain": "b2b",
+      "situationKo": "공급사나 고객사의 제외 규정(취급 안 하는 원료, 주말 선적 불가 등)을 `doesn't / don't + 동사원형`으로 한 줄 써 보세요.",
+      "starter": "Dailycer doesn't...",
+      "sample": "Dailycer doesn't process peanuts in its oat plant, so DSC doesn't worry about nut cross-contamination."
+    },
+    {
+      "id": "u06-out-2",
+      "domain": "daily",
+      "situationKo": "평소에 하지 않는 습관 1가지를 `I don't usually...`로 적어 보세요.",
+      "starter": "I don't usually...",
+      "sample": "I don't usually drink coffee after three o'clock in the afternoon."
+    }
+  ]
+}

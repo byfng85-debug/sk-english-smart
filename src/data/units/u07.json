@@ -1,0 +1,303 @@
+{
+  "id": "u07",
+  "unitNumber": 7,
+  "section": "Present",
+  "title": "Do you ... ? (simple present questions)",
+  "titleKo": "단순현재 의문문 (Do / Does + 주어 + 동사원형)",
+  "grammarSummary": "Do/Does + 주어 + 동사원형 어순과 의문사 질문(How often / How much does it cost / What does ... mean), 짧은 대답(Yes, it does)을 체화합니다.",
+  "youtube": {
+    "videoId": "qxKmr8tlFGc",
+    "startSec": 866,
+    "endSec": 1005,
+    "clips": [
+      {
+        "id": "u07-yt-1",
+        "label": "Part A · Do / Does 기본 의문문",
+        "startSec": 870,
+        "endSec": 918,
+        "script": "Do you play the guitar? Do you work on Sundays? Does Chris play tennis?"
+      },
+      {
+        "id": "u07-yt-2",
+        "label": "Part B · 의문사 + do/does + 빈도부사",
+        "startSec": 919,
+        "endSec": 968,
+        "script": "Where do your parents live? What does this word mean? How much does it cost to fly?"
+      },
+      {
+        "id": "u07-yt-3",
+        "label": "Part D · Short answers (Yes, I do / No, she doesn't)",
+        "startSec": 969,
+        "endSec": 1002,
+        "script": "Do you play tennis? No, I don't. Does Gary work hard? Yes, he does."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "code": "7A",
+      "titleKo": "Do / Does + 주어 + 동사원형 기본 규칙",
+      "formula": "Do + I/we/you/they + 원형? · Does + he/she/it + 원형?",
+      "patternEn": "Do you work on Sundays? / Does Chris play tennis?",
+      "businessBridgeEn": "Does Mulder supply organic rolled oats to Korea?",
+      "businessBridgeKo": "Mulder는 한국에 유기농 압착 귀리를 공급하나요?",
+      "miniCheck": {
+        "promptKo": "Does 뒤 동사원형 체크",
+        "question": "Does CCP ___ an allergen-free COA for every shipment?",
+        "options": ["provides", "provide", "providing"],
+        "answerIndex": 1,
+        "explainKo": "Does가 앞에 나오면 뒤 본동사는 반드시 원형(provide)을 씁니다."
+      }
+    },
+    {
+      "code": "7B",
+      "titleKo": "의문사 어순 · How often / How much does it cost / always",
+      "formula": "(의문사) + do/does + 주어 + (always/usually/ever) + 원형?",
+      "patternEn": "What does this word mean? / How much does it cost? / What do you usually do?",
+      "businessBridgeEn": "How often does Dailycer ship granola containers to Busan?",
+      "businessBridgeKo": "Dailycer는 얼마나 자주 부산으로 그래놀라 컨테이너를 선적하나요?",
+      "miniCheck": {
+        "promptKo": "교재 7B 의문문 어순",
+        "question": "올바른 단순현재 의문문을 고르세요:",
+        "options": ["How much it costs per ton?", "How much does it cost per ton?"],
+        "answerIndex": 1,
+        "explainKo": "일반동사(cost) 의문문은 반드시 의문사 뒤에 do/does + 주어 + 동사원형 순서를 지킵니다."
+      }
+    },
+    {
+      "code": "7C",
+      "titleKo": "짧은 대답 (Yes, it does / No, they don't)",
+      "formula": "Yes, I/they do · Yes, he/it does · No, I don't · No, it doesn't",
+      "patternEn": "Do your parents speak English? — Yes, they do. / Does she live here? — No, she doesn't.",
+      "businessBridgeEn": "Does DSF require a revised B/L? — Yes, it does.",
+      "businessBridgeKo": "DSF가 수정된 B/L을 요구하나요? — 네, 그렇습니다.",
+      "miniCheck": {
+        "promptKo": "교재 7D 짧은 대답",
+        "question": "Does this oat line process nuts? — ___",
+        "options": ["No, it isn't.", "No, it doesn't.", "No, it don't."],
+        "answerIndex": 1,
+        "explainKo": "Does로 물은 일반동사 질문에는 doesn't (긍정은 does)로 대답합니다."
+      }
+    }
+  ],
+  "traps": [
+    {
+      "id": "u07-trap-1",
+      "domain": "b2b",
+      "tag": "do/does 누락",
+      "sectionRef": "7B · 의문사 + does",
+      "wrong": "What this allergen code means on the B/L?",
+      "correct": "What does this allergen code mean on the B/L?",
+      "korean": "B/L에 적힌 이 알레르기 코드가 무슨 뜻인가요?",
+      "whyKo": "교재 7B 핵심! 일반동사 의문문은 What + does + 주어 + 원형(mean) 어순이 필수입니다."
+    },
+    {
+      "id": "u07-trap-2",
+      "domain": "b2b",
+      "tag": "Does 뒤 -s 중복",
+      "sectionRef": "7A · Does + 원형",
+      "wrong": "Does Dailycer ships oat flakes every Tuesday?",
+      "correct": "Does Dailycer ship oat flakes every Tuesday?",
+      "korean": "Dailycer는 매주 화요일마다 귀리 플레이크를 선적하나요?",
+      "whyKo": "Does가 3인칭 단수를 이미 표시하므로 뒤 동사는 원형(ship)을 씁니다."
+    },
+    {
+      "id": "u07-trap-3",
+      "domain": "b2b",
+      "tag": "Do/Does 짧은 답 혼동",
+      "sectionRef": "7C · 짧은 대답",
+      "wrong": "Does DSC test every sample? — Yes, it is.",
+      "correct": "Does DSC test every sample? — Yes, it does.",
+      "korean": "DSC는 모든 샘플을 테스트하나요? — 네, 그렇습니다.",
+      "whyKo": "be동사 질문(Is...?)이 아니라 Does로 물었으므로 Yes, it does.로 답해야 합니다."
+    },
+    {
+      "id": "u07-trap-4",
+      "domain": "daily",
+      "tag": "일상 · 빈도부사 위치",
+      "sectionRef": "7B · ever/usually 어순",
+      "wrong": "What usually do you do on weekends?",
+      "correct": "What do you usually do on weekends?",
+      "korean": "주말에 보통 뭐 하세요?",
+      "whyKo": "의문문에서 always/usually/ever는 주어(you) 바로 뒤, 본동사(do) 앞에 위치합니다."
+    }
+  ],
+  "chunks": [
+    {
+      "id": "u07-chunk-1",
+      "domain": "b2b",
+      "tag": "운임 · How much does it cost",
+      "sectionRef": "7B · How much does it cost",
+      "korean": "유럽에서 귀리 샘플을 항공으로 보내는 데 비용이 얼마나 드나요?",
+      "chunks": ["How much does it cost", "to air-ship", "oat samples", "from Europe?"],
+      "answer": "How much does it cost to air-ship oat samples from Europe?",
+      "mutations": [
+        {
+          "label": "소요시간 (How long)",
+          "promptKo": "부산항 통관은 보통 며칠이 걸리나요?",
+          "answer": "How long does customs clearance usually take at Busan port?"
+        },
+        {
+          "label": "빈도 문의 (How often)",
+          "promptKo": "Mulder는 얼마나 자주 그래놀라를 한국으로 선적하나요?",
+          "answer": "How often does Mulder ship granola to Korea?"
+        }
+      ]
+    },
+    {
+      "id": "u07-chunk-2",
+      "domain": "b2b",
+      "tag": "서류 · always 어순",
+      "sectionRef": "7B · 주어 + always + 원형",
+      "korean": "CCP는 선적 전에 항상 알레르기 프리 성적서를 첨부하나요?",
+      "chunks": ["Does CCP always", "attach", "an allergen-free COA", "before shipment?"],
+      "answer": "Does CCP always attach an allergen-free COA before shipment?",
+      "mutations": [
+        {
+          "label": "짧은 긍정 답",
+          "promptKo": "네, 항상 첨부합니다.",
+          "answer": "Yes, it does."
+        }
+      ]
+    },
+    {
+      "id": "u07-chunk-3",
+      "domain": "b2b",
+      "tag": "공급사 · ever 질문",
+      "sectionRef": "7B · ever 질문",
+      "korean": "DSF가 주말에 긴급 샘플 발송을 요청하는 적도 있나요?",
+      "chunks": ["Does DSF ever", "request", "urgent sample deliveries", "on weekends?"],
+      "answer": "Does DSF ever request urgent sample deliveries on weekends?",
+      "mutations": [
+        {
+          "label": "복수 고객사 질문",
+          "promptKo": "국내 고객사들은 보통 3개월 전에 발주하나요?",
+          "answer": "Do local customers usually place orders three months ahead?"
+        }
+      ]
+    },
+    {
+      "id": "u07-chunk-4",
+      "domain": "daily",
+      "tag": "일상 · 직업 묻기",
+      "sectionRef": "7B · What do you do?",
+      "korean": "무슨 일 하세요? — 저는 무역 회사에서 일해요.",
+      "chunks": ["What do you do?", "— I work", "at a trading company."],
+      "answer": "What do you do? — I work at a trading company.",
+      "mutations": [
+        {
+          "label": "주말 일상",
+          "promptKo": "주말에 보통 뭐 하세요?",
+          "answer": "What do you usually do on weekends?"
+        }
+      ]
+    }
+  ],
+  "speakDrills": [
+    {
+      "id": "u07-spk-1",
+      "domain": "b2b",
+      "tag": "Mulder · 리드타임",
+      "sectionRef": "7A · Does + 원형",
+      "korean": "Mulder는 성수기에 더 긴 리드타임을 요구하나요?",
+      "target": "Does Mulder require a longer lead time in peak season?",
+      "acceptable": [
+        "Does Mulder need a longer lead time in peak season?"
+      ],
+      "hint": "Does Mulder require a longer ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u07-spk-2",
+      "domain": "b2b",
+      "tag": "용어 · What does ... mean",
+      "sectionRef": "7B · What does ... mean",
+      "korean": "이 선적 서류에 적힌 문구가 무슨 뜻인가요?",
+      "target": "What does this clause on the shipping document mean?",
+      "acceptable": [
+        "What does this line on the shipping document mean?"
+      ],
+      "hint": "What does this ... mean?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u07-spk-3",
+      "domain": "b2b",
+      "tag": "Dailycer · 인증",
+      "sectionRef": "7A · Do + 복수",
+      "korean": "당신네 유럽 공장들은 글루텐 프리 귀리도 생산하나요?",
+      "target": "Do your European plants produce gluten-free oats too?",
+      "acceptable": [
+        "Do your European factories produce gluten-free oats too?"
+      ],
+      "hint": "Do your European plants produce ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u07-spk-4",
+      "domain": "b2b",
+      "tag": "DSC · 발주 빈도",
+      "sectionRef": "7B · How often",
+      "korean": "DSC는 얼마나 자주 귀리 플레이크를 재발주하나요?",
+      "target": "How often does DSC reorder oat flakes?",
+      "acceptable": [
+        "How often does DSC order oat flakes?"
+      ],
+      "hint": "How often does DSC ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u07-spk-5",
+      "domain": "b2b",
+      "tag": "짧은 대답 · 통관",
+      "sectionRef": "7C · Yes, they do",
+      "korean": "관세사들이 매주 토요일에도 일하나요? — 아니요, 안 해요.",
+      "target": "Do customs brokers work on Saturdays? No, they don't.",
+      "acceptable": [
+        "Do the customs brokers work on Saturdays? No, they don't."
+      ],
+      "hint": "Do customs brokers work ...? No, ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u07-spk-6",
+      "domain": "daily",
+      "tag": "일상 · 거주지",
+      "sectionRef": "7B · Where do",
+      "korean": "부모님은 어디에 사세요?",
+      "target": "Where do your parents live?",
+      "acceptable": [],
+      "hint": "Where do your ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u07-spk-7",
+      "domain": "daily",
+      "tag": "일상 · 아침",
+      "sectionRef": "7B · Do you always",
+      "korean": "아침은 항상 챙겨 드시나요? — 아니요, 안 먹어요.",
+      "target": "Do you always have breakfast? No, I don't.",
+      "acceptable": [
+        "Do you always eat breakfast? No, I don't."
+      ],
+      "hint": "Do you always have ...? No, ...",
+      "timeLimitSec": 3
+    }
+  ],
+  "outputPrompts": [
+    {
+      "id": "u07-out-1",
+      "domain": "b2b",
+      "situationKo": "유럽 공급사에 생산 빈도, 리드타임, 또는 비용을 묻는 `Do / Does` 질문 한 줄을 적어 보세요.",
+      "starter": "How often does...",
+      "sample": "How often does CCP run the gluten-free oat line, and does it always include an allergen COA?"
+    },
+    {
+      "id": "u07-out-2",
+      "domain": "daily",
+      "situationKo": "동료에게 주말 습관이나 출근 루틴을 `Do you usually...?`로 물어보는 한 줄을 써 보세요.",
+      "starter": "Do you usually...",
+      "sample": "Do you usually drink iced Americano in the morning, or do you prefer tea?"
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "id": "u10",
+  "unitNumber": 10,
+  "section": "Past",
+  "title": "was / were",
+  "titleKo": "be동사 과거형 (was / were · 부정 · 의문문 · 짧은 답)",
+  "grammarSummary": "am/is→was, are→were로 어제·지난주 선적·통관·회의 상태를 정확히 보고하고 wasn't/weren't, Was/Were...? 및 짧은 대답을 체화합니다.",
+  "youtube": {
+    "videoId": "qxKmr8tlFGc",
+    "startSec": 1316,
+    "endSec": 1465,
+    "clips": [
+      {
+        "id": "u10-yt-1",
+        "label": "Part A · am/is→was, are→were 과거 전환",
+        "startSec": 1320,
+        "endSec": 1372,
+        "script": "Now Robert is at work. At midnight last night, he wasn't at work. I was tired last night."
+      },
+      {
+        "id": "u10-yt-2",
+        "label": "Part B · 긍정·부정·의문 (wasn't / weren't / Were they...?)",
+        "startSec": 1373,
+        "endSec": 1425,
+        "script": "We were hungry after the trip, but we weren't tired. Why were you late this morning?"
+      },
+      {
+        "id": "u10-yt-3",
+        "label": "Part C · Short answers (Yes, he was / No, they weren't)",
+        "startSec": 1426,
+        "endSec": 1460,
+        "script": "Were you late? No, I wasn't. Was Ted at work yesterday? Yes, he was."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "code": "10A",
+      "titleKo": "현재 → 과거 전환 (am/is→was, are→were)",
+      "formula": "I/he/she/it was (wasn't) · we/you/they were (weren't)",
+      "patternEn": "I am tired (now) → I was tired last night. / They aren't here → They weren't here.",
+      "businessBridgeEn": "The granola shipment was on schedule last week.",
+      "businessBridgeKo": "지난주 그래놀라 선적은 예정대로 정시였습니다.",
+      "miniCheck": {
+        "promptKo": "복수 과거 주어 (were)",
+        "question": "The oat flake samples from Mulder ___ on my desk yesterday.",
+        "options": ["was", "were", "are"],
+        "answerIndex": 1,
+        "explainKo": "어제(yesterday) 과거이고 주어가 복수(samples)이므로 were를 씁니다."
+      }
+    },
+    {
+      "code": "10B",
+      "titleKo": "과거 부정(wasn't/weren't) · 의문문(Was/Were + 주어...?)",
+      "formula": "Was + 단수주어...? / Were + 복수주어...? / Why was/were...?",
+      "patternEn": "The hotel was comfortable, but it wasn't expensive. / Why were you late this morning?",
+      "businessBridgeEn": "Why was the Busan customs clearance late yesterday?",
+      "businessBridgeKo": "어제 부산 통관이 왜 지연되었나요?",
+      "miniCheck": {
+        "promptKo": "과거 의문문 수일치",
+        "question": "___ the shipping documents ready for DSF last Friday?",
+        "options": ["Was", "Were", "Are"],
+        "answerIndex": 1,
+        "explainKo": "복수 주어(the shipping documents)의 과거 의문문은 Were로 시작합니다."
+      }
+    },
+    {
+      "code": "10C",
+      "titleKo": "과거 짧은 대답 (Yes, it was / No, they weren't)",
+      "formula": "Yes, I/he/it was · Yes, we/they were · No, I wasn't · No, they weren't",
+      "patternEn": "Was Ted at work yesterday? — Yes, he was. / Were they there? — No, they weren't.",
+      "businessBridgeEn": "Was the revised B/L accurate? — Yes, it was.",
+      "businessBridgeKo": "수정된 B/L이 정확했나요? — 네, 정확했습니다.",
+      "miniCheck": {
+        "promptKo": "교재 10C 짧은 대답",
+        "question": "Were the CCP samples gluten-free? — ___",
+        "options": ["Yes, they was.", "Yes, they were.", "Yes, they are."],
+        "answerIndex": 1,
+        "explainKo": "Were로 물은 과거 질문의 긍정 짧은 대답은 Yes, they were.입니다."
+      }
+    }
+  ],
+  "traps": [
+    {
+      "id": "u10-trap-1",
+      "domain": "b2b",
+      "tag": "복수 과거 was 오류",
+      "sectionRef": "10A · 복수 were",
+      "wrong": "The oat samples from Dailycer was very crisp yesterday.",
+      "correct": "The oat samples from Dailycer were very crisp yesterday.",
+      "korean": "어제 Dailycer 귀리 샘플들이 매우 바삭했습니다.",
+      "whyKo": "주어가 복수(samples)이므로 과거형은 was가 아니라 were를 씁니다."
+    },
+    {
+      "id": "u10-trap-2",
+      "domain": "b2b",
+      "tag": "과거 시점에 현재형 사용",
+      "sectionRef": "10A · 과거 was",
+      "wrong": "I am out of the office yesterday afternoon.",
+      "correct": "I was out of the office yesterday afternoon.",
+      "korean": "저는 어제 오후에 부재중이었습니다.",
+      "whyKo": "yesterday(어제) 같은 과거 시점이 있으면 am/is를 반드시 was로 바꿔야 합니다."
+    },
+    {
+      "id": "u10-trap-3",
+      "domain": "b2b",
+      "tag": "과거 의문문 어순",
+      "sectionRef": "10B · Was/Were 어순",
+      "wrong": "Why the container was late last week?",
+      "correct": "Why was the container late last week?",
+      "korean": "지난주에 컨테이너가 왜 늦었나요?",
+      "whyKo": "의문사(Why) 바로 뒤에 be동사 과거(was) + 주어(the container) 어순을 지켜야 합니다."
+    },
+    {
+      "id": "u10-trap-4",
+      "domain": "daily",
+      "tag": "일상 · 짧은 대답",
+      "sectionRef": "10C · No, I wasn't",
+      "wrong": "Were you late this morning? — No, I weren't.",
+      "correct": "Were you late this morning? — No, I wasn't.",
+      "korean": "오늘 아침 늦었니? — 아니, 안 늦었어.",
+      "whyKo": "you에는 were를 쓰지만, 대답 주어인 I에는 반드시 wasn't (긍정은 was)를 씁니다."
+    }
+  ],
+  "chunks": [
+    {
+      "id": "u10-chunk-1",
+      "domain": "b2b",
+      "tag": "부재중 · 어제 보고",
+      "sectionRef": "10A · I was / wasn't",
+      "korean": "어제 오후에는 외근 중이라 사무실에 없었습니다.",
+      "chunks": ["I was out of the office", "yesterday afternoon,", "so I wasn't", "at my desk."],
+      "answer": "I was out of the office yesterday afternoon, so I wasn't at my desk.",
+      "mutations": [
+        {
+          "label": "복수 주어 (we were)",
+          "promptKo": "우리는 어제 DSF 본사에 미팅하러 가 있었습니다.",
+          "answer": "We were at DSF's office for a meeting yesterday."
+        },
+        {
+          "label": "현재 대비",
+          "promptKo": "어제는 바빴지만, 오늘은 여유 있습니다.",
+          "answer": "Yesterday was busy, so today is much better."
+        }
+      ]
+    },
+    {
+      "id": "u10-chunk-2",
+      "domain": "b2b",
+      "tag": "샘플 평가 · 대비",
+      "sectionRef": "10B · was / wasn't",
+      "korean": "CCP의 귀리 샘플은 신선했지만, 가격이 비싸진 않았습니다.",
+      "chunks": ["The oat sample from CCP", "was very fresh,", "and it wasn't", "expensive."],
+      "answer": "The oat sample from CCP was very fresh, and it wasn't expensive.",
+      "mutations": [
+        {
+          "label": "과거 의문문",
+          "promptKo": "Mulder의 그래놀라 샘플들은 비쌌나요?",
+          "answer": "Were Mulder's granola samples expensive?"
+        }
+      ]
+    },
+    {
+      "id": "u10-chunk-3",
+      "domain": "b2b",
+      "tag": "통관 지연 · Why was",
+      "sectionRef": "10B · Why was / were",
+      "korean": "지난주 부산항 통관이 왜 이틀이나 늦어졌나요?",
+      "chunks": ["Why was", "customs clearance", "at Busan port", "two days late last week?"],
+      "answer": "Why was customs clearance at Busan port two days late last week?",
+      "mutations": [
+        {
+          "label": "서류 상태 확인",
+          "promptKo": "지난 금요일에 수정된 B/L이 준비되어 있었나요?",
+          "answer": "Was the revised B/L ready last Friday?"
+        }
+      ]
+    },
+    {
+      "id": "u10-chunk-4",
+      "domain": "daily",
+      "tag": "일상 · 여행 후",
+      "sectionRef": "10B · were / weren't",
+      "korean": "출장 끝나고 배는 고팠지만 피곤하진 않았어요.",
+      "chunks": ["We were hungry", "after the trip,", "but we weren't", "tired."],
+      "answer": "We were hungry after the trip, but we weren't tired.",
+      "mutations": [
+        {
+          "label": "휴가 날씨 질문",
+          "promptKo": "휴가 갔을 때 날씨는 좋았어요?",
+          "answer": "Was the weather nice when you were on vacation?"
+        }
+      ]
+    }
+  ],
+  "speakDrills": [
+    {
+      "id": "u10-spk-1",
+      "domain": "b2b",
+      "tag": "선적 · 정시",
+      "sectionRef": "10A · 단수 was",
+      "korean": "지난달 Mulder 컨테이너는 정시에 도착 상태였습니다.",
+      "target": "The Mulder container was on schedule last month.",
+      "acceptable": [
+        "Mulder's container was on schedule last month.",
+        "The Mulder container was on time last month."
+      ],
+      "hint": "The Mulder container was ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u10-spk-2",
+      "domain": "b2b",
+      "tag": "알레르기 · 결과",
+      "sectionRef": "10A · 복수 were",
+      "korean": "어제 나온 알레르기 검사 결과들은 모두 정상이었습니다.",
+      "target": "The allergen test results were all clear yesterday.",
+      "acceptable": [
+        "Yesterday's allergen test results were all clear.",
+        "The allergen test results were all fine yesterday."
+      ],
+      "hint": "The allergen test results were ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u10-spk-3",
+      "domain": "b2b",
+      "tag": "B/L · 부정",
+      "sectionRef": "10B · wasn't",
+      "korean": "어제 아침에는 수정된 B/L이 아직 준비되지 않았었습니다.",
+      "target": "The revised B/L wasn't ready yesterday morning.",
+      "acceptable": [
+        "The revised B/L was not ready yesterday morning."
+      ],
+      "hint": "The revised B/L wasn't ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u10-spk-4",
+      "domain": "b2b",
+      "tag": "DSC · 회의",
+      "sectionRef": "10B · Were + 복수",
+      "korean": "DSC 담당자분들이 어제 샘플 시식 회의에 참석했었나요?",
+      "target": "Were the DSC managers at the sample meeting yesterday?",
+      "acceptable": [
+        "Were the DSC contacts at the tasting meeting yesterday?"
+      ],
+      "hint": "Were the DSC managers at ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u10-spk-5",
+      "domain": "b2b",
+      "tag": "짧은 대답 · 담당자",
+      "sectionRef": "10C · Yes, he was",
+      "korean": "어제 Dailycer 담당자가 사무실에 있었나요? — 네, 있었어요.",
+      "target": "Was our Dailycer contact at work yesterday? Yes, he was.",
+      "acceptable": [
+        "Was the Dailycer contact in the office yesterday? Yes, he was."
+      ],
+      "hint": "Was our Dailycer contact ...? Yes, ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u10-spk-6",
+      "domain": "daily",
+      "tag": "일상 · 날씨",
+      "sectionRef": "10A · was",
+      "korean": "지난주에는 날씨가 참 좋았어요.",
+      "target": "The weather was very nice last week.",
+      "acceptable": [
+        "The weather was nice last week."
+      ],
+      "hint": "The weather was ... last week.",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u10-spk-7",
+      "domain": "daily",
+      "tag": "일상 · 지각",
+      "sectionRef": "10B · Why were you",
+      "korean": "오늘 아침에 왜 늦었어요?",
+      "target": "Why were you late this morning?",
+      "acceptable": [],
+      "hint": "Why were you ...?",
+      "timeLimitSec": 3
+    }
+  ],
+  "outputPrompts": [
+    {
+      "id": "u10-out-1",
+      "domain": "b2b",
+      "situationKo": "어제나 지난주의 선적·샘플·회의 상태를 `was / were / wasn't / weren't`로 한 줄 보고해 보세요.",
+      "starter": "Last week's oat shipment from Mulder was...",
+      "sample": "Last week's oat shipment from Mulder was on time, and the COA documents were all accurate."
+    },
+    {
+      "id": "u10-out-2",
+      "domain": "daily",
+      "situationKo": "어젯밤 컨디션이나 지난 주말 날씨를 `was / were`로 한 줄 적어 보세요.",
+      "starter": "Last night I was...",
+      "sample": "Last night I was a bit tired after work, but the evening air was very cool."
+    }
+  ]
+}

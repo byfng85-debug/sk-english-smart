@@ -1,0 +1,298 @@
+{
+  "id": "u08",
+  "unitNumber": 8,
+  "section": "Present",
+  "title": "I am doing and I do",
+  "titleKo": "현재진행(지금) vs 단순현재(평소) · 상태동사 -ing 금지",
+  "grammarSummary": "'지금 이 순간(I am doing)'과 '평소 반복·규정(I do)'을 정확히 가르고, want/need/know/prefer/depend 등 -ing 불가 상태동사를 마스터합니다.",
+  "youtube": {
+    "videoId": "qxKmr8tlFGc",
+    "startSec": 1006,
+    "endSec": 1160,
+    "clips": [
+      {
+        "id": "u08-yt-1",
+        "label": "Part A/B · 지금 진행(now) vs 평소 능력",
+        "startSec": 1010,
+        "endSec": 1068,
+        "script": "Jack plays the guitar, but he is not playing the guitar now. Please be quiet. I'm working."
+      },
+      {
+        "id": "u08-yt-2",
+        "label": "Part C · 일반적 습관·일정 (I do)",
+        "startSec": 1069,
+        "endSec": 1112,
+        "script": "I work every day from 9:00 to 5:30. Tom takes a shower every morning."
+      },
+      {
+        "id": "u08-yt-3",
+        "label": "Part D · -ing 불가 상태동사 (want/need/know/understand)",
+        "startSec": 1113,
+        "endSec": 1156,
+        "script": "I'm tired. I want to go home. I don't understand. What do you mean?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "code": "8A",
+      "titleKo": "지금 진행(I'm doing) vs 평소 반복(I do) 대비",
+      "formula": "지금(now / at the moment) = am/is/are + -ing · 평소(every day / usually) = 단순현재",
+      "patternEn": "Jack plays the guitar, but he isn't playing now. / Is he playing? vs Does he play?",
+      "businessBridgeEn": "Mulder usually ships on Fridays, but they're shipping on Wednesday this week.",
+      "businessBridgeKo": "Mulder는 보통 금요일에 선적하지만, 이번 주에는 수요일에 선적하고 있습니다.",
+      "miniCheck": {
+        "promptKo": "지금(at the moment) 시제 선택",
+        "question": "Our QA team ___ the new granola sample at the moment.",
+        "options": ["tests", "is testing", "does test"],
+        "answerIndex": 1,
+        "explainKo": "at the moment(바로 지금) 진행 중인 동작이므로 현재진행형(is testing)을 씁니다."
+      }
+    },
+    {
+      "code": "8B",
+      "titleKo": "일반 사실·정기 업무(I do) 구분하기",
+      "formula": "반복 일정(every month / in general / usually) → 단순현재 (not -ing)",
+      "patternEn": "I work every day from 9:00 to 5:30. / It rains a lot in the winter.",
+      "businessBridgeEn": "Dailycer supplies organic oats to Korea every month.",
+      "businessBridgeKo": "Dailycer는 매달 한국에 유기농 귀리를 공급합니다.",
+      "miniCheck": {
+        "promptKo": "매달 반복 업무 시제",
+        "question": "DSF ___ a COA before every shipment.",
+        "options": ["is requesting", "requests", "requesting"],
+        "answerIndex": 1,
+        "explainKo": "매 선적마다 반복되는 일반 규정이므로 단순현재(requests)를 사용합니다."
+      }
+    },
+    {
+      "code": "8C",
+      "titleKo": "진행형(-ing) 금지 상태동사 (교재 8D 핵심!)",
+      "formula": "want / need / know / prefer / understand / mean / depend / believe → 단순현재만!",
+      "patternEn": "I want to go home. (not I'm wanting) / I don't understand. What do you mean?",
+      "businessBridgeEn": "We need the revised B/L right now, and DSF prefers organic oats.",
+      "businessBridgeKo": "우리는 지금 수정된 B/L이 필요하며, DSF는 유기농 귀리를 선호합니다.",
+      "miniCheck": {
+        "promptKo": "교재 8D -ing 금지 동사 함정",
+        "question": "지금 필요한 서류를 말할 때 올바른 문장은?",
+        "options": ["We're needing the COA now.", "We need the COA now."],
+        "answerIndex": 1,
+        "explainKo": "need, want, prefer, know, understand, depend는 '지금(now)'이어도 -ing를 쓰지 않고 단순현재를 씁니다!"
+      }
+    }
+  ],
+  "traps": [
+    {
+      "id": "u08-trap-1",
+      "domain": "b2b",
+      "tag": "상태동사 -ing 오류 (need)",
+      "sectionRef": "8C · -ing 금지 (need)",
+      "wrong": "We are needing the updated allergen certificate right now.",
+      "correct": "We need the updated allergen certificate right now.",
+      "korean": "우리는 지금 업데이트된 알레르기 확인서가 필요합니다.",
+      "whyKo": "교재 8D 핵심! need는 '지금' 상황이라도 절대 진행형(are needing)으로 쓰지 않습니다."
+    },
+    {
+      "id": "u08-trap-2",
+      "domain": "b2b",
+      "tag": "상태동사 -ing 오류 (depend)",
+      "sectionRef": "8C · -ing 금지 (depend)",
+      "wrong": "The granola lead time is depending on European oat harvest.",
+      "correct": "The granola lead time depends on European oat harvest.",
+      "korean": "그래놀라 리드타임은 유럽 귀리 수확에 달려 있습니다.",
+      "whyKo": "depend도 진행형 불가 상태동사입니다. 항상 It depends on... (단순현재)로 말합니다."
+    },
+    {
+      "id": "u08-trap-3",
+      "domain": "b2b",
+      "tag": "지금(now) 단순현재 오류",
+      "sectionRef": "8A · 지금(now) 진행",
+      "wrong": "Please wait a moment. I check the B/L with our broker right now.",
+      "correct": "Please wait a moment. I'm checking the B/L with our broker right now.",
+      "korean": "잠시만 기다려 주세요. 지금 관세사와 B/L을 확인하고 있습니다.",
+      "whyKo": "말하는 바로 이 순간(right now) 하고 있는 동작은 단순현재가 아닌 현재진행형(I'm checking)을 씁니다."
+    },
+    {
+      "id": "u08-trap-4",
+      "domain": "daily",
+      "tag": "일상 · want/understand",
+      "sectionRef": "8C · -ing 금지 (want)",
+      "wrong": "I'm tired. I'm wanting to go home now.",
+      "correct": "I'm tired. I want to go home now.",
+      "korean": "피곤해요. 지금 집에 가고 싶어요.",
+      "whyKo": "want는 상태동사이므로 I want to... (not I'm wanting)로 써야 합니다."
+    }
+  ],
+  "chunks": [
+    {
+      "id": "u08-chunk-1",
+      "domain": "b2b",
+      "tag": "평소 vs 지금 대비",
+      "sectionRef": "8A · 평소 vs 지금",
+      "korean": "Dailycer는 보통 귀리를 선적하지만, 지금은 신제품 그래놀라를 테스트하고 있습니다.",
+      "chunks": ["Dailycer usually ships oats,", "but they're testing", "new granola", "right now."],
+      "answer": "Dailycer usually ships oats, but they're testing new granola right now.",
+      "mutations": [
+        {
+          "label": "의문문 시제 대비",
+          "promptKo": "CCP는 귀리를 생산하나요? 지금 라인이 돌고 있나요?",
+          "answer": "Does CCP produce oats? Is the line running right now?"
+        }
+      ]
+    },
+    {
+      "id": "u08-chunk-2",
+      "domain": "b2b",
+      "tag": "상태동사 · prefer & need",
+      "sectionRef": "8C · prefer / need",
+      "korean": "DSC는 크런치 귀리를 선호하며, 다음 주까지 새 샘플을 원합니다.",
+      "chunks": ["DSC prefers", "crunchy oats,", "and they want", "new samples by next week."],
+      "answer": "DSC prefers crunchy oats, and they want new samples by next week.",
+      "mutations": [
+        {
+          "label": "의존 (depends on)",
+          "promptKo": "최종 납기는 부산항 통관에 달려 있습니다.",
+          "answer": "The final delivery depends on customs clearance at Busan port."
+        }
+      ]
+    },
+    {
+      "id": "u08-chunk-3",
+      "domain": "b2b",
+      "tag": "이해 확인 · understand/mean",
+      "sectionRef": "8C · understand / mean",
+      "korean": "죄송하지만 이 B/L 조항이 이해되지 않습니다. 무슨 뜻인가요?",
+      "chunks": ["Sorry, I don't understand", "this B/L clause.", "What do you mean?"],
+      "answer": "Sorry, I don't understand this B/L clause. What do you mean?",
+      "mutations": [
+        {
+          "label": "이름 기억 (remember)",
+          "promptKo": "Mulder 담당자는 알지만, 성함이 기억나지 않네요.",
+          "answer": "I know the Mulder contact, but I don't remember his name."
+        }
+      ]
+    },
+    {
+      "id": "u08-chunk-4",
+      "domain": "daily",
+      "tag": "일상 · 근무시간",
+      "sectionRef": "8B · 매일 루틴",
+      "korean": "저는 매일 오전 9시부터 오후 5시 30분까지 일합니다.",
+      "chunks": ["I work every day", "from 9:00", "to 5:30."],
+      "answer": "I work every day from 9:00 to 5:30.",
+      "mutations": [
+        {
+          "label": "지금 진행 대비",
+          "promptKo": "조용히 해줘. 나 지금 일하는 중이야.",
+          "answer": "Please be quiet. I'm working right now."
+        }
+      ]
+    }
+  ],
+  "speakDrills": [
+    {
+      "id": "u08-spk-1",
+      "domain": "b2b",
+      "tag": "상태동사 · need",
+      "sectionRef": "8C · need (단순현재)",
+      "korean": "통관을 위해 지금 수정된 B/L이 필요합니다.",
+      "target": "We need the revised B/L for customs clearance right now.",
+      "acceptable": [
+        "We need the revised B/L right now for customs clearance."
+      ],
+      "hint": "We need the revised B/L ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u08-spk-2",
+      "domain": "b2b",
+      "tag": "상태동사 · depend",
+      "sectionRef": "8C · depends on",
+      "korean": "정확한 리드타임은 유럽 생산 일정에 달려 있습니다.",
+      "target": "The exact lead time depends on the European production schedule.",
+      "acceptable": [
+        "The lead time depends on the European production schedule."
+      ],
+      "hint": "The exact lead time depends on ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u08-spk-3",
+      "domain": "b2b",
+      "tag": "상태동사 · prefer",
+      "sectionRef": "8C · prefers",
+      "korean": "DSF는 일반 귀리보다 유기농 귀리를 선호합니다.",
+      "target": "DSF prefers organic oats over regular oats.",
+      "acceptable": [
+        "DSF prefers organic oats to regular oats."
+      ],
+      "hint": "DSF prefers organic oats ...",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u08-spk-4",
+      "domain": "b2b",
+      "tag": "지금 진행 · at the moment",
+      "sectionRef": "8A · at the moment",
+      "korean": "관세사가 바로 지금 부산항 선적 건을 확인하고 있습니다.",
+      "target": "Our broker is checking the Busan shipment at the moment.",
+      "acceptable": [
+        "The customs broker is checking the Busan shipment at the moment."
+      ],
+      "hint": "Our broker is checking ... at the moment.",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u08-spk-5",
+      "domain": "b2b",
+      "tag": "평소 규정 · every month",
+      "sectionRef": "8B · every month",
+      "korean": "Mulder는 매달 우리에게 새 샘플 카탈로그를 보냅니다.",
+      "target": "Mulder sends us a new sample catalog every month.",
+      "acceptable": [
+        "Mulder sends a new sample catalog to us every month."
+      ],
+      "hint": "Mulder sends us ... every month.",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u08-spk-6",
+      "domain": "daily",
+      "tag": "일상 · 이해",
+      "sectionRef": "8C · don't understand",
+      "korean": "이해가 안 돼요. 무슨 말씀이세요?",
+      "target": "I don't understand. What do you mean?",
+      "acceptable": [],
+      "hint": "I don't understand. What do ...?",
+      "timeLimitSec": 3
+    },
+    {
+      "id": "u08-spk-7",
+      "domain": "daily",
+      "tag": "일상 · 지금 비",
+      "sectionRef": "8A · It's raining",
+      "korean": "우산 챙겨가. 지금 비 오고 있어.",
+      "target": "Take an umbrella with you. It's raining.",
+      "acceptable": [
+        "Take an umbrella. It's raining."
+      ],
+      "hint": "Take an umbrella ... It's ...",
+      "timeLimitSec": 3
+    }
+  ],
+  "outputPrompts": [
+    {
+      "id": "u08-out-1",
+      "domain": "b2b",
+      "situationKo": "`need / prefer / depends on` 중 하나를 사용해 거래처 요구사항이나 리드타임 조건을 한 줄로 써 보세요.",
+      "starter": "DSC prefers...",
+      "sample": "DSC prefers gluten-free oats, and we need Mulder's COA before customs clearance."
+    },
+    {
+      "id": "u08-out-2",
+      "domain": "daily",
+      "situationKo": "평소 루틴(단순현재)과 지금 하는 일(현재진행)을 한 문장으로 대비해 보세요.",
+      "starter": "I usually ..., but right now I'm ...",
+      "sample": "I usually read emails in the morning, but right now I'm practicing English."
+    }
+  ]
+}
