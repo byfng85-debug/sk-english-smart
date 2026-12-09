@@ -101,7 +101,7 @@ export function TopBar({
 
       {/* Unfolded / Desktop center navigation */}
       {isUnfolded && (
-        <nav aria-label="주 메뉴" className="flex items-center gap-1 p-1 rounded-xl" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+        <nav aria-label="주 메뉴" className="flex items-center gap-0.5 p-1 rounded-xl shrink-0" style={{ backgroundColor: 'var(--bg-subtle)' }}>
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeView === item.id;
@@ -111,14 +111,14 @@ export function TopBar({
                 type="button"
                 id={`topnav-${item.id}`}
                 onClick={() => onSelectView(item.id)}
-                className="px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
+                className="px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap transition-all cursor-pointer"
                 style={{
                   backgroundColor: active ? 'var(--bg-surface)' : 'transparent',
                   color: active ? 'var(--brand-navy)' : 'var(--text-secondary)',
                   boxShadow: active ? '0 1px 2px rgba(0,0,0,0.06)' : 'none',
                 }}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className="w-3.5 h-3.5 shrink-0" />
                 <span>{item.label}</span>
               </button>
             );
