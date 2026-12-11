@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, RotateCcw, Shuffle, Sparkles, Volume2 } from 'lucide-react';
 import { speakText } from '../../lib/speech';
 import type { ChunkItem } from '../../types/schema';
+import { CardNavigatorStrip, type NavItemStatus } from './CardNavigatorStrip';
 
 interface StepChunkBuilderProps {
   chunks: ChunkItem[];
@@ -50,6 +51,7 @@ export function StepChunkBuilder({
   const [wrongShake, setWrongShake] = useState(false);
   const [activeMutationIdx, setActiveMutationIdx] = useState<number | null>(null);
   const [mutationRevealed, setMutationRevealed] = useState(false);
+  const [solvedIds, setSolvedIds] = useState<Record<string, boolean>>({});
 
   const activeList = volumeMode === 'all' && allChunks?.length ? allChunks : chunks;
   const safeIdx = Math.min(itemIdx, Math.max(0, activeList.length - 1));
@@ -105,6 +107,7 @@ export function StepChunkBuilder({
       const result = next.map((i) => item.chunks[i]).join(' ').trim();
       if (result === item.chunks.join(' ').trim()) {
         setWrongShake(false);
+        setSolvedIds((prev) => ({ ...prev, [item.id]: true }));
         speakText(item.answer, { lang: ttsLang, rate: ttsRate });
       } else {
         setWrongShake(true);
@@ -125,74 +128,86 @@ export function StepChunkBuilder({
     }
   };
 
+  const navStatuses: NavItemStatus[] = activeList.map((c) => (solvedIds[c.id] ? 'done' : 'idle'));
+
   return (
     <div className="h-full flex flex-col justify-between min-h-0 gap-2">
-      {/* Header Meta + Core vs Full Volume Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5 shrink-0">
-        <div className="flex items-center gap-1.5 min-w-0">
-          <span
-            className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shrink-0"
-            style={{
-              backgroundColor: item.domain === 'b2b' ? 'var(--brand-navy)' : 'var(--brand-teal)',
-              color: '#fff',
-            }}
-          >
-            {item.domain === 'b2b' ? 'B2B' : '일상'}
-          </span>
-          {item.sectionRef ? (
+      {/* Header Meta + Core vs Full Volume Toggle + Number Navigator */}
+      <div className="shrink-0 space-y-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1.5 min-w-0">
             <span
-              className="text-[10px] font-bold px-2 py-0.5 rounded-md truncate"
-              style={{ backgroundColor: 'var(--brand-amber-soft)', color: 'var(--brand-amber)' }}
+              className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shrink-0"
+              style={{
+                backgroundColor: item.domain === 'b2b' ? 'var(--brand-navy)' : 'var(--brand-teal)',
+                color: '#fff',
+              }}
             >
-              📖 {item.sectionRef}
+              {item.domain === 'b2b' ? 'B2B' : '일상'}
             </span>
-          ) : (
-            <span
-              className="text-[10px] font-semibold px-2 py-0.5 rounded-md truncate"
-              style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
-            >
-              {item.tag}
+            {item.sectionRef ? (
+              <span
+                className="text-[10px] font-bold px-2 py-0.5 rounded-md truncate"
+                style={{ backgroundColor: 'var(--brand-amber-soft)', color: 'var(--brand-amber)' }}
+              >
+                📖 {item.sectionRef}
+              </span>
+            ) : (
+              <span
+                className="text-[10px] font-semibold px-2 py-0.5 rounded-md truncate"
+                style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
+              >
+                {item.tag}
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            {hasFullSet && (
+              <div
+                className="flex items-center p-0.5 rounded-lg text-[10px] font-bold"
+                style={{ backgroundColor: 'var(--bg-subtle)' }}
+              >
+                <button
+                  type="button"
+                  id="chunk-mode-core"
+                  onClick={() => handleSwitchMode('core')}
+                  className="px-2 py-0.5 rounded-md cursor-pointer transition-all"
+                  style={{
+                    backgroundColor: volumeMode === 'core' ? 'var(--bg-surface)' : 'transparent',
+                    color: volumeMode === 'core' ? 'var(--brand-navy)' : 'var(--text-secondary)',
+                  }}
+                >
+                  핵심 {chunks.length}
+                </button>
+                <button
+                  type="button"
+                  id="chunk-mode-all"
+                  onClick={() => handleSwitchMode('all')}
+                  className="px-2 py-0.5 rounded-md cursor-pointer transition-all"
+                  style={{
+                    backgroundColor: volumeMode === 'all' ? 'var(--bg-surface)' : 'transparent',
+                    color: volumeMode === 'all' ? 'var(--brand-teal)' : 'var(--text-secondary)',
+                  }}
+                >
+                  전체 {allChunks!.length}
+                </button>
+              </div>
+            )}
+
+            <span className="text-xs font-mono-num font-bold" style={{ color: 'var(--text-muted)' }}>
+              {safeIdx + 1}/{activeList.length}
             </span>
-          )}
+          </div>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
-          {hasFullSet && (
-            <div
-              className="flex items-center p-0.5 rounded-lg text-[10px] font-bold"
-              style={{ backgroundColor: 'var(--bg-subtle)' }}
-            >
-              <button
-                type="button"
-                id="chunk-mode-core"
-                onClick={() => handleSwitchMode('core')}
-                className="px-2 py-0.5 rounded-md cursor-pointer transition-all"
-                style={{
-                  backgroundColor: volumeMode === 'core' ? 'var(--bg-surface)' : 'transparent',
-                  color: volumeMode === 'core' ? 'var(--brand-navy)' : 'var(--text-secondary)',
-                }}
-              >
-                핵심 {chunks.length}
-              </button>
-              <button
-                type="button"
-                id="chunk-mode-all"
-                onClick={() => handleSwitchMode('all')}
-                className="px-2 py-0.5 rounded-md cursor-pointer transition-all"
-                style={{
-                  backgroundColor: volumeMode === 'all' ? 'var(--bg-surface)' : 'transparent',
-                  color: volumeMode === 'all' ? 'var(--brand-teal)' : 'var(--text-secondary)',
-                }}
-              >
-                전체 {allChunks!.length}
-              </button>
-            </div>
-          )}
-
-          <span className="text-xs font-mono-num font-bold" style={{ color: 'var(--text-muted)' }}>
-            {safeIdx + 1}/{activeList.length}
-          </span>
-        </div>
+        <CardNavigatorStrip
+          total={activeList.length}
+          currentIndex={safeIdx}
+          statuses={navStatuses}
+          onSelect={setItemIdx}
+          labelPrefix="청크"
+        />
       </div>
 
       {/* Main Assembly Workspace */}
@@ -278,6 +293,7 @@ export function StepChunkBuilder({
                   onClick={() => {
                     setPickedOrder(item.chunks.map((_, i) => i));
                     setWrongShake(false);
+                    setSolvedIds((prev) => ({ ...prev, [item.id]: true }));
                     speakText(item.answer, { lang: ttsLang, rate: ttsRate });
                   }}
                   className="text-[11px] font-semibold px-2 py-1 rounded-md cursor-pointer"
@@ -400,6 +416,17 @@ export function StepChunkBuilder({
 
       {/* Bottom Action Bar */}
       <div className="shrink-0 flex items-center gap-2 pt-1">
+        {safeIdx > 0 && (
+          <button
+            type="button"
+            id="btn-chunk-prev"
+            onClick={() => setItemIdx(Math.max(0, safeIdx - 1))}
+            className="h-11 px-3.5 rounded-xl text-xs font-semibold border cursor-pointer shrink-0"
+            style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}
+          >
+            이전
+          </button>
+        )}
         {volumeMode === 'all' && !isLast && (
           <button
             type="button"

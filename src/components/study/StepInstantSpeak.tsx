@@ -19,6 +19,7 @@ import {
 } from '../../lib/speech';
 import { formatNextDueKo, scheduleSrsCard } from '../../lib/srs';
 import type { SpeakDrillItem, SrsCardState, SrsRating } from '../../types/schema';
+import { CardNavigatorStrip, type NavItemStatus } from './CardNavigatorStrip';
 
 interface StepInstantSpeakProps {
   drills: Array<{ drill: SpeakDrillItem; unitId: string; unitNumber?: number }>;
@@ -53,6 +54,7 @@ export function StepInstantSpeak({
   const [evaluation, setEvaluation] = useState<SpeechEvaluation | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
+  const [sessionRatings, setSessionRatings] = useState<Record<string, SrsRating>>({});
 
   const sttRef = useRef<SttSession | null>(null);
   const current = drills[idx];
@@ -168,6 +170,7 @@ export function StepInstantSpeak({
 
   const handleRate = (rating: SrsRating) => {
     sttRef.current?.abort();
+    setSessionRatings((prev) => ({ ...prev, [drill.id]: rating }));
     onRateCard(drill.id, unitId, rating, evaluation?.score);
     if (idx >= drills.length - 1) {
       onCompleteStep();
@@ -176,9 +179,22 @@ export function StepInstantSpeak({
     }
   };
 
+  const navStatuses: NavItemStatus[] = drills.map((d) => {
+    const r = sessionRatings[d.drill.id];
+    if (r === 'instant') return 'done';
+    if (r === 'fuzzy') return 'warn';
+    if (r === 'blocked') return 'bad';
+    return 'idle';
+  });
+
+  const handleJumpTo = (nextIdx: number) => {
+    sttRef.current?.abort();
+    setIdx(nextIdx);
+  };
+
   return (
     <div className="h-full flex flex-col justify-between min-h-0 gap-2">
-      {/* Top Bar: Domain + Timer + Mode Switch */}
+      {/* Top Bar: Domain + Timer + Mode Switch + Clickable Number Navigator */}
       <div className="shrink-0 space-y-1.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
@@ -249,6 +265,14 @@ export function StepInstantSpeak({
             {timeLeft.toFixed(1)}s
           </span>
         </div>
+
+        <CardNavigatorStrip
+          total={drills.length}
+          currentIndex={idx}
+          statuses={navStatuses}
+          onSelect={handleJumpTo}
+          labelPrefix="즉답"
+        />
       </div>
 
       {/* Center Prompt + Speech / Diff Card */}

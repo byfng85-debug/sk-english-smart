@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AlertTriangle, ArrowRight, CheckCircle2, Volume2 } from 'lucide-react';
 import { speakText } from '../../lib/speech';
 import type { TrapItem } from '../../types/schema';
+import { CardNavigatorStrip, type NavItemStatus } from './CardNavigatorStrip';
 
 interface StepTrapContrastProps {
   traps: TrapItem[];
@@ -20,6 +21,7 @@ export function StepTrapContrast({
 }: StepTrapContrastProps) {
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({});
 
   const item = traps[index];
   if (!item) {
@@ -42,52 +44,70 @@ export function StepTrapContrast({
 
   const isLast = index >= traps.length - 1;
 
+  const handleSelectTrap = (nextIdx: number) => {
+    setIndex(nextIdx);
+    const target = traps[nextIdx];
+    setRevealed(Boolean(target && checkedIds[target.id]));
+  };
+
   const handleNext = () => {
     if (!revealed) {
       setRevealed(true);
+      setCheckedIds((prev) => ({ ...prev, [item.id]: true }));
       speakText(item.correct, { lang: ttsLang, rate: ttsRate });
       return;
     }
     if (isLast) {
       onCompleteStep();
     } else {
-      setIndex((i) => i + 1);
-      setRevealed(false);
+      handleSelectTrap(index + 1);
     }
   };
 
+  const navStatuses: NavItemStatus[] = traps.map((t) => (checkedIds[t.id] ? 'done' : 'idle'));
+
   return (
-    <div className="h-full flex flex-col justify-between min-h-0 gap-2.5">
-      {/* Top Meta Row */}
-      <div className="flex items-center justify-between gap-2 shrink-0">
-        <div className="flex items-center gap-1.5 min-w-0">
-          <span
-            className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shrink-0"
-            style={{
-              backgroundColor: item.domain === 'b2b' ? 'var(--brand-navy)' : 'var(--brand-teal)',
-              color: '#fff',
-            }}
-          >
-            {item.domain === 'b2b' ? 'B2B 무역' : '일상 회화'}
-          </span>
-          {item.sectionRef && (
+    <div className="h-full flex flex-col justify-between min-h-0 gap-2">
+      {/* Top Meta Row + Clickable Card Strip */}
+      <div className="shrink-0 space-y-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
             <span
-              className="text-[10px] font-bold px-2 py-0.5 rounded-md truncate"
-              style={{ backgroundColor: 'var(--brand-amber-soft)', color: 'var(--brand-amber)' }}
+              className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shrink-0"
+              style={{
+                backgroundColor: item.domain === 'b2b' ? 'var(--brand-navy)' : 'var(--brand-teal)',
+                color: '#fff',
+              }}
             >
-              📖 {item.sectionRef}
+              {item.domain === 'b2b' ? 'B2B 무역' : '일상 회화'}
             </span>
-          )}
-          <span
-            className="text-[11px] font-semibold px-2 py-0.5 rounded-md truncate hidden sm:inline"
-            style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
-          >
-            {item.tag}
+            {item.sectionRef && (
+              <span
+                className="text-[10px] font-bold px-2 py-0.5 rounded-md truncate"
+                style={{ backgroundColor: 'var(--brand-amber-soft)', color: 'var(--brand-amber)' }}
+              >
+                📖 {item.sectionRef}
+              </span>
+            )}
+            <span
+              className="text-[11px] font-semibold px-2 py-0.5 rounded-md truncate hidden sm:inline"
+              style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
+            >
+              {item.tag}
+            </span>
+          </div>
+          <span className="text-xs font-mono-num font-semibold" style={{ color: 'var(--text-muted)' }}>
+            {index + 1} / {traps.length}
           </span>
         </div>
-        <span className="text-xs font-mono-num font-semibold" style={{ color: 'var(--text-muted)' }}>
-          {index + 1} / {traps.length}
-        </span>
+
+        <CardNavigatorStrip
+          total={traps.length}
+          currentIndex={index}
+          statuses={navStatuses}
+          onSelect={handleSelectTrap}
+          labelPrefix="오답"
+        />
       </div>
 
       {/* Main Contrast Card (fits without scroll) */}
