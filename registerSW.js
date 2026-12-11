@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/sk-english-smart/sw.js', { scope: '/sk-english-smart/' })})}
